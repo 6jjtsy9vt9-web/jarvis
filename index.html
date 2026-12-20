@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jarvis">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="icon-512.png?v=2">
 <link rel="manifest" href="manifest.json">
 <title>Jarvis</title>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
@@ -401,6 +401,7 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
 
     <h3>Programma della settimana</h3>
     <label for="sWeek">Scrivi o incolla il programma di ogni giorno. Jarvis te lo dice al mattino quando lo accendi.</label>
+    <p class="note" style="margin:-2px 0 8px">Quando dici o scrivi «scuola», Jarvis ti dà il programma: quello di oggi, o del prossimo giorno di scuola se oggi hai già finito. Puoi dire anche «scuola domani», «scuola venerdì» o «scuola settimana».</p>
     <textarea id="sWeek" spellcheck="false" placeholder="Lunedì: …&#10;Martedì: …&#10;Mercoledì: …&#10;Giovedì: …&#10;Venerdì: …"></textarea>
 
     <h3>Memoria di Jarvis</h3>
@@ -414,7 +415,7 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 2.6</p>
+    <p class="note">Versione 2.8</p>
   </form>
 </dialog>
 
@@ -711,8 +712,8 @@ async function getMic(){
 function releaseMic(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 async function listen(){
   stopSpeaking(); warm();
-  if(SRec && S.live && !srBroken){ unlock(); sfx('listen'); listenSR(); return; }   /* subito, finché vale il tocco */
-  await unlock(); sfx('listen');
+  if(SRec && S.live && !srBroken){ unlock(); listenSR(); return; }   /* subito, finché vale il tocco */
+  await unlock();
   try{
     await unlock();
     setAudioSession('play-and-record');
@@ -764,7 +765,6 @@ async function finishRecording(){
   try{
     const wav = pcmToWav16k(chunksPcm, pcmRate);
     if(!wav) throw new Error('Non ho ricevuto audio dal microfono. Riprova.');
-    sfx('done');
     if(gkeys().length){
       let t = '';
       try{ t = await groqTranscribe(wav); }catch(e){}
@@ -1202,6 +1202,63 @@ function nextPending(){
   turn([{text:x.t}], x.t, x.b);
 }
 const secs = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
+/* ---------- «scuola»: Jarvis legge il programma della settimana ---------- */
+const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const deacc = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function weekDays(){                                      /* {numero del giorno: [righe]} */
+  const out = {}; let cur = -1;
+  for(const line of (S.week || '').split('\n')){
+    const l = line.trim(); if(!l) continue;
+    const m = l.match(/^(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)(?=[\s:.,;-]|$)[\s:.,;-]*(.*)$/i);
+    if(m){ cur = GIORNI.map(deacc).indexOf(deacc(m[1])); out[cur] = out[cur] || []; if(m[2].trim()) out[cur].push(m[2].trim()); continue; }
+    if(cur >= 0) out[cur].push(l);
+  }
+  return out;
+}
+function dayEnd(lines){                                    /* quando finisce l'ultima lezione, in minuti */
+  let end = -1, m; const re = /(\d{1,2})[:.](\d{2})/g;
+  for(const l of lines) while((m = re.exec(l))) end = Math.max(end, +m[1] * 60 + +m[2]);
+  return end < 0 ? 17 * 60 : end;
+}
+let offer = null;                                          /* il saluto ha chiesto «vuoi sapere cosa hai oggi?» */
+function schoolCmd(parts){
+  if(parts.length !== 1 || typeof parts[0].text !== 'string') return null;
+  const q = deacc(parts[0].text).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:(?:ehi|hey|ok) )?jarvis /, '').replace(/ (?:jarvis|sir)$/, '');
+  const en = S.lang === 'en', tt = who(), sir = tt ? ', ' + tt : '';
+  const say = (v, it) => '[VOCE] ' + v + (en && S.trad && it ? '\n[ITALIANO] ' + it : '');
+  let m = q.match(/^(?:la )?scuola(?: (?:di |per )?(oggi|domani|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica|settimana|della settimana))?$/);
+  if(!m && offer && Date.now() - offer.at < 15 * 60e3){       /* risposta alla domanda del saluto */
+    if(/^(?:si|yes|yeah|yep|sure|certo|certamente|ok|okay|va bene|dimmi|dimmelo|volentieri|of course|please|go on|go ahead)(?: (?:please|grazie|per favore|thanks|thank you|dimmi|dimmelo))*$/.test(q)) m = [q, deacc(GIORNI[offer.day])];
+    else if(/^(?:no|nope|no grazie|no thanks|no thank you|not now|non ora|non adesso|dopo|later)$/.test(q)) return {raw:en ? say(`Very well${sir}.`, `Va bene${sir}.`) : say(`Va bene${sir}.`)};
+  }
+  if(!m) return null;
+  const wk = weekDays(), have = Object.keys(wk).length;
+  if(!have) return {raw:en ? say(`I don't have your school timetable yet${sir}. You can add it in the settings, under the weekly programme.`, `Non ho ancora il tuo programma di scuola${sir}. Puoi metterlo nelle Impostazioni, in «Programma della settimana».`) : say(`Non ho ancora il tuo programma di scuola${sir}. Puoi metterlo nelle Impostazioni, in «Programma della settimana».`)};
+  const show = d => GIORNI[d].toUpperCase() + '\n' + wk[d].join('\n');
+  if(m[1] && /settimana/.test(m[1])){
+    const ds = [1, 2, 3, 4, 5, 6, 0].filter(d => wk[d] && wk[d].length);
+    return {raw:en ? say(`Here is your timetable for the whole week${sir}.`, `Ecco il programma di tutta la settimana${sir}.`) : say(`Ecco il programma di tutta la settimana${sir}.`), text:ds.map(show).join('\n\n')};
+  }
+  const now = new Date(), today = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+  let d;
+  if(m[1] === 'oggi') d = today;
+  else if(m[1] === 'domani') d = (today + 1) % 7;
+  else if(m[1]) d = GIORNI.map(deacc).indexOf(m[1]);
+  else {                                                   /* oggi, o il prossimo giorno di scuola se oggi hai finito */
+    d = today;
+    if(!(wk[d] && wk[d].length && mins < dayEnd(wk[d]))){ for(let i = 1; i <= 7; i++){ const x = (today + i) % 7; if(wk[x] && wk[x].length){ d = x; break; } } }
+  }
+  const off = (d - today + 7) % 7;
+  const lab = off === 0 ? 'oggi' : off === 1 ? 'domani' : GIORNI[d], labEn = off === 0 ? 'today' : off === 1 ? 'tomorrow' : 'on ' + DAYS[d];
+  if(!wk[d] || !wk[d].length) return {raw:en ? say(`There is no school ${labEn}${sir}.`, `${lab[0].toUpperCase() + lab.slice(1)} non hai scuola${sir}.`) : say(`${lab[0].toUpperCase() + lab.slice(1)} non hai scuola${sir}.`)};
+  const head = (lab === GIORNI[d] ? '' : lab[0].toUpperCase() + lab.slice(1) + ', ') + GIORNI[d];
+  return {day:d, lab, labEn,
+    ask:`(Comando «scuola»: chi ti parla vuole il programma di scuola di ${lab}${lab === GIORNI[d] ? '' : ' (' + GIORNI[d] + ')'}. Eccolo, scritto da lei o da lui:\n${wk[d].join('\n')}\nIn [VOCE] di' a chi ti parla, in breve e in modo naturale, cosa ha ${lab}: le materie in ordine con l'ora di inizio, al massimo tre frasi, senza inventare nulla. Non scrivere [TESTO]: il programma completo lo mostro io sullo schermo.)`,
+    raw:en ? say(`Here is your school timetable for ${labEn === 'today' || labEn === 'tomorrow' ? labEn : DAYS[d]}${sir}.`, `Ecco il programma di scuola di ${lab}${sir}.`) : say(`Ecco il programma di scuola di ${lab}${sir}.`),
+    text:head[0].toUpperCase() + head.slice(1) + '\n' + wk[d].join('\n')
+  };
+}
 async function turn(parts, typed, bubble, voiced){
   busy = true; interrupted = false;
   const t0 = performance.now(); let tText = 0;
@@ -1225,8 +1282,16 @@ async function turn(parts, typed, bubble, voiced){
   };
   try{
     const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
-    const canSearch = !!S.search && keys().length > 0;
-    let raw = await brain(parts, onT, canSearch ? 'ask' : null), searched = false;
+    const sc = schoolCmd(parts); offer = null;
+    const canSearch = !sc && !!S.search && keys().length > 0;
+    let raw, searched = false;
+    if(sc && !sc.ask){ raw = sc.raw; lastRun = {model:'programma', tries:1}; }       /* risposta pronta, senza chiedere al cervello */
+    else if(sc){
+      try{ raw = await brain([{text:sc.ask}], onT, null); }
+      catch(e){ raw = sc.raw; lastRun = {model:'programma', tries:1}; }       /* il cervello non risponde: il programma lo mostro lo stesso */
+      if(!voicePart(raw)) raw = sc.raw;
+    }
+    else raw = await brain(parts, onT, canSearch ? 'ask' : null);
     if(canSearch && !voicePart(raw) && /\[CERCA\]/i.test(raw)){
       /* serve un'informazione aggiornata: Jarvis avvisa e cerca su Google */
       searched = true;
@@ -1240,6 +1305,7 @@ async function turn(parts, typed, bubble, voiced){
     if(!sp.stopped) feed(raw, true);
     sp.end();
     const p = parse(raw);
+    if(sc && sc.text) p.text = sc.text;                   /* sullo schermo il programma esatto, come l'hai scritto */
     const said = typed || p.heard || 'Messaggio vocale';
     bubble.textContent = said;
     hist.push({role:'user', text:said}, {role:'model', text:raw});
@@ -1251,8 +1317,8 @@ async function turn(parts, typed, bubble, voiced){
     /* riga dei tempi: serve a capire dove si perde tempo */
     const info = () => [
       sp.started && !prev ? 'voce dopo ' + secs(sp.started - t0) : '',
-      (/gemini/i.test(run.model || 'gemini') ? 'Gemini ' : 'Groq ') + secs((tText || tAll) - t0) + (tAll - (tText || tAll) > 300 ? ' (finito a ' + secs(tAll - t0) + ')' : ''),
-      run.model || '', run.tries > 1 ? run.tries + ' tentativi' : '', run.searched ? 'con ricerca Google' : ''
+      (run.model === 'programma' ? 'programma ' : /gemini/i.test(run.model || 'gemini') ? 'Gemini ' : 'Groq ') + secs((tText || tAll) - t0) + (tAll - (tText || tAll) > 300 ? ' (finito a ' + secs(tAll - t0) + ')' : ''),
+      run.model === 'programma' ? '' : run.model || '', run.tries > 1 ? run.tries + ' tentativi' : '', run.searched ? 'con ricerca Google' : ''
     ].filter(Boolean).join(' · ');
     const tm = el('div', 'tm', '⏱ ' + info()); jm.appendChild(tm);
     const tick = setInterval(() => { if(sp.started){ tm.textContent = '⏱ ' + info(); clearInterval(tick); } }, 100);
@@ -1555,7 +1621,7 @@ function listenSR(){
     const t = text();
     if(fallback){ bubble.remove(); srBroken = true; listen(); return; }
     if(cancelled || !t){ bubble.remove(); setState('idle', cancelled ? null : 'Non ho sentito nulla. Tocca per parlare.'); return; }
-    sfx('done'); bubble.classList.remove('live'); bubble.textContent = t;
+    bubble.classList.remove('live'); bubble.textContent = t;
     turn([{text:t}], t, bubble, true);
   };
   rec.onresult = e => {
@@ -1682,25 +1748,22 @@ async function bootGreeting(){
   interrupted = false;
   const sp = makeSpeaker(); curSp = sp;
   sp.add(open);
-  if(part === 'morning') await Promise.race([loadWeather(), delay(2500)]);   /* il meteo per il saluto, mentre dice «Good morning» */
-  const week = (S.week || '').trim(), day = new Date().toLocaleDateString('it-CH', {weekday:'long'});
-  let p = null;
-  const wxs = wxText();
-  if((week && part !== 'afternoon') || (part === 'morning' && wxs)){
-    const ask = part === 'morning'
-      ? `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È mattina e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con due o tre frasi brevi: ${week ? `cosa c'è oggi nel programma della settimana, cominciando con «${en ? 'Today you have' : 'Oggi hai'}» (se per oggi il programma non indica nulla, dillo in breve)` : ''}${week && wxs ? '; poi ' : ''}${wxs ? 'il meteo di oggi in poche parole, con le temperature' : ''}. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI], [CERCA] né [TESTO].`
-      : `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È sera e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con una o due frasi brevi: se dal programma della settimana risultano compiti o impegni per stasera, ricordali; poi di' in breve cosa c'è domani. Non inventare nulla. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI] né [TESTO].`;
-    try{ if(keys().length || gkeys().length){ setState('speaking'); p = parse(await brain([{text:ask}], null, null)); } }catch(e){}
-  }
-  if(sp.stopped) return;
-  let voice = open, trad = openIt;
-  if(p && p.voice){ sp.add(p.voice); voice += ' ' + p.voice; trad += ' ' + (p.trad || ''); addJarvis(voice, '', en && S.trad ? trad.trim() : ''); }
-  else sp.add(en ? 'All systems are online.' : 'Tutti i sistemi sono operativi.');
+  /* non recita il programma: chiede soltanto se lo vuoi sapere */
+  const sc = schoolCmd([{text:'scuola'}]);
+  let q = '', qIt = '';
+  if(sc && sc.ask){
+    q = en ? `Would you like to know what you've got ${sc.labEn}?` : `Vuoi sapere cosa hai ${sc.lab}?`;
+    qIt = `Vuoi sapere cosa hai ${sc.lab}?`;
+    offer = {day:sc.day, at:Date.now()};
+  } else q = en ? 'All systems are online.' : 'Tutti i sistemi sono operativi.', qIt = 'Tutti i sistemi sono operativi.';
+  sp.add(q);
+  if(offer) addJarvis(open + ' ' + q, '', en && S.trad ? openIt + ' ' + qIt : '');
   sp.end();
   await sp.done;
   if(curSp === sp) curSp = null;
-  if(busy){ if(state === 'speaking') setState('thinking'); }
-  else if(!curSp && state === 'speaking') setState('idle');
+  if(busy){ if(state === 'speaking') setState('thinking'); return; }
+  if(!curSp && state === 'speaking') setState('idle');
+  if(offer && S.cont && !curSp && !sp.stopped && state === 'idle') listen();   /* così puoi rispondere subito «sì» */
 }
 $('bootBtn').onclick = boot;
 $('pwrBtn').onclick = () => { const b = document.body.dataset.boot; if(b === 'on') shutdown(); else if(b === 'standby') boot(); };
