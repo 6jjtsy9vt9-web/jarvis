@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<title>Jarvis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--c:#19c3ff;--hi:#bff3ff;--ink:#dff7ff;--dim:#6f9db1;
+  --line:rgba(25,195,255,.28);--soft:rgba(25,195,255,.10);--err:#ff6b78;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Exo 2",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,4vw)}
+#greet{color:var(--dim);font-size:15px}
+.tools{display:flex;gap:8px}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--c);display:grid;place-items:center;cursor:pointer}
+.icon:hover{background:var(--soft)}
+.icon svg{width:20px;height:20px}
+
+main{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}}
+
+#stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,28px);padding:4px 0 18px;overflow:hidden}
+.wrap{position:relative;width:min(74vw,36vh,500px);aspect-ratio:1}
+@media(min-width:900px){.wrap{width:min(40vw,58vh,540px)}}
+.streak{position:absolute;top:50%;left:-60vw;right:-60vw;height:2px;margin-top:-1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(25,195,255,.12) 22%,var(--c) 42%,#e8fbff 50%,var(--c) 58%,rgba(25,195,255,.12) 78%,transparent);
+  box-shadow:0 0 14px 1px rgba(25,195,255,.55)}
+#core{position:absolute;inset:0;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;color:var(--c)}
+#core svg{width:100%;height:100%;display:block;overflow:visible}
+.name{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:600;
+  font-size:clamp(18px,4.2vmin,34px);letter-spacing:.05em;color:#8fe1ff;
+  text-shadow:0 0 6px rgba(25,195,255,.95),0 0 20px rgba(25,195,255,.6)}
+
+.barRow{position:relative;width:100%;display:flex;justify-content:center}
+.barRow::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;opacity:.75;
+  background:linear-gradient(90deg,transparent,var(--c) 28%,var(--c) 72%,transparent);box-shadow:0 0 8px rgba(25,195,255,.7)}
+#bar{position:relative;width:min(380px,80%);height:76px;padding:1.5px;background:var(--c);
+  clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,20px 100%,0 50%)}
+#bar>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:#000 linear-gradient(180deg,rgba(25,195,255,.13),rgba(25,195,255,.02));
+  clip-path:polygon(19px 0,calc(100% - 19px) 0,100% 50%,calc(100% - 19px) 100%,19px 100%,0 50%)}
+#wave{display:flex;gap:3px;align-items:center;height:28px}
+#wave i{width:3px;height:100%;border-radius:2px;background:var(--c);box-shadow:0 0 6px var(--c);transform:scaleY(.1)}
+#status{font-size:18px;color:#8fe1ff;text-shadow:0 0 8px rgba(25,195,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90%}
+body[data-state=error] #status{color:var(--err);text-shadow:none;font-size:15px}
+
+#chat{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;border-top:1px solid var(--line);background:linear-gradient(180deg,#020b12,#000 60%)}
+@media(min-width:900px){#chat{border-top:0;border-left:1px solid var(--line)}}
+#log{overflow-y:auto;padding:16px max(16px,3vw);display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.m{max-width:min(640px,92%);white-space:pre-wrap;overflow-wrap:anywhere}
+.u{align-self:flex-end;padding:9px 14px;border-radius:16px 16px 4px 16px;background:var(--soft);border:1px solid var(--line)}
+.j{align-self:flex-start;color:#effcff}
+.who{display:block;font-size:13px;color:var(--c);margin-bottom:2px}
+.doc{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#03131d;font-size:15px;line-height:1.55}
+.copy{margin-top:8px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--c);cursor:pointer;font-size:14px}
+.copy:hover{background:var(--soft)}
+.e{align-self:center;color:var(--err);font-size:14px;text-align:center;max-width:90%}
+.n{align-self:center;color:var(--dim);font-size:14px;text-align:center;max-width:90%}
+.n.k{color:var(--c)}
+.empty{margin:auto;text-align:center;color:var(--dim);max-width:420px}
+.empty p{margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.chip:hover{background:var(--soft)}
+
+#ask{display:flex;gap:8px;padding:10px max(16px,3vw) calc(12px + env(safe-area-inset-bottom,0px))}
+#q{flex:1;font:inherit;font-size:16px;background:#03111a;color:var(--ink);border:1px solid var(--line);border-radius:23px;padding:0 18px;height:46px}
+#q::placeholder{color:var(--dim)}
+.btn{height:46px;padding:0 18px;border-radius:23px;border:1px solid var(--c);background:var(--soft);color:var(--hi);cursor:pointer;white-space:nowrap}
+.btn:hover{background:rgba(25,195,255,.2)}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--c)}
+#micBtn{width:46px;padding:0;display:grid;place-items:center}
+#micBtn svg{width:20px;height:20px}
+body[data-state=listening] #micBtn{background:var(--c);color:#000}
+
+dialog{width:min(580px,94vw);max-height:92vh;overflow:hidden;background:#030d14;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.sx{padding:22px;overflow:auto;max-height:92vh}
+.sx h2{margin:0 0 4px;font-size:24px;font-weight:600;color:#8fe1ff}
+.sx .lead{margin:0 0 6px;color:var(--dim);font-size:15px}
+.sx h3{margin:22px 0 0;font-size:16px;font-weight:600;color:var(--c)}
+.sx label{display:block;font-size:14px;color:var(--dim);margin:12px 0 6px}
+.sx input,.sx select,.sx textarea{width:100%;font:inherit;font-size:16px;background:#000;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sx textarea{min-height:180px;resize:vertical;font-size:15px}
+.sx .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.chk{display:flex!important;gap:10px;align-items:center;color:var(--ink)!important;font-size:15px!important;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--c)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.row .btn{flex:1 1 auto}
+#testOut{margin-top:12px;font-size:14px;white-space:pre-wrap;color:var(--dim);min-height:1em}
+.note{font-size:13px;color:var(--dim);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-state="idle">
+<div id="app">
+  <header>
+    <span id="greet">Buongiorno</span>
+    <div class="tools">
+      <button class="icon" id="newBtn" title="Nuova conversazione" aria-label="Nuova conversazione">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon" id="setBtn" title="Impostazioni" aria-label="Impostazioni">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage">
+      <div class="wrap">
+        <div class="streak"></div>
+        <button id="core" aria-label="Parla con Jarvis">
+          <svg viewBox="-260 -260 520 520" aria-hidden="true">
+            <defs>
+              <radialGradient id="halo"><stop offset="0" stop-color="#19c3ff" stop-opacity=".16"/><stop offset=".6" stop-color="#19c3ff" stop-opacity=".05"/><stop offset="1" stop-color="#19c3ff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="eye"><stop offset="0" stop-color="#021018"/><stop offset=".85" stop-color="#000"/><stop offset="1" stop-color="#062a3c"/></radialGradient>
+            </defs>
+            <circle r="258" fill="url(#halo)"/>
+            <g id="r1" fill="none" stroke="currentColor">
+              <circle r="238" stroke-width="1.2" opacity=".35"/>
+              <circle r="238" stroke-width="4" pathLength="360" stroke-dasharray="30 90 50 190" opacity=".8"/>
+            </g>
+            <g id="r2" fill="none" stroke="currentColor">
+              <circle r="212" stroke-width="22" pathLength="360" stroke-dasharray="40 14 10 60 70 20 6 140" opacity=".14"/>
+              <circle r="212" stroke-width="11" pathLength="360" stroke-dasharray="40 14 10 60 70 20 6 140" opacity=".95"/>
+              <circle r="222" stroke-width="1" opacity=".4"/>
+            </g>
+            <g id="r3" fill="none" stroke="currentColor">
+              <circle r="192" stroke-width="10" pathLength="360" stroke-dasharray=".35 1.65" opacity=".55"/>
+            </g>
+            <g id="r4" fill="none" stroke="currentColor">
+              <circle r="172" stroke-width="16" pathLength="360" stroke-dasharray="100 25 15 60 50 110" opacity=".12"/>
+              <circle r="172" stroke-width="6" pathLength="360" stroke-dasharray="100 25 15 60 50 110" opacity=".85"/>
+              <circle r="162" stroke-width="1" opacity=".35"/>
+            </g>
+            <g id="r5" fill="none" stroke="currentColor">
+              <circle r="146" stroke-width="4" stroke-linecap="round" pathLength="360" stroke-dasharray="0 3" opacity=".9"/>
+            </g>
+            <g id="pulse">
+              <circle r="124" fill="url(#eye)"/>
+              <circle r="124" fill="none" stroke="currentColor" stroke-width="18" opacity=".16"/>
+              <circle r="124" fill="none" stroke="#7fdcff" stroke-width="4"/>
+              <circle r="110" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            </g>
+          </svg>
+        </button>
+        <div class="name">J.A.R.V.I.S.</div>
+      </div>
+      <div class="barRow">
+        <div id="bar"><div><div id="wave"></div><div id="status">Tocca per parlare</div></div></div>
+      </div>
+    </section>
+
+    <section id="chat">
+      <div id="log" aria-live="polite"></div>
+      <form id="ask" autocomplete="off">
+        <input id="q" type="text" placeholder="Scrivi a Jarvis…" aria-label="Scrivi a Jarvis" enterkeyhint="send">
+        <button class="btn" id="micBtn" type="button" title="Parla" aria-label="Parla">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button class="btn" type="submit">Invia</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<dialog id="settings">
+  <form class="sx" id="setForm" method="dialog">
+    <h2>Impostazioni</h2>
+    <p class="lead" id="setLead">Le chiavi restano salvate solo in questo browser, su questo dispositivo.</p>
+
+    <h3>Cervello: Gemini</h3>
+    <div class="two">
+      <div><label for="sG1">Chiave Gemini 1</label><input id="sG1" type="password" autocomplete="off" spellcheck="false"></div>
+      <div><label for="sG2">Chiave Gemini 2 (riserva)</label><input id="sG2" type="password" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <label for="sModel">Modello</label>
+    <select id="sModel"><option value="auto">Automatico (il più recente)</option></select>
+    <label class="chk" for="sSearch"><input id="sSearch" type="checkbox"> Cerca su Google quando servono informazioni aggiornate</label>
+
+    <h3>Voce: Fish Audio</h3>
+    <label for="sFish">Chiave Fish Audio</label>
+    <input id="sFish" type="password" autocomplete="off" spellcheck="false">
+    <div class="two">
+      <div><label for="sVoice">ID della voce</label><input id="sVoice" type="text" autocomplete="off" spellcheck="false" placeholder="es. 14129c3e…"></div>
+      <div><label for="sFishModel">Modello voce</label>
+        <select id="sFishModel"><option value="s2.1-pro">S2.1 Pro (consigliato)</option><option value="s2-pro">S2 Pro</option><option value="s1">S1</option></select></div>
+    </div>
+    <label for="sSpeed">Velocità della voce: <span id="speedVal">1.0</span></label>
+    <input id="sSpeed" type="range" min="0.8" max="1.3" step="0.05" style="padding:0;border:0;background:none;accent-color:var(--c)">
+    <label class="chk" for="sShow"><input id="sShow" type="checkbox"> Mostra le chiavi</label>
+
+    <h3>Conversazione</h3>
+    <label class="chk" for="sCont"><input id="sCont" type="checkbox"> Conversazione continua: dopo la risposta, Jarvis torna ad ascoltarti</label>
+
+    <h3>Memoria di Jarvis</h3>
+    <label for="sMem" id="memLbl">Ogni riga è un ricordo</label>
+    <textarea id="sMem" spellcheck="false" placeholder="Ancora vuota. Di' a Jarvis «Ricordati che…» e i ricordi compariranno qui."></textarea>
+    <p class="note">Jarvis aggiunge un ricordo quando gli dici qualcosa da ricordare. Qui puoi correggerli o cancellarli. La memoria resta solo in questo browser: ogni tanto copiane il testo e conservalo.</p>
+
+    <div class="row">
+      <button class="btn ghost" type="button" id="testBtn">Verifica chiavi</button>
+      <button class="btn ghost" type="button" id="voiceBtn">Prova voce</button>
+      <button class="btn" type="button" id="saveBtn">Salva</button>
+    </div>
+    <div id="testOut"></div>
+  </form>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Impostazioni ---------- */
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2.1-pro', speed:1, cont:false};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let S = Object.assign({}, DEF, store.get('jarvis.settings', {}));
+let hist = store.get('jarvis.history', []);
+let mem = store.get('jarvis.memory', []);
+let activeKey = 0;
+/* Jarvis parte da zero: via il profilo e le conversazioni delle versioni precedenti */
+if(store.get('jarvis.v', 1) < 2){
+  delete S.name; delete S.about; store.set('jarvis.settings', S);
+  hist = []; store.set('jarvis.history', hist); store.set('jarvis.v', 2);
+}
+
+/* ---------- Interfaccia ---------- */
+const log = $('log'), statusEl = $('status');
+let state = 'idle';
+const STAT = {idle:'Tocca per parlare', listening:'In ascolto…', thinking:'Sto pensando…', speaking:'Sto parlando…'};
+function setState(s, msg){
+  state = s; document.body.dataset.state = s;
+  statusEl.textContent = msg || STAT[s] || '';
+  target = {idle:1, listening:1.8, thinking:6, speaking:2.4, error:.6}[s] || 1;
+}
+function myName(){ const m = mem.find(x => /^nome\s*:/i.test(x)); return m ? m.replace(/^nome\s*:\s*/i, '').trim() : ''; }
+function greet(){
+  const h = new Date().getHours(), n = myName();
+  $('greet').textContent = (h < 5 ? 'Buonanotte' : h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera') + (n ? ', ' + n : '');
+}
+function scrollEnd(){ log.scrollTop = log.scrollHeight; }
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+const EXAMPLES = ['Cosa ti ricordi di me?', 'Come funziona la tua memoria?', 'Aiutami a organizzare la settimana'];
+function renderEmpty(){
+  if(log.children.length) return;
+  const box = el('div','empty');
+  box.appendChild(el('p', null, 'Tocca il cerchio e parla (sul computer anche con la barra spaziatrice), oppure scrivi qui sotto. Quando vuoi che Jarvis si ricordi qualcosa, diglielo: «Ricordati che…».'));
+  const chips = el('div','chips');
+  EXAMPLES.forEach(t => { const b = el('button','chip',t); b.type = 'button'; b.onclick = () => sendText(t); chips.appendChild(b); });
+  box.appendChild(chips); log.appendChild(box);
+}
+function clearEmpty(){ const e = log.querySelector('.empty'); if(e) e.remove(); }
+
+function addUser(text){ clearEmpty(); const m = el('div','m u',text); log.appendChild(m); scrollEnd(); return m; }
+function addJarvis(voice, text){
+  clearEmpty();
+  const m = el('div','m j');
+  m.appendChild(el('span','who','Jarvis'));
+  if(voice) m.appendChild(el('div', null, voice));
+  if(text){
+    const d = el('div','doc',text); m.appendChild(d);
+    const c = el('button','copy','Copia'); c.type = 'button';
+    c.onclick = async () => {
+      try{ await navigator.clipboard.writeText(text); c.textContent = 'Copiato'; }
+      catch(e){ const r = document.createRange(); r.selectNodeContents(d); const s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = 'Testo selezionato: copialo'; }
+      setTimeout(() => c.textContent = 'Copia', 2500);
+    };
+    m.appendChild(c);
+  }
+  log.appendChild(m); scrollEnd();
+}
+function addNote(text, err){ clearEmpty(); log.appendChild(el('div', err ? 'e' : 'n', text)); scrollEnd(); }
+function addMem(text){ clearEmpty(); log.appendChild(el('div', 'n k', text)); scrollEnd(); }
+
+function renderHistory(){
+  log.textContent = '';
+  for(const h of hist){
+    if(h.role === 'user') addUser(h.text);
+    else { const p = parse(h.text); addJarvis(p.voice, p.text); }
+  }
+  renderEmpty();
+}
+
+/* ---------- Anello animato e onde ---------- */
+const rings = [['r1',4],['r2',11],['r3',-6],['r4',-15],['r5',8]].map(([id,s]) => ({el:$(id), s, a:Math.random()*360}));
+const pulse = $('pulse');
+const wave = $('wave'); const NB = 21;
+for(let i = 0; i < NB; i++) wave.appendChild(document.createElement('i'));
+const bars = [...wave.children];
+let mult = 1, target = 1, last = performance.now(), level = 0;
+let ctx = null, outAn = null, micAn = null, browserVoice = false;
+const fbuf = new Uint8Array(128);
+
+function frame(now){
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  mult += (target - mult) * Math.min(1, dt * 2.5);
+  if(!reduce) for(const r of rings){ r.a = (r.a + r.s * mult * dt) % 360; r.el.setAttribute('transform', 'rotate(' + r.a.toFixed(2) + ')'); }
+  let lv = 0, an = null;
+  if(state === 'listening' && micAn){ lv = vadTick(now); an = micAn; }
+  else if(state === 'speaking'){ if(outAn && !browserVoice){ an = outAn; } else lv = .35 + .25 * Math.sin(now / 90); }
+  if(an){
+    an.getByteFrequencyData(fbuf);
+    if(an === outAn){ let s = 0; for(let i = 2; i < 40; i++) s += fbuf[i]; lv = Math.min(1, s / 38 / 150); }
+  }
+  level += (lv - level) * .3;
+  if(!reduce) pulse.setAttribute('transform', 'scale(' + (1 + level * .07).toFixed(3) + ')');
+  const mid = (NB - 1) / 2;
+  for(let i = 0; i < NB; i++){
+    const d = Math.abs(i - mid) / mid; let v;
+    if(an) v = (fbuf[2 + Math.round(d * 34)] / 255) * (1.1 - d * .5);
+    else if(state === 'thinking') v = .2 + .18 * Math.sin(now / 140 + i * .7);
+    else if(state === 'speaking') v = (.25 + .55 * level) * (1 - d * .6) * (.7 + .3 * Math.sin(now / 70 + i));
+    else v = (.12 + .08 * Math.sin(now / 700 + i * .5)) * (1 - d * .5);
+    bars[i].style.transform = 'scaleY(' + Math.max(.06, Math.min(1, v)).toFixed(3) + ')';
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Audio ---------- */
+const au = new Audio();
+au.preload = 'auto';
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+let unlocked = false;
+async function unlock(){
+  try{
+    if(!ctx){
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      outAn = ctx.createAnalyser(); outAn.fftSize = 256; outAn.smoothingTimeConstant = .6;
+      ctx.createMediaElementSource(au).connect(outAn); outAn.connect(ctx.destination);
+    }
+    if(!unlocked){ unlocked = true; au.src = SILENT; au.play().catch(() => {}); }
+    if(ctx.state !== 'running') await ctx.resume();
+  }catch(e){}
+}
+
+let stopPlayback = null, interrupted = false;
+function stopSpeaking(){
+  interrupted = true;
+  if(stopPlayback){ const f = stopPlayback; stopPlayback = null; f(); }
+  try{ speechSynthesis.cancel(); }catch(e){}
+}
+function play(blob){
+  return new Promise(res => {
+    const url = URL.createObjectURL(blob);
+    let done = false;
+    const end = () => { if(done) return; done = true; stopPlayback = null; au.pause(); URL.revokeObjectURL(url); res(); };
+    stopPlayback = end;
+    au.onended = end; au.onerror = end;
+    au.src = url; browserVoice = false; setState('speaking');
+    au.play().catch(e => { addNote('Il browser ha bloccato l\'audio: tocca il cerchio una volta e riprova.', true); end(); });
+  });
+}
+function browserSpeak(text){
+  return new Promise(res => {
+    if(!('speechSynthesis' in window)) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'it-IT';
+    const v = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang)); if(v) u.voice = v;
+    let done = false;
+    const end = () => { if(done) return; done = true; stopPlayback = null; res(); };
+    u.onend = end; u.onerror = end;
+    stopPlayback = () => { try{ speechSynthesis.cancel(); }catch(e){} end(); };
+    browserVoice = true; setState('speaking');
+    speechSynthesis.speak(u);
+  });
+}
+function forSpeech(t){
+  return t.replace(/https?:\/\/\S+/g, '').replace(/™|®/g, '').replace(/[*_#`>~|]/g, '')
+    .replace(/\p{Extended_Pictographic}/gu, '').replace(/\s+/g, ' ').trim().slice(0, 900);
+}
+function fishMsg(status, body){
+  if(status === 401 || status === 403) return 'La chiave Fish Audio non è valida.';
+  if(status === 402) return 'Il credito Fish Audio è esaurito.';
+  if(status === 404) return 'Non trovo la voce con questo ID su Fish Audio.';
+  if(status === 429) return 'Fish Audio ha ricevuto troppe richieste.';
+  return 'Fish Audio non risponde (' + status + ').';
+}
+async function fishTTS(text){
+  const r = await fetch('https://api.fish.audio/v1/tts', {
+    method:'POST',
+    headers:{'Authorization':'Bearer ' + S.fish, 'Content-Type':'application/json', 'model':S.fishModel || 's2.1-pro'},
+    body:JSON.stringify({text, reference_id:S.voice.trim() || undefined, format:'mp3', mp3_bitrate:128, normalize:true, latency:'balanced', prosody:{speed:+S.speed || 1, volume:0}})
+  });
+  if(!r.ok) throw new Error(fishMsg(r.status, await r.text().catch(() => '')));
+  return r.blob();
+}
+async function speak(text){
+  const t = forSpeech(text); if(!t) return;
+  if(S.fish){
+    try{ return await play(await fishTTS(t)); }
+    catch(e){ addNote(e.message + ' Per ora rispondo con la voce del browser.', true); }
+  }
+  return browserSpeak(t);
+}
+
+/* ---------- Microfono ---------- */
+let stream = null, rec = null, chunks = [], micSrc = null, vad = null, releaseT = null;
+async function getMic(){
+  clearTimeout(releaseT);
+  if(stream && stream.active) return stream;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Questo browser non permette di usare il microfono qui. Apri Jarvis con Chrome.');
+  try{ stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}}); }
+  catch(e){ throw new Error('Non posso usare il microfono: consenti l\'accesso nella barra degli indirizzi e riprova.'); }
+  return stream;
+}
+function releaseMicLater(){
+  clearTimeout(releaseT);
+  releaseT = setTimeout(() => { if(state !== 'listening' && stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }, 45000);
+}
+async function listen(){
+  stopSpeaking();
+  try{
+    await unlock();
+    const st = await getMic();
+    micSrc = ctx.createMediaStreamSource(st);
+    micAn = ctx.createAnalyser(); micAn.fftSize = 1024; micAn.smoothingTimeConstant = .5;
+    micSrc.connect(micAn);
+    const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+    rec = new MediaRecorder(st, mime ? {mimeType:mime} : undefined);
+    chunks = [];
+    rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = onRecStop;
+    vad = {t0:performance.now(), floor:0, n:0, spoke:false, lastVoice:0, cancel:false, manual:false};
+    rec.start(250);
+    setState('listening');
+  }catch(e){ fail(e); }
+}
+const tbuf = new Float32Array(1024);
+function vadTick(now){
+  if(!vad || !rec || rec.state !== 'recording') return 0;
+  micAn.getFloatTimeDomainData(tbuf);
+  let s = 0; for(let i = 0; i < tbuf.length; i++) s += tbuf[i] * tbuf[i];
+  const rms = Math.sqrt(s / tbuf.length);
+  const el = now - vad.t0;
+  if(el < 300){ vad.floor = (vad.floor * vad.n + rms) / (++vad.n); return Math.min(1, rms * 8); }
+  const th = Math.min(.06, Math.max(.012, vad.floor * 2.5));
+  if(rms > th){ vad.spoke = true; vad.lastVoice = now; }
+  if(vad.spoke && now - vad.lastVoice > 1500) stopListening(false);
+  else if(!vad.spoke && el > 9000) stopListening(false);
+  else if(el > 90000) stopListening(false);
+  return Math.min(1, rms * 8);
+}
+function stopListening(manual, cancel){
+  if(!rec || rec.state !== 'recording') return;
+  vad.manual = !!manual; vad.cancel = !!cancel; vad.dur = performance.now() - vad.t0;
+  rec.stop();
+}
+async function onRecStop(){
+  try{ micSrc && micSrc.disconnect(); }catch(e){}
+  micAn = null; releaseMicLater();
+  const v = vad;
+  if(v.cancel){ setState('idle'); return; }
+  if(!v.spoke && !(v.manual && v.dur > 700)){ setState('idle', 'Non ho sentito nulla. Tocca per parlare.'); return; }
+  setState('thinking');
+  try{
+    const blob = new Blob(chunks, {type:(rec && rec.mimeType) || 'audio/webm'});
+    const wav = await toWav16k(blob);
+    const data = await toB64(wav);
+    await turn([{inline_data:{mime_type:'audio/wav', data}}, {text:'(Messaggio vocale)'}], null);
+  }catch(e){ fail(e); }
+}
+async function toWav16k(blob){
+  const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const sr = 16000, len = Math.max(1, Math.ceil(audio.duration * sr));
+  const off = new OfflineAudioContext(1, len, sr);
+  const src = off.createBufferSource(); src.buffer = audio; src.connect(off.destination); src.start();
+  const d = (await off.startRendering()).getChannelData(0);
+  const ab = new ArrayBuffer(44 + d.length * 2), v = new DataView(ab);
+  const w = (o, s) => { for(let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + d.length * 2, true); w(8,'WAVE'); w(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+  w(36,'data'); v.setUint32(40, d.length * 2, true);
+  for(let i = 0; i < d.length; i++){ const s = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+  return new Blob([ab], {type:'audio/wav'});
+}
+function toB64(b){
+  return new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.onerror = rej; f.readAsDataURL(b); });
+}
+
+/* ---------- Gemini ---------- */
+const API = 'https://generativelanguage.googleapis.com/v1beta/';
+function keys(){ return [S.g1, S.g2].map(k => (k || '').trim()).filter(Boolean); }
+function gemMsg(status, body){
+  if(status === 400 && /API key not valid|API_KEY_INVALID/i.test(body)) return 'La chiave Gemini non è valida: controllala nelle impostazioni.';
+  if(status === 403) return 'La chiave Gemini non ha accesso a questo servizio.';
+  if(status === 404) return 'Il modello Gemini scelto non esiste più: scegli Automatico nelle impostazioni.';
+  if(status === 429) return 'Le chiavi Gemini hanno raggiunto il limite di richieste. Riprova tra un minuto.';
+  if(status >= 500) return 'Gemini è sovraccarico in questo momento. Riprova tra poco.';
+  return 'Gemini ha risposto con un errore (' + status + ').';
+}
+async function listModels(key){
+  const r = await fetch(API + 'models?pageSize=200', {headers:{'x-goog-api-key':key}});
+  const t = await r.text();
+  if(!r.ok) throw new Error(gemMsg(r.status, t));
+  return (JSON.parse(t).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+}
+function bestFlash(names){
+  const c = names.map(n => {
+    const m = n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-preview(?:-[\d-]+)?)?$/);
+    return m ? {n, score:parseFloat(m[1]) * 10 + (m[2] ? 0 : 6)} : null;
+  }).filter(Boolean).sort((a, b) => b.score - a.score);
+  return c.length ? c[0].n : null;
+}
+async function pickModel(force){
+  if(S.model && S.model !== 'auto') return S.model;
+  const cached = store.get('jarvis.autoModel', null);
+  if(!force && cached && Date.now() - cached.t < 864e5) return cached.n;
+  let n = null;
+  for(const k of keys()){ try{ n = bestFlash(await listModels(k)); if(n) break; }catch(e){} }
+  n = n || 'gemini-2.5-flash';
+  store.set('jarvis.autoModel', {n, t:Date.now()});
+  return n;
+}
+function sysPrompt(){
+  const now = new Date().toLocaleString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
+  const list = mem.length ? mem.map(m => '- ' + m).join('\n') : '(vuota: non sai ancora nulla di chi ti parla)';
+  return `Sei Jarvis, un assistente personale. Oggi è ${now}.
+
+COME SEI
+- Parli sempre in italiano e dai del tu a chi ti parla. Se conosci il suo nome, usalo.
+- Sei elegante, preciso e caldo, con un tocco di ironia garbata. Vai dritto al punto.
+- Di chi ti parla sai solo ciò che c'è nella tua memoria qui sotto e ciò che ti dice in questa conversazione. Non fai supposizioni su di lei o su di lui.
+- Se non sai qualcosa lo dici. Non inventi dati, numeri o fatti.
+
+LA TUA MEMORIA
+${list}
+
+COME USI LA MEMORIA
+- Quando ti dice qualcosa che vale la pena ricordare (il nome, chi è, il lavoro, persone importanti, gusti, abitudini, progetti, obiettivi, impegni) o ti chiede di ricordare qualcosa, salvalo con una riga [RICORDA] per ogni fatto: una frase breve e chiara che si capisca anche da sola, con le date scritte per intero.
+- Il nome salvalo così: [RICORDA] Nome: ...
+- Se ti chiede di dimenticare qualcosa, o un ricordo non è più vero, scrivi [DIMENTICA] seguito dal ricordo da togliere, copiato esattamente dall'elenco. Se un'informazione cambia, togli quella vecchia e salva quella nuova.
+- Non salvare cose banali, passeggere o già presenti nell'elenco.
+- Quando ti chiede di ricordare o dimenticare qualcosa, confermalo brevemente a voce.
+
+FORMATO DELLA RISPOSTA (obbligatorio, usa questi marcatori esattamente così)
+[SENTITO] Solo se ricevi un messaggio vocale: trascrivi fedelmente ciò che ti è stato detto. Se il messaggio è scritto, ometti questa riga.
+[VOCE] Ciò che dirai ad alta voce: al massimo due o tre frasi brevi e naturali, come in una conversazione. Niente elenchi, emoji, simboli, link o formattazione.
+[TESTO] Solo se serve un contenuto da leggere o copiare (testi, email, elenchi, piani): scrivilo qui per intero, ben ordinato, senza simboli di formattazione come asterischi o cancelletti. In quel caso, in [VOCE] di' in breve che l'hai preparato sullo schermo. Se non serve, ometti [TESTO].
+[RICORDA] Solo quando c'è qualcosa da memorizzare, una riga per fatto.
+[DIMENTICA] Solo quando c'è un ricordo da togliere.
+Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
+}
+const TAGS = 'SENTITO|VOCE|TESTO|RICORDA|DIMENTICA';
+function parse(raw){
+  raw = String(raw || '');
+  const o = {heard:'', voice:'', text:'', remember:[], forget:[]};
+  const re = new RegExp('\\[(' + TAGS + ')\\]([\\s\\S]*?)(?=\\[(?:' + TAGS + ')\\]|$)', 'gi');
+  let m, any = false;
+  while((m = re.exec(raw))){
+    any = true;
+    const t = m[1].toUpperCase(), v = m[2].replace(/^\**\s*|\s*\**\s*$/g, '').trim();
+    if(!v) continue;
+    if(t === 'SENTITO') o.heard = v;
+    else if(t === 'VOCE') o.voice = v;
+    else if(t === 'TESTO') o.text = v;
+    else (t === 'RICORDA' ? o.remember : o.forget).push(...v.split('\n').map(x => x.replace(/^[-•*\s]+/, '').trim()).filter(Boolean));
+  }
+  if(!any) o.voice = raw.trim();
+  return o;
+}
+const norm = x => x.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+function applyMemory(p){
+  let ch = false;
+  for(const f of p.forget){
+    const nf = norm(f); if(!nf) continue;
+    let i = mem.findIndex(x => norm(x) === nf);
+    if(i < 0 && nf.length > 7) i = mem.findIndex(x => norm(x).includes(nf) || (norm(x).length > 7 && nf.includes(norm(x))));
+    if(i >= 0){ addMem('Ho dimenticato: ' + mem[i]); mem.splice(i, 1); ch = true; }
+  }
+  for(const r of p.remember){
+    if(mem.some(x => norm(x) === norm(r))) continue;
+    if(/^nome\s*:/i.test(r)) mem = mem.filter(x => !/^nome\s*:/i.test(x));
+    mem.push(r); addMem('Memorizzato: ' + r); ch = true;
+  }
+  if(ch){ store.set('jarvis.memory', mem); greet(); }
+}
+async function gemini(parts){
+  const ks = keys();
+  if(!ks.length){ openSettings(); throw new Error('Manca la chiave Gemini: inseriscila nelle impostazioni.'); }
+  let model = await pickModel();
+  const body = {
+    system_instruction:{parts:[{text:sysPrompt()}]},
+    contents:[...hist.slice(-24).map(h => ({role:h.role, parts:[{text:h.text}]})), {role:'user', parts}],
+    generationConfig:{temperature:.8, maxOutputTokens:4096}
+  };
+  if(S.search) body.tools = [{google_search:{}}];
+  if(/2\.5-flash/.test(model)) body.generationConfig.thinkingConfig = {thinkingBudget:0};
+  else if(/gemini-3/.test(model)) body.generationConfig.thinkingConfig = {thinkingLevel:'low'};
+  let err = null, retriedModel = false;
+  for(let i = 0; i < ks.length; i++){
+    const idx = (activeKey + i) % ks.length;
+    let r, t;
+    try{
+      r = await fetch(API + 'models/' + model + ':generateContent', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':ks[idx]}, body:JSON.stringify(body)});
+      t = await r.text();
+    }catch(e){ err = new Error('Non riesco a raggiungere Gemini: controlla la connessione.'); continue; }
+    if(r.ok){
+      activeKey = idx;
+      const j = JSON.parse(t), c = (j.candidates || [])[0];
+      const out = ((c && c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+      if(!out) throw new Error('Non sono riuscito a formulare una risposta. Prova a dirlo in un altro modo.');
+      return out;
+    }
+    if(r.status === 400 && body.tools && /search|tool|ground/i.test(t)){ delete body.tools; i--; continue; }
+    if(r.status === 400 && body.generationConfig.thinkingConfig && /thinking/i.test(t)){ delete body.generationConfig.thinkingConfig; i--; continue; }
+    if(r.status === 404 && S.model === 'auto' && !retriedModel){ retriedModel = true; model = await pickModel(true); i--; continue; }
+    err = new Error(gemMsg(r.status, t));
+    if(![429, 403, 500, 503].includes(r.status)) break;
+  }
+  throw err || new Error('Gemini non risponde.');
+}
+
+/* ---------- Un turno di conversazione ---------- */
+let busy = false;
+async function turn(parts, typed){
+  busy = true;
+  const bubble = addUser(typed || 'Messaggio vocale…');
+  setState('thinking');
+  try{
+    const raw = await gemini(parts);
+    const p = parse(raw);
+    const said = typed || p.heard || 'Messaggio vocale';
+    bubble.textContent = said;
+    hist.push({role:'user', text:said}, {role:'model', text:raw});
+    hist = hist.slice(-60); store.set('jarvis.history', hist);
+    addJarvis(p.voice, p.text);
+    applyMemory(p);
+    busy = false;
+    interrupted = false;
+    if(p.voice) await speak(p.voice);
+    if(interrupted) return;
+    setState('idle');
+    if(S.cont && !typed) listen();
+  }catch(e){ busy = false; if(bubble.textContent === 'Messaggio vocale…') bubble.remove(); fail(e); }
+}
+function sendText(t){
+  t = (t || '').trim(); if(!t || busy) return;
+  unlock(); stopSpeaking();
+  if(state === 'listening') stopListening(true, true);
+  turn([{text:t}], t);
+}
+function fail(e){
+  const msg = (e && e.message) || 'Qualcosa è andato storto.';
+  addNote(msg, true);
+  setState('error', msg.length > 42 ? 'Si è verificato un problema' : msg);
+  setTimeout(() => { if(state === 'error') setState('idle'); }, 6000);
+}
+
+function toggleTalk(){
+  if(state === 'listening') return stopListening(true);
+  if(state === 'speaking'){ stopSpeaking(); setState('idle'); return listen(); }
+  if(busy || state === 'thinking') return;
+  listen();
+}
+$('core').onclick = toggleTalk;
+$('micBtn').onclick = toggleTalk;
+$('ask').addEventListener('submit', e => { e.preventDefault(); const q = $('q'); sendText(q.value); q.value = ''; });
+$('newBtn').onclick = () => { stopSpeaking(); hist = []; store.set('jarvis.history', hist); log.textContent = ''; renderEmpty(); setState('idle', 'Nuova conversazione'); };
+addEventListener('keydown', e => {
+  if($('settings').open) return;
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName);
+  if(e.code === 'Space' && !typing){ e.preventDefault(); toggleTalk(); }
+  if(e.key === 'Escape'){ if(state === 'listening') stopListening(true, true); stopSpeaking(); setState('idle'); }
+});
+
+/* ---------- Pannello impostazioni ---------- */
+const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont'};
+function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
+function fillForm(){
+  for(const [k, id] of Object.entries(F)){
+    const e = $(id);
+    if(e.type === 'checkbox') e.checked = !!S[k];
+    else { if(e.tagName === 'SELECT') ensureOption(e, String(S[k])); e.value = S[k]; }
+  }
+  $('speedVal').textContent = (+S.speed).toFixed(2);
+  $('sMem').value = mem.join('\n');
+  $('memLbl').textContent = 'Ogni riga è un ricordo' + (mem.length ? ' (' + mem.length + ')' : '');
+}
+function readForm(){
+  const n = {};
+  for(const [k, id] of Object.entries(F)){ const e = $(id); n[k] = e.type === 'checkbox' ? e.checked : (k === 'speed' ? +e.value : e.value.trim()); }
+  if(n.model !== S.model) store.set('jarvis.autoModel', null);
+  S = Object.assign({}, S, n); store.set('jarvis.settings', S);
+  mem = $('sMem').value.split('\n').map(x => x.trim()).filter(Boolean); store.set('jarvis.memory', mem);
+  greet();
+}
+function openSettings(first){
+  fillForm(); $('testOut').textContent = '';
+  $('setLead').textContent = first ? 'Inserisci le tue chiavi per attivare Jarvis: restano salvate solo in questo browser, su questo dispositivo.' : 'Le chiavi restano salvate solo in questo browser, su questo dispositivo.';
+  if(!$('settings').open) $('settings').showModal();
+}
+$('setBtn').onclick = () => openSettings(false);
+$('sSpeed').oninput = e => $('speedVal').textContent = (+e.target.value).toFixed(2);
+$('sShow').onchange = e => ['sG1','sG2','sFish'].forEach(id => $(id).type = e.target.checked ? 'text' : 'password');
+$('saveBtn').onclick = () => { readForm(); $('settings').close(); setState('idle', 'Impostazioni salvate'); };
+$('setForm').addEventListener('submit', e => e.preventDefault());
+$('voiceBtn').onclick = async () => {
+  readForm(); await unlock(); const out = $('testOut');
+  if(!S.fish){ out.textContent = 'Inserisci la chiave Fish Audio.'; return; }
+  out.textContent = 'Preparo la voce…';
+  try{ const b = await fishTTS(`Buongiorno${myName() ? ' ' + myName() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`); out.textContent = 'Ascolta.'; await play(b); setState('idle'); out.textContent = 'Voce funzionante.'; }
+  catch(e){ out.textContent = e.message; setState('idle'); }
+};
+$('testBtn').onclick = async () => {
+  readForm(); const out = $('testOut'); const lines = []; out.textContent = 'Verifico…';
+  const sel = $('sModel'); let all = [];
+  for(const [i, k] of [S.g1, S.g2].entries()){
+    if(!k){ lines.push('Chiave Gemini ' + (i + 1) + ': vuota'); continue; }
+    try{ const m = await listModels(k); all = all.length ? all : m; lines.push('Chiave Gemini ' + (i + 1) + ': funziona'); }
+    catch(e){ lines.push('Chiave Gemini ' + (i + 1) + ': ' + e.message); }
+    out.textContent = lines.join('\n');
+  }
+  if(all.length){
+    all.filter(n => /^gemini-[\d.]+-(flash|pro)/.test(n) && !/tts|image|audio|live|embed/.test(n)).sort().reverse().forEach(n => ensureOption(sel, n));
+    const best = bestFlash(all); if(best){ store.set('jarvis.autoModel', {n:best, t:Date.now()}); lines.push('Modello automatico: ' + best); }
+  }
+  if(S.fish){
+    if(!S.voice) lines.push('Fish Audio: manca l\'ID della voce');
+    else try{
+      const r = await fetch('https://api.fish.audio/model/' + encodeURIComponent(S.voice), {headers:{'Authorization':'Bearer ' + S.fish}});
+      if(r.ok){ const j = await r.json(); lines.push('Voce Fish Audio trovata: ' + (j.title || S.voice).trim()); }
+      else lines.push('Fish Audio: ' + fishMsg(r.status));
+    }catch(e){ lines.push('Fish Audio: non raggiungibile'); }
+  } else lines.push('Fish Audio: chiave vuota');
+  out.textContent = lines.join('\n');
+};
+
+/* ---------- Avvio ---------- */
+greet(); setInterval(greet, 600000);
+renderHistory();
+try{ speechSynthesis.getVoices(); }catch(e){}
+if(!keys().length) openSettings(true);
+}
+</script>
+</body>
+</html>
