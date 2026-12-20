@@ -70,6 +70,7 @@ body[data-state=error] #status{color:var(--err);text-shadow:none;font-size:15px}
 .u{align-self:flex-end;padding:9px 14px;border-radius:16px 16px 4px 16px;background:var(--soft);border:1px solid var(--line)}
 .j{align-self:flex-start;color:#effcff}
 .who{display:block;font-size:13px;color:var(--c);margin-bottom:2px}
+.tr{margin-top:3px;color:var(--dim);font-size:15px;font-style:italic}
 .doc{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#03131d;font-size:15px;line-height:1.55}
 .copy{margin-top:8px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--c);cursor:pointer;font-size:14px}
 .copy:hover{background:var(--soft)}
@@ -206,6 +207,9 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <div><label for="sFishModel">Modello voce</label>
         <select id="sFishModel"><option value="s2.1-pro">S2.1 Pro (consigliato)</option><option value="s2-pro">S2 Pro</option><option value="s1">S1</option></select></div>
     </div>
+    <label for="sLang">Lingua in cui parla Jarvis</label>
+    <select id="sLang"><option value="en">Inglese (consigliato con la voce di Jarvis)</option><option value="it">Italiano</option></select>
+    <label class="chk" for="sTrad"><input id="sTrad" type="checkbox"> Mostra la traduzione in italiano sotto le risposte in inglese</label>
     <label for="sSpeed">Velocità della voce: <span id="speedVal">1.0</span></label>
     <input id="sSpeed" type="range" min="0.8" max="1.3" step="0.05" style="padding:0;border:0;background:none;accent-color:var(--c)">
     <label class="chk" for="sShow"><input id="sShow" type="checkbox"> Mostra le chiavi</label>
@@ -224,6 +228,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
+    <p class="note">Versione 1.2</p>
   </form>
 </dialog>
 
@@ -233,7 +238,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2.1-pro', speed:1, cont:false};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2.1-pro', speed:1, cont:false, lang:'en', trad:true};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -277,11 +282,12 @@ function renderEmpty(){
 function clearEmpty(){ const e = log.querySelector('.empty'); if(e) e.remove(); }
 
 function addUser(text){ clearEmpty(); const m = el('div','m u',text); log.appendChild(m); scrollEnd(); return m; }
-function addJarvis(voice, text){
+function addJarvis(voice, text, trad){
   clearEmpty();
   const m = el('div','m j');
   m.appendChild(el('span','who','Jarvis'));
   if(voice) m.appendChild(el('div', null, voice));
+  if(trad && trad !== voice) m.appendChild(el('div', 'tr', trad));
   if(text){
     const d = el('div','doc',text); m.appendChild(d);
     const c = el('button','copy','Copia'); c.type = 'button';
@@ -301,7 +307,7 @@ function renderHistory(){
   log.textContent = '';
   for(const h of hist){
     if(h.role === 'user') addUser(h.text);
-    else { const p = parse(h.text); addJarvis(p.voice, p.text); }
+    else { const p = parse(h.text); addJarvis(p.voice, p.text, p.trad); }
   }
   renderEmpty();
 }
@@ -380,8 +386,10 @@ function browserSpeak(text){
   return new Promise(res => {
     if(!('speechSynthesis' in window)) return res();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'it-IT';
-    const v = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang)); if(v) u.voice = v;
+    const en = S.lang === 'en';
+    u.lang = en ? 'en-GB' : 'it-IT';
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find(v => v.lang === u.lang) || vs.find(v => (en ? /^en/i : /^it/i).test(v.lang)); if(v) u.voice = v;
     let done = false;
     const end = () => { if(done) return; done = true; stopPlayback = null; res(); };
     u.onend = end; u.onerror = end;
@@ -540,10 +548,11 @@ async function pickModel(force){
 function sysPrompt(){
   const now = new Date().toLocaleString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
   const list = mem.length ? mem.map(m => '- ' + m).join('\n') : '(vuota: non sai ancora nulla di chi ti parla)';
+  const en = S.lang === 'en';
   return `Sei Jarvis, un assistente personale. Oggi è ${now}.
 
 COME SEI
-- Parli sempre in italiano e dai del tu a chi ti parla. Se conosci il suo nome, usalo.
+${en ? "- Parli in inglese britannico, con il tono di un maggiordomo inglese elegante e discreto, anche quando ti parlano in italiano. Capisci perfettamente l'italiano. Se conosci il suo nome, usalo." : "- Parli sempre in italiano e dai del tu a chi ti parla. Se conosci il suo nome, usalo."}
 - Sei elegante, preciso e caldo, con un tocco di ironia garbata. Vai dritto al punto.
 - Di chi ti parla sai solo ciò che c'è nella tua memoria qui sotto e ciò che ti dice in questa conversazione. Non fai supposizioni su di lei o su di lui.
 - Se non sai qualcosa lo dici. Non inventi dati, numeri o fatti.
@@ -560,16 +569,16 @@ COME USI LA MEMORIA
 
 FORMATO DELLA RISPOSTA (obbligatorio, usa questi marcatori esattamente così)
 [SENTITO] Solo se ricevi un messaggio vocale: trascrivi fedelmente ciò che ti è stato detto. Se il messaggio è scritto, ometti questa riga.
-[VOCE] Ciò che dirai ad alta voce: al massimo due o tre frasi brevi e naturali, come in una conversazione. Niente elenchi, emoji, simboli, link o formattazione.
-[TESTO] Solo se serve un contenuto da leggere o copiare (testi, email, elenchi, piani): scrivilo qui per intero, ben ordinato, senza simboli di formattazione come asterischi o cancelletti. In quel caso, in [VOCE] di' in breve che l'hai preparato sullo schermo. Se non serve, ometti [TESTO].
-[RICORDA] Solo quando c'è qualcosa da memorizzare, una riga per fatto.
+[VOCE] Ciò che dirai ad alta voce${en ? ', sempre in inglese' : ''}: al massimo due o tre frasi brevi e naturali, come in una conversazione. Niente elenchi, emoji, simboli, link o formattazione.
+[TESTO] Solo se serve un contenuto da leggere o copiare (testi, email, elenchi, piani): scrivilo qui per intero, ben ordinato, senza simboli di formattazione come asterischi o cancelletti. In quel caso, in [VOCE] di' in breve che l'hai preparato sullo schermo. Se non serve, ometti [TESTO].${en ? ' Scrivi [TESTO] nella lingua che ti viene chiesta; se non viene specificata, in italiano.' : ''}${en && S.trad ? "\n[ITALIANO] La traduzione italiana fedele e naturale di ciò che hai scritto in [VOCE]." : ''}
+[RICORDA] Solo quando c'è qualcosa da memorizzare, una riga per fatto, sempre in italiano.
 [DIMENTICA] Solo quando c'è un ricordo da togliere.
 Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
 }
-const TAGS = 'SENTITO|VOCE|TESTO|RICORDA|DIMENTICA';
+const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA';
 function parse(raw){
   raw = String(raw || '');
-  const o = {heard:'', voice:'', text:'', remember:[], forget:[]};
+  const o = {heard:'', voice:'', trad:'', text:'', remember:[], forget:[]};
   const re = new RegExp('\\[(' + TAGS + ')\\]([\\s\\S]*?)(?=\\[(?:' + TAGS + ')\\]|$)', 'gi');
   let m, any = false;
   while((m = re.exec(raw))){
@@ -578,6 +587,7 @@ function parse(raw){
     if(!v) continue;
     if(t === 'SENTITO') o.heard = v;
     else if(t === 'VOCE') o.voice = v;
+    else if(t === 'ITALIANO') o.trad = v;
     else if(t === 'TESTO') o.text = v;
     else (t === 'RICORDA' ? o.remember : o.forget).push(...v.split('\n').map(x => x.replace(/^[-•*\s]+/, '').trim()).filter(Boolean));
   }
@@ -649,7 +659,7 @@ async function turn(parts, typed){
     bubble.textContent = said;
     hist.push({role:'user', text:said}, {role:'model', text:raw});
     hist = hist.slice(-60); store.set('jarvis.history', hist);
-    addJarvis(p.voice, p.text);
+    addJarvis(p.voice, p.text, p.trad);
     applyMemory(p);
     busy = false;
     interrupted = false;
@@ -690,7 +700,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- Pannello impostazioni ---------- */
-const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont'};
+const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
 function fillForm(){
   for(const [k, id] of Object.entries(F)){
@@ -724,7 +734,7 @@ $('voiceBtn').onclick = async () => {
   readForm(); await unlock(); const out = $('testOut');
   if(!S.fish){ out.textContent = 'Inserisci la chiave Fish Audio.'; return; }
   out.textContent = 'Preparo la voce…';
-  try{ const b = await fishTTS(`Buongiorno${myName() ? ' ' + myName() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`); out.textContent = 'Ascolta.'; await play(b); setState('idle'); out.textContent = 'Voce funzionante.'; }
+  try{ const b = await fishTTS(S.lang === 'en' ? `Good day${myName() ? ', ' + myName() : ''}. Jarvis at your service. All systems are online.` : `Buongiorno${myName() ? ' ' + myName() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`); out.textContent = 'Ascolta.'; await play(b); setState('idle'); out.textContent = 'Voce funzionante.'; }
   catch(e){ out.textContent = e.message; setState('idle'); }
 };
 $('testBtn').onclick = async () => {
