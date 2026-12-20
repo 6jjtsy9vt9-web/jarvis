@@ -179,13 +179,19 @@ body.pd3{background-color:#000}
 body.pd1 .name{opacity:0;filter:blur(6px);transform:scale(1.08)}
 body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet,body.pd1 .tools{opacity:0;pointer-events:none}
 body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
+body.building .wrap{transition:none}
+#coreG,#haloC,.sweep{transition:opacity .7s ease}
+body.coreOff #coreG,body.coreOff #haloC,body.coreOff .sweep{opacity:0}
+.streak{transform-origin:50% 50%}
+body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
+@keyframes streakIn{0%{transform:scaleX(0);opacity:0}25%{opacity:1}100%{transform:scaleX(1);opacity:1}}
 .hl{display:flex;align-items:center;gap:12px}
 #pwrBtn{position:relative;z-index:60;color:var(--dim);border-color:rgba(111,157,177,.35);transition:color .4s,border-color .4s,box-shadow .4s}
 #pwrBtn.on{color:var(--c);border-color:var(--line);box-shadow:0 0 10px rgba(25,195,255,.35)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body data-state="idle" data-boot="standby" class="pd1 pd2 pd3">
+<body data-state="idle" data-boot="standby" class="pd1 pd2 pd3 coreOff">
 <div id="app">
   <header>
     <div class="hl">
@@ -217,8 +223,13 @@ body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
               <radialGradient id="eye" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#0a4a70"/><stop offset=".5" stop-color="#031b2e"/><stop offset="1" stop-color="#010a13"/></radialGradient>
               <radialGradient id="glint" cx="50%" cy="50%"><stop offset="0" stop-color="#e8fbff" stop-opacity=".22"/><stop offset="1" stop-color="#e8fbff" stop-opacity="0"/></radialGradient>
               <path id="arcTxt" d="M-229 0A229 229 0 1 1 229 0A229 229 0 1 1 -229 0"/>
+              <mask id="buildMask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600">
+                <circle id="bm1" r="137" fill="none" stroke="#fff" stroke-width="274" pathLength="360" stroke-dasharray="0 360"/>
+                <circle id="bm2" r="137" fill="none" stroke="#fff" stroke-width="274" pathLength="360" stroke-dasharray="0 360" transform="rotate(180)"/>
+              </mask>
             </defs>
-            <circle r="258" fill="url(#halo)"/>
+            <circle id="haloC" r="258" fill="url(#halo)"/>
+            <g id="ringsAll">
             <g fill="none" stroke="currentColor">
               <circle r="252" stroke-width="5" pathLength="360" stroke-dasharray=".22 2.78" opacity=".4"/>
               <circle r="252" stroke-width="11" pathLength="360" stroke-dasharray=".55 29.45" stroke-dashoffset=".27" opacity=".9"/>
@@ -251,6 +262,8 @@ body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
             <g id="r7" fill="none" stroke="currentColor">
               <circle r="135" stroke-width="2.5" pathLength="360" stroke-dasharray="58 22 14 40 90 26 6 104" opacity=".7"/>
             </g>
+            </g>
+            <g id="coreG">
             <g id="pulse">
               <circle r="124" fill="url(#eye)"/>
               <circle r="118" fill="url(#glint)"/>
@@ -258,6 +271,7 @@ body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
               <circle r="124" fill="none" stroke="#9fe6ff" stroke-width="4"/>
               <circle r="110" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
               <circle r="100" fill="none" stroke="currentColor" stroke-width="6" pathLength="360" stroke-dasharray=".2 4.8" opacity=".35"/>
+            </g>
             </g>
           </svg>
         </button>
@@ -360,7 +374,7 @@ body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 2.1</p>
+    <p class="note">Versione 2.2</p>
   </form>
 </dialog>
 
@@ -1194,6 +1208,16 @@ function centerGlow(){
   if(st.height) $('stage').style.setProperty('--cy', ((o.top + o.height / 2 - st.top) / st.height * 100).toFixed(1) + '%');
 }
 centerGlow(); addEventListener('resize', centerGlow);
+function buildArc(a){
+  for(const id of ['bm1', 'bm2']){ const c = $(id); c.setAttribute('stroke-dasharray', (2 * a) + ' ' + (360 - 2 * a)); c.setAttribute('stroke-dashoffset', a); }
+}
+function animate(ms, fn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    const step = now => { let k = Math.min(1, (now - t0) / ms); k = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; fn(k); if(k < 1) requestAnimationFrame(step); else res(); };
+    requestAnimationFrame(step);
+  });
+}
 function spark(kind){ const e = $('spark'); e.className = ''; void e.offsetWidth; e.className = kind; }
 function showStandby(){
   bootBox.style.display = ''; bootBox.classList.add('gone');
@@ -1215,6 +1239,7 @@ async function shutdown(){
   document.body.classList.add('pd3'); spark('off');    /* il blu si ritira nel centro e si spegne */
   await delay(1600);
   document.body.dataset.boot = 'standby'; mult = target = .25;
+  document.body.classList.add('coreOff');
   await delay(400);
   showStandby();
   powering = false;
@@ -1239,12 +1264,21 @@ async function boot(){
   bootBox.classList.add('gone');                       /* resta solo il nero */
   await delay(650);
   bootBox.style.display = 'none';
-  target = 7; mult = 7;
-  document.body.classList.remove('pd3'); spark('on');  /* il blu si accende dal centro */
-  await delay(550);
-  document.body.classList.remove('pd2');               /* compaiono i cerchi */
-  await delay(750);
-  document.body.classList.remove('pd1');               /* scritta, barra e chat */
+  /* 1) la linea di Jarvis passa in mezzo */
+  const rings = $('ringsAll'); buildArc(0); rings.setAttribute('mask', 'url(#buildMask)');
+  document.body.classList.add('building');
+  document.body.classList.remove('pd2');
+  document.body.classList.add('lineIn'); spark('on');
+  target = 6; mult = 6;
+  await delay(500);
+  /* 2) dalla linea si crea il cerchio, mentre il blu si allarga */
+  document.body.classList.remove('pd3');
+  await animate(1400, k => buildArc(90 * k));
+  rings.removeAttribute('mask');
+  document.body.classList.remove('coreOff');           /* si accende il nucleo */
+  await delay(500);
+  /* 3) poi il resto */
+  document.body.classList.remove('pd1', 'building', 'lineIn');
   document.body.dataset.boot = 'on'; setState('idle'); updPwr(); greet();
   powering = false; lastAct = Date.now();
   if(!keys().length){ openSettings(true); return; }
