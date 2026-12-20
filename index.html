@@ -205,7 +205,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <div class="two">
       <div><label for="sVoice">ID della voce</label><input id="sVoice" type="text" autocomplete="off" spellcheck="false" placeholder="es. 14129c3e…"></div>
       <div><label for="sFishModel">Modello voce</label>
-        <select id="sFishModel"><option value="s2.1-pro">S2.1 Pro (consigliato)</option><option value="s2-pro">S2 Pro</option><option value="s1">S1</option></select></div>
+        <select id="sFishModel"><option value="s2-pro">S2 Pro (più veloce, consigliato)</option><option value="s2.1-pro">S2.1 Pro (più recente, più lento)</option><option value="s1">S1</option></select></div>
     </div>
     <label for="sLang">Lingua in cui parla Jarvis</label>
     <select id="sLang"><option value="en">Inglese (consigliato con la voce di Jarvis)</option><option value="it">Italiano</option></select>
@@ -228,7 +228,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 1.4</p>
+    <p class="note">Versione 1.5</p>
   </form>
 </dialog>
 
@@ -238,7 +238,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2.1-pro', speed:1, cont:false, lang:'en', trad:true};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -251,6 +251,10 @@ let activeKey = 0;
 if(store.get('jarvis.v', 1) < 2){
   delete S.name; delete S.about; store.set('jarvis.settings', S);
   hist = []; store.set('jarvis.history', hist); store.set('jarvis.v', 2);
+}
+if(store.get('jarvis.v', 1) < 3){
+  if(S.fishModel === 's2.1-pro') S.fishModel = 's2-pro';
+  store.set('jarvis.settings', S); store.set('jarvis.v', 3);
 }
 
 /* ---------- Interfaccia ---------- */
@@ -365,23 +369,13 @@ async function unlock(){
   }catch(e){}
 }
 
-let stopPlayback = null, interrupted = false;
+let stopPlayback = null, interrupted = false, curSp = null;
+const SR_OUT = 44100;
 function stopSpeaking(){
   interrupted = true;
+  if(curSp){ curSp.stop(); curSp = null; }
   if(stopPlayback){ const f = stopPlayback; stopPlayback = null; f(); }
   try{ speechSynthesis.cancel(); }catch(e){}
-}
-function play(blob){
-  return new Promise(res => {
-    const url = URL.createObjectURL(blob);
-    let done = false;
-    const end = () => { if(done) return; done = true; stopPlayback = null; au.pause(); URL.revokeObjectURL(url); res(); };
-    stopPlayback = end;
-    au.onended = end; au.onerror = end;
-    setAudioSession('playback');
-    au.src = url; browserVoice = false; setState('speaking');
-    au.play().catch(e => { addNote('Il browser ha bloccato l\'audio: tocca il cerchio una volta e riprova.', true); end(); });
-  });
 }
 function browserSpeak(text){
   return new Promise(res => {
@@ -410,22 +404,92 @@ function fishMsg(status, body){
   if(status === 429) return 'Fish Audio ha ricevuto troppe richieste.';
   return 'Fish Audio non risponde (' + status + ').';
 }
-async function fishTTS(text){
-  const r = await fetch('https://api.fish.audio/v1/tts', {
-    method:'POST',
-    headers:{'Authorization':'Bearer ' + S.fish, 'Content-Type':'application/json', 'model':S.fishModel || 's2.1-pro'},
-    body:JSON.stringify({text, reference_id:S.voice.trim() || undefined, format:'mp3', mp3_bitrate:128, normalize:true, latency:'balanced', prosody:{speed:+S.speed || 1, volume:0}})
-  });
-  if(!r.ok) throw new Error(fishMsg(r.status, await r.text().catch(() => '')));
-  return r.blob();
+/* La voce di Fish Audio arriva a pezzi (audio grezzo PCM) e viene suonata mentre arriva:
+   la prima parola si sente dopo pochi decimi di secondo, senza aspettare il file intero. */
+function pushPcm(c, u, signal){
+  const n = u.length >> 1; if(!n) return;
+  const dv = new DataView(u.buffer, u.byteOffset, n * 2);
+  const b = ctx.createBuffer(1, n, SR_OUT), ch = b.getChannelData(0);
+  for(let i = 0; i < n; i++) ch[i] = dv.getInt16(i * 2, true) / 32768;
+  c.bufs.push(b); signal();
+}
+function fishClip(text, sp, signal){
+  const c = {text, bufs:[], done:false, err:null};
+  if(!S.fish || !ctx){ c.done = true; c.err = 'browser'; return c; }
+  const ctrl = new AbortController(); sp.ctrls.push(ctrl);
+  (async () => {
+    try{
+      const r = await fetch('https://api.fish.audio/v1/tts', {method:'POST', signal:ctrl.signal,
+        headers:{'Authorization':'Bearer ' + S.fish, 'Content-Type':'application/json', 'model':S.fishModel || 's2-pro'},
+        body:JSON.stringify({text, reference_id:S.voice.trim() || undefined, format:'pcm', sample_rate:SR_OUT, normalize:true, latency:'balanced', prosody:{speed:+S.speed || 1, volume:0}})});
+      if(!r.ok) throw new Error(fishMsg(r.status));
+      if(r.body && r.body.getReader){
+        const rd = r.body.getReader(); let rest = null;
+        for(;;){
+          const {value, done} = await rd.read(); if(done) break;
+          let u = value;
+          if(rest){ const m = new Uint8Array(rest.length + u.length); m.set(rest); m.set(u, rest.length); u = m; rest = null; }
+          if(u.length & 1){ rest = u.slice(u.length - 1); u = u.subarray(0, u.length - 1); }
+          pushPcm(c, u, signal);
+        }
+      } else pushPcm(c, new Uint8Array(await r.arrayBuffer()), signal);
+    }catch(e){ if(e.name !== 'AbortError') c.err = e; }
+    c.done = true; signal();
+  })();
+  return c;
+}
+/* Coda di frasi: ogni frase parte subito verso Fish Audio e viene suonata in ordine, una dopo l'altra. */
+function makeSpeaker(){
+  const sp = {clips:[], ended:false, stopped:false, srcs:[], ctrls:[], wake:null, noted:false, lastErr:null};
+  const signal = () => { const w = sp.wake; sp.wake = null; if(w) w(); };
+  const wait = () => new Promise(r => { sp.wake = r; });
+  sp.add = text => { const t = forSpeech(text); if(t && !sp.stopped){ sp.clips.push(fishClip(t, sp, signal)); signal(); } };
+  sp.end = () => { sp.ended = true; signal(); };
+  sp.stop = () => {
+    if(sp.stopped) return; sp.stopped = true;
+    for(const c of sp.ctrls) try{ c.abort(); }catch(e){}
+    for(const x of sp.srcs) try{ x.stop(); }catch(e){}
+    try{ speechSynthesis.cancel(); }catch(e){}
+    signal();
+  };
+  sp.done = (async () => {
+    let i = 0, t = 0;
+    const untilEnd = async () => {
+      const limit = performance.now() + ((ctx ? t - ctx.currentTime : 0) + 3) * 1000;
+      while(!sp.stopped && ctx && ctx.currentTime < t && performance.now() < limit) await new Promise(r => setTimeout(r, 40));
+    };
+    while(!sp.stopped){
+      if(i >= sp.clips.length){ if(sp.ended) break; await wait(); continue; }
+      const c = sp.clips[i]; let j = 0;
+      while(!sp.stopped){
+        if(j < c.bufs.length){
+          if(ctx.state !== 'running') ctx.resume().catch(() => {});
+          const b = c.bufs[j++], now = ctx.currentTime;
+          if(t < now + .02) t = now + .1;
+          const x = ctx.createBufferSource(); x.buffer = b; x.connect(outAn || ctx.destination); x.start(t); t += b.duration; sp.srcs.push(x);
+          if(state !== 'speaking'){ browserVoice = false; setAudioSession('playback'); setState('speaking'); }
+          continue;
+        }
+        if(c.done) break;
+        await wait();
+      }
+      if(!sp.stopped && c.err && !c.bufs.length){
+        if(c.err !== 'browser'){ sp.lastErr = c.err; if(!sp.noted){ sp.noted = true; addNote(c.err.message + ' Per ora rispondo con la voce del browser.', true); } }
+        await untilEnd();
+        if(!sp.stopped) await browserSpeak(c.text);
+      }
+      i++;
+    }
+    await untilEnd();
+  })();
+  return sp;
 }
 async function speak(text){
-  const t = forSpeech(text); if(!t) return;
-  if(S.fish){
-    try{ return await play(await fishTTS(t)); }
-    catch(e){ addNote(e.message + ' Per ora rispondo con la voce del browser.', true); }
-  }
-  return browserSpeak(t);
+  const sp = makeSpeaker(); curSp = sp;
+  sp.add(text); sp.end();
+  await sp.done;
+  if(curSp === sp) curSp = null;
+  return sp;
 }
 
 /* ---------- Microfono ---------- */
@@ -471,7 +535,7 @@ function vadTick(now){
   if(el < 300){ vad.floor = (vad.floor * vad.n + rms) / (++vad.n); return Math.min(1, rms * 8); }
   const th = Math.min(.06, Math.max(.012, vad.floor * 2.5));
   if(rms > th){ vad.spoke = true; vad.lastVoice = now; }
-  if(vad.spoke && now - vad.lastVoice > 1500) stopListening(false);
+  if(vad.spoke && now - vad.lastVoice > 1100) stopListening(false);
   else if(!vad.spoke && el > 9000) stopListening(false);
   else if(el > 90000) stopListening(false);
   return Math.min(1, rms * 8);
@@ -594,7 +658,31 @@ function waitMsg(ks, models, q, tried){
   return 'Troppe richieste in poco tempo' + det + '. Riprova tra ' + sec + ' secondi.' + extra;
 }
 let noSearch = store.get('jarvis.nosearch', {});
-const thinkFor = m => /2\.5-flash/.test(m) ? {thinkingBudget:0} : /gemini-3/.test(m) ? {thinkingLevel:'low'} : null;
+const thinkSeq = m => /2\.5-flash/.test(m) ? [{thinkingBudget:0}, null] : /gemini-3/.test(m) ? [{thinkingLevel:'minimal'}, {thinkingLevel:'low'}, null] : [null];
+/* Legge la risposta di Gemini a pezzi (streaming), così Jarvis può cominciare a parlare prima della fine. */
+async function readSSE(r, onText){
+  let out = '', buf = '';
+  const take = line => {
+    line = line.trim(); if(!line.startsWith('data:')) return;
+    try{
+      const j = JSON.parse(line.slice(5)), c = (j.candidates || [])[0];
+      const t = ((c && c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+      if(t){ out += t; if(onText) onText(out); }
+    }catch(e){}
+  };
+  try{
+    if(r.body && r.body.getReader){
+      const rd = r.body.getReader(), dec = new TextDecoder();
+      for(;;){
+        const {value, done} = await rd.read(); if(done) break;
+        buf += dec.decode(value, {stream:true});
+        let i; while((i = buf.indexOf('\n')) >= 0){ take(buf.slice(0, i)); buf = buf.slice(i + 1); }
+      }
+    } else buf = await r.text();
+  }catch(e){ if(!out) throw new Error('La connessione con Gemini si è interrotta: riprova.'); }
+  buf.split('\n').forEach(take);
+  return out;
+}
 function sysPrompt(){
   const now = new Date().toLocaleString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
   const list = mem.length ? mem.map(m => '- ' + m).join('\n') : '(vuota: non sai ancora nulla di chi ti parla)';
@@ -617,13 +705,13 @@ COME USI LA MEMORIA
 - Non salvare cose banali, passeggere o già presenti nell'elenco.
 - Quando ti chiede di ricordare o dimenticare qualcosa, confermalo brevemente a voce.
 
-FORMATO DELLA RISPOSTA (obbligatorio, usa questi marcatori esattamente così)
+FORMATO DELLA RISPOSTA (obbligatorio: usa questi marcatori esattamente così e in quest'ordine, cominciando sempre da [VOCE])
+[VOCE] Ciò che dirai ad alta voce${en ? ', sempre in inglese' : ''}: al massimo due o tre frasi brevi e naturali, come in una conversazione. Niente elenchi, emoji, simboli, link o formattazione.${en && S.trad ? "\n[ITALIANO] La traduzione italiana fedele e naturale di ciò che hai scritto in [VOCE]." : ''}
+[TESTO] Solo se serve un contenuto da leggere o copiare (testi, email, elenchi, piani): scrivilo qui per intero, ben ordinato, senza simboli di formattazione come asterischi o cancelletti. In quel caso, in [VOCE] di' in breve che l'hai preparato sullo schermo. Se non serve, ometti [TESTO].${en ? ' Scrivi [TESTO] nella lingua che ti viene chiesta; se non viene specificata, in italiano.' : ''}
 [SENTITO] Solo se ricevi un messaggio vocale: trascrivi fedelmente ciò che ti è stato detto. Se il messaggio è scritto, ometti questa riga.
-[VOCE] Ciò che dirai ad alta voce${en ? ', sempre in inglese' : ''}: al massimo due o tre frasi brevi e naturali, come in una conversazione. Niente elenchi, emoji, simboli, link o formattazione.
-[TESTO] Solo se serve un contenuto da leggere o copiare (testi, email, elenchi, piani): scrivilo qui per intero, ben ordinato, senza simboli di formattazione come asterischi o cancelletti. In quel caso, in [VOCE] di' in breve che l'hai preparato sullo schermo. Se non serve, ometti [TESTO].${en ? ' Scrivi [TESTO] nella lingua che ti viene chiesta; se non viene specificata, in italiano.' : ''}${en && S.trad ? "\n[ITALIANO] La traduzione italiana fedele e naturale di ciò che hai scritto in [VOCE]." : ''}
 [RICORDA] Solo quando c'è qualcosa da memorizzare, una riga per fatto, sempre in italiano.
 [DIMENTICA] Solo quando c'è un ricordo da togliere.
-Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
+Se l'audio è vuoto o non si capisce o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
 }
 const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA';
 function parse(raw){
@@ -660,7 +748,7 @@ function applyMemory(p){
   }
   if(ch){ store.set('jarvis.memory', mem); greet(); }
 }
-async function gemini(parts){
+async function gemini(parts, onText){
   const ks = keys();
   if(!ks.length){ openSettings(); throw new Error('Manca la chiave Gemini: inseriscila nelle impostazioni.'); }
   const models = await modelList();
@@ -671,29 +759,28 @@ async function gemini(parts){
   let first = null, other = null, tried = 0;
   const bad = new Set();
   for(const model of models){
-    let think = thinkFor(model);
+    const seq = thinkSeq(model); let ti = 0;
     let srch = !!S.search && !(noSearch[model] > Date.now()), dropped = false;
     for(let ki = 0; ki < ks.length; ki++){
       const idx = (activeKey + ki) % ks.length, k = ks[idx];
       if(bad.has(k) || isSpent(k, model)) continue;
-      const body = Object.assign({}, base, {generationConfig:Object.assign({temperature:.8, maxOutputTokens:4096}, think ? {thinkingConfig:think} : {})});
+      const body = Object.assign({}, base, {generationConfig:Object.assign({temperature:.8, maxOutputTokens:4096}, seq[ti] ? {thinkingConfig:seq[ti]} : {})});
       if(srch) body.tools = [{google_search:{}}];
       let r, t;
       tried++;
       try{
-        r = await fetch(API + 'models/' + model + ':generateContent', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':k}, body:JSON.stringify(body)});
-        t = await r.text();
+        r = await fetch(API + 'models/' + model + ':streamGenerateContent?alt=sse', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':k}, body:JSON.stringify(body)});
+        if(!r.ok) t = await r.text();
       }catch(e){ other = new Error('Non riesco a raggiungere Gemini: controlla la connessione.'); continue; }
       if(r.ok){
         activeKey = idx;
         if(dropped){ noSearch[model] = nextReset(); store.set('jarvis.nosearch', noSearch); }
-        const j = JSON.parse(t), c = (j.candidates || [])[0];
-        const out = ((c && c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+        const out = (await readSSE(r, onText)).trim();
         if(!out) throw new Error('Non sono riuscito a formulare una risposta. Prova a dirlo in un altro modo.');
         return out;
       }
       if(r.status === 400 && srch && /search|tool|ground/i.test(t)){ srch = false; dropped = true; ki--; continue; }
-      if(r.status === 400 && think && /thinking/i.test(t)){ think = null; ki--; continue; }
+      if(r.status === 400 && ti < seq.length - 1 && /thinking/i.test(t)){ ti++; ki--; continue; }
       if(r.status === 429){
         const q = quotaInfo(t);
         if(srch){ srch = false; dropped = true; ki--; continue; }  /* forse è finita la ricerca Google, non il modello: riprovo senza */
@@ -712,26 +799,56 @@ async function gemini(parts){
 
 /* ---------- Un turno di conversazione ---------- */
 let busy = false;
+const ANYTAG = /\[(?:SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA)\]/i;
+function voicePart(raw){
+  const m = raw.match(/\[VOCE\]/i); if(!m) return null;
+  const after = raw.slice(m.index + m[0].length), k = after.indexOf('[');
+  return k < 0 ? {text:after, closed:false} : {text:after.slice(0, k), closed:ANYTAG.test(after.slice(k))};
+}
+function cutPoint(x){ let k = 0, m; const re = /[.!?…;:]["'»”’)]*\s+/g; while((m = re.exec(x))) k = m.index + m[0].length; return k; }
 async function turn(parts, typed){
-  busy = true;
+  busy = true; interrupted = false;
   const bubble = addUser(typed || 'Messaggio vocale…');
   setState('thinking');
+  const sp = makeSpeaker(); curSp = sp;
+  const live = el('div', 'm j'), lv = el('div');
+  live.appendChild(el('span', 'who', 'Jarvis')); live.appendChild(lv);
+  let queued = 0, shown = false;
+  const feed = (raw, final) => {
+    const v = voicePart(raw) || (final ? {text:parse(raw).voice, closed:true} : null);
+    if(!v) return;
+    const txt = v.text.replace(/^[\s*]+/, '');
+    if(txt.trim()){ if(!shown){ clearEmpty(); log.appendChild(live); shown = true; } lv.textContent = txt.replace(/\*+/g, '').trim(); scrollEnd(); }
+    const rest = txt.slice(queued);
+    let k = (v.closed || final) ? rest.length : cutPoint(rest);
+    if(k && k < rest.length && rest.slice(0, k).trim().length < 12) k = 0;  /* frase troppo corta: aspetto la successiva */
+    if(k > 0 && rest.slice(0, k).trim()) sp.add(rest.slice(0, k));
+    if(k > 0) queued += k;
+  };
   try{
-    const raw = await gemini(parts);
+    const raw = await gemini(parts, r => { if(!sp.stopped) feed(r, false); });
+    if(!sp.stopped) feed(raw, true);
+    sp.end();
     const p = parse(raw);
     const said = typed || p.heard || 'Messaggio vocale';
     bubble.textContent = said;
     hist.push({role:'user', text:said}, {role:'model', text:raw});
     hist = hist.slice(-60); store.set('jarvis.history', hist);
+    if(shown) live.remove();
     addJarvis(p.voice, p.text, p.trad);
     applyMemory(p);
     busy = false;
-    interrupted = false;
-    if(p.voice) await speak(p.voice);
-    if(interrupted) return;
+    await sp.done;
+    if(curSp === sp) curSp = null;
+    if(interrupted || sp.stopped) return;
     setState('idle');
     if(S.cont && !typed) listen();
-  }catch(e){ busy = false; if(bubble.textContent === 'Messaggio vocale…') bubble.remove(); fail(e); }
+  }catch(e){
+    busy = false; sp.stop(); if(curSp === sp) curSp = null;
+    if(shown) live.remove();
+    if(bubble.textContent === 'Messaggio vocale…') bubble.remove();
+    fail(e);
+  }
 }
 function sendText(t){
   t = (t || '').trim(); if(!t || busy) return;
@@ -797,14 +914,14 @@ $('setForm').addEventListener('submit', e => e.preventDefault());
 $('voiceBtn').onclick = async () => {
   readForm(); await unlock(); const out = $('testOut');
   if(!S.fish){ out.textContent = 'Inserisci la chiave Fish Audio.'; return; }
-  out.textContent = 'Preparo la voce…';
-  try{ const b = await fishTTS(S.lang === 'en' ? `Good day${myName() ? ', ' + myName() : ''}. Jarvis at your service. All systems are online.` : `Buongiorno${myName() ? ' ' + myName() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`); out.textContent = 'Ascolta.'; await play(b); setState('idle'); out.textContent = 'Voce funzionante.'; }
-  catch(e){ out.textContent = e.message; setState('idle'); }
+  out.textContent = 'Ascolta…'; interrupted = false;
+  const sp = await speak(S.lang === 'en' ? `Good day${myName() ? ', ' + myName() : ''}. Jarvis at your service. All systems are online.` : `Buongiorno${myName() ? ' ' + myName() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`);
+  setState('idle'); out.textContent = sp.lastErr ? sp.lastErr.message : 'Voce funzionante.';
 };
 async function probe(k, models){
   const notes = [];
   for(const m of models.slice(0, 6)){
-    const think = thinkFor(m);
+    const think = thinkSeq(m)[0];
     let r, t;
     try{
       r = await fetch(API + 'models/' + m + ':generateContent', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':k},
