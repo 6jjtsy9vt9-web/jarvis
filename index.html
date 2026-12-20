@@ -337,8 +337,11 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
     <p class="lead" id="setLead">Le chiavi restano salvate solo in questo browser, su questo dispositivo.</p>
 
     <h3>Cervello veloce: Groq</h3>
-    <label for="sGroq">Chiave Groq (se c'è, Jarvis risponde con Groq e tiene Gemini di riserva)</label>
-    <input id="sGroq" type="password" autocomplete="off" spellcheck="false">
+    <p class="note">Se c'è una chiave Groq, Jarvis risponde con Groq e tiene Gemini di riserva. Con due chiavi, quando la prima arriva al limite passa alla seconda.</p>
+    <div class="two">
+      <div><label for="sGroq">Chiave Groq 1</label><input id="sGroq" type="password" autocomplete="off" spellcheck="false"></div>
+      <div><label for="sGroq2">Chiave Groq 2</label><input id="sGroq2" type="password" autocomplete="off" spellcheck="false"></div>
+    </div>
 
     <h3>Cervello: Gemini</h3>
     <div class="two">
@@ -391,7 +394,7 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 2.3</p>
+    <p class="note">Versione 2.4</p>
   </form>
 </dialog>
 
@@ -401,7 +404,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', live:true, sounds:true, city:''};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:true, sounds:true, city:''};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -742,7 +745,7 @@ async function finishRecording(){
     const wav = pcmToWav16k(chunksPcm, pcmRate);
     if(!wav) throw new Error('Non ho ricevuto audio dal microfono. Riprova.');
     sfx('done');
-    if((S.groq || '').trim()){   /* la trascrizione ha limiti suoi, separati da quelli delle risposte */
+    if(gkeys().length){
       let t = '';
       try{ t = await groqTranscribe(wav); }catch(e){}
       if(t){ await turn([{text:t}], t, null, true); return; }
@@ -778,7 +781,10 @@ function keys(){ return [S.g1, S.g2].map(k => (k || '').trim()).filter(Boolean);
 
 /* ---------- Groq: il cervello veloce (Gemini resta di riserva e per le ricerche) ---------- */
 const GROQ = 'https://api.groq.com/openai/v1/';
-let groqWait = 0;
+const groqWait = {};                                   /* chiave → fino a quando è al limite */
+const gkeys = () => [...new Set([S.groq, S.groq2].map(k => (k || '').trim()).filter(Boolean))];
+const gready = () => gkeys().filter(k => !(groqWait[k] > Date.now()));
+const groqLimit = (k, r) => { const w = +(r.headers.get('retry-after') || 0); groqWait[k] = Date.now() + Math.max(20, w || 60) * 1000; };
 const GROQ_PREF = ['kimi-k2', 'llama-3.3-70b', 'gpt-oss-120b', 'llama-4-maverick', 'qwen3', 'gpt-oss-20b', 'llama-4-scout', 'llama-3.1-8b'];
 function groqRank(ids){
   const ok = ids.filter(id => !/whisper|tts|guard|embed|compound|orpheus|playai|distil|prompt/i.test(id));
@@ -792,10 +798,10 @@ function groqMsg(status, t){
   let m = ''; try{ m = JSON.parse(t).error.message; }catch(e){}
   return 'Groq: errore ' + status + (m ? ' (' + m + ')' : '');
 }
-async function groqModels(force){
+async function groqModels(force, key){
   const c = store.get('jarvis.groqModels', null);
   if(!force && c && c.list && c.list.length && Date.now() - c.t < 864e5) return c.list;
-  const r = await fetch(GROQ + 'models', {headers:{'Authorization':'Bearer ' + S.groq.trim()}});
+  const r = await fetch(GROQ + 'models', {headers:{'Authorization':'Bearer ' + (key || gready()[0] || gkeys()[0])}});
   if(!r.ok) throw new Error(groqMsg(r.status, await r.text()));
   const j = await r.json();
   const list = groqRank((j.data || []).filter(m => m.active !== false).map(m => m.id));
@@ -805,17 +811,22 @@ async function groqModels(force){
 async function groqChat(text, onText, mode){
   const list = await groqModels();
   const msgs = [{role:'system', content:sysPrompt(mode)}, ...hist.slice(-24).map(h => ({role:h.role === 'model' ? 'assistant' : 'user', content:h.text})), {role:'user', content:text}];
-  let err = null;
-  for(const model of list.slice(0, 3)){
+  let err = null, ks = gready(), ki = 0;
+  for(let mi = 0; mi < Math.min(3, list.length); mi++){
+    const model = list[mi], key = ks[ki];
+    if(!key) break;
     const body = {model, messages:msgs, stream:true, temperature:.8, max_tokens:1024};
     if(/gpt-oss/i.test(model)) body.reasoning_effort = 'low';
     if(/qwen3/i.test(model)) body.reasoning_effort = 'none';
     let r;
-    try{ r = await fetch(GROQ + 'chat/completions', {method:'POST', headers:{'Authorization':'Bearer ' + S.groq.trim(), 'Content-Type':'application/json'}, body:JSON.stringify(body)}); }
+    try{ r = await fetch(GROQ + 'chat/completions', {method:'POST', headers:{'Authorization':'Bearer ' + key, 'Content-Type':'application/json'}, body:JSON.stringify(body)}); }
     catch(e){ throw new Error('Non riesco a raggiungere Groq.'); }
     if(!r.ok){
       const t = await r.text();
-      if(r.status === 429){ const w = +(r.headers.get('retry-after') || 0); groqWait = Date.now() + Math.max(20, w || 60) * 1000; throw new Error(groqMsg(429, t)); }
+      if(r.status === 429 || r.status === 401){                 /* questa chiave non va: prova l'altra */
+        if(r.status === 429) groqLimit(key, r);
+        err = new Error(groqMsg(r.status, t)); ki++; mi--; continue;
+      }
       if(r.status === 400 || r.status === 404){ err = new Error(groqMsg(r.status, t)); store.set('jarvis.groqModels', null); continue; }
       throw new Error(groqMsg(r.status, t));
     }
@@ -839,20 +850,22 @@ async function groqChat(text, onText, mode){
 }
 async function groqTranscribe(blob){
   let last = null;
-  for(const model of ['whisper-large-v3-turbo', 'whisper-large-v3']){
-    const fd = new FormData();
-    fd.append('file', blob, 'voce.wav'); fd.append('model', model); fd.append('language', 'it'); fd.append('response_format', 'json');
-    const r = await fetch(GROQ + 'audio/transcriptions', {method:'POST', headers:{'Authorization':'Bearer ' + S.groq.trim()}, body:fd});
-    if(r.ok) return ((await r.json()).text || '').trim();
-    last = new Error(groqMsg(r.status, await r.text()));
-    if(r.status !== 400 && r.status !== 404) break;
+  for(const key of gkeys()){                              /* la trascrizione ha limiti suoi: prova tutte le chiavi */
+    for(const model of ['whisper-large-v3-turbo', 'whisper-large-v3']){
+      const fd = new FormData();
+      fd.append('file', blob, 'voce.wav'); fd.append('model', model); fd.append('language', 'it'); fd.append('response_format', 'json');
+      const r = await fetch(GROQ + 'audio/transcriptions', {method:'POST', headers:{'Authorization':'Bearer ' + key}, body:fd});
+      if(r.ok) return ((await r.json()).text || '').trim();
+      last = new Error(groqMsg(r.status, await r.text()));
+      if(r.status !== 400 && r.status !== 404) break;
+    }
   }
-  throw last;
+  throw last || new Error('Manca la chiave Groq.');
 }
 /* Il cervello: Groq se c'è la chiave, altrimenti (o se Groq ha un problema) Gemini */
 async function brain(parts, onText, mode){
   const textOnly = parts.every(x => typeof x.text === 'string');
-  if((S.groq || '').trim() && textOnly && mode !== 'search' && Date.now() > groqWait){
+  if(gready().length && textOnly && mode !== 'search'){
     let got = false;
     try{ return await groqChat(parts.map(x => x.text).join('\n'), r => { got = true; if(onText) onText(r); }, mode); }
     catch(e){ if(got || !keys().length) throw e; }
@@ -1219,7 +1232,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- Pannello impostazioni ---------- */
-const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', live:'sLive', sounds:'sSounds', city:'sCity'};
+const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', groq2:'sGroq2', live:'sLive', sounds:'sSounds', city:'sCity'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
 function fillForm(){
   for(const [k, id] of Object.entries(F)){
@@ -1246,7 +1259,7 @@ function openSettings(first){
 }
 $('setBtn').onclick = () => openSettings(false);
 $('sSpeed').oninput = e => $('speedVal').textContent = (+e.target.value).toFixed(2);
-$('sShow').onchange = e => ['sG1','sG2','sFish','sGroq'].forEach(id => $(id).type = e.target.checked ? 'text' : 'password');
+$('sShow').onchange = e => ['sG1','sG2','sFish','sGroq','sGroq2'].forEach(id => $(id).type = e.target.checked ? 'text' : 'password');
 $('saveBtn').onclick = () => { readForm(); $('settings').close(); setState('idle', 'Impostazioni salvate'); };
 $('setForm').addEventListener('submit', e => e.preventDefault());
 $('voiceBtn').onclick = async () => {
@@ -1299,10 +1312,11 @@ $('testBtn').onclick = async () => {
       else lines.push('Fish Audio: ' + fishMsg(r.status));
     }catch(e){ lines.push('Fish Audio: non raggiungibile'); }
   } else lines.push('Fish Audio: chiave vuota');
-  if((S.groq || '').trim()){
-    try{ const l = await groqModels(true); lines.push('Chiave Groq: funziona' + (l[0] ? ' (risponde con ' + l[0] + ')' : '')); }
-    catch(e){ lines.push('Groq: ' + e.message); }
-  } else lines.push('Groq: chiave vuota (facoltativa)');
+  for(const [i, k] of [S.groq, S.groq2].map(k => (k || '').trim()).entries()){
+    if(!k){ lines.push('Chiave Groq ' + (i + 1) + ': vuota (facoltativa)'); continue; }
+    try{ const l = await groqModels(true, k); lines.push('Chiave Groq ' + (i + 1) + ': funziona' + (l[0] ? ' (risponde con ' + l[0] + ')' : '')); }
+    catch(e){ lines.push('Chiave Groq ' + (i + 1) + ': ' + e.message.replace(/^Groq:\s*/, '')); }
+  }
   out.textContent = lines.join('\n');
 };
 
@@ -1495,7 +1509,7 @@ async function boot(){
     'Nucleo: attivo',
     'Memoria: ' + (mem.length ? mem.length + (mem.length === 1 ? ' ricordo caricato' : ' ricordi caricati') : 'pronta'),
     'Voce: ' + (S.fish ? 'Fish Audio' : 'voce del telefono'),
-    'Cervello: ' + ([(S.groq || '').trim() ? 'Groq' : '', keys().length ? 'Gemini' : ''].filter(Boolean).join(' + ') || 'manca la chiave'),
+    'Cervello: ' + ([gkeys().length ? 'Groq' : '', keys().length ? 'Gemini' : ''].filter(Boolean).join(' + ') || 'manca la chiave'),
     'Tutti i sistemi sono operativi'
   ];
   for(let i = 0; i < steps.length; i++){ await delay(i ? 240 : 180); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); }
@@ -1521,7 +1535,7 @@ async function boot(){
   document.body.classList.remove('pd1', 'building', 'lineIn');
   document.body.dataset.boot = 'on'; setState('idle'); updPwr(); greet();
   powering = false; lastAct = Date.now();
-  if(!keys().length && !(S.groq || '').trim()){ openSettings(true); return; }
+  if(!keys().length && !gkeys().length){ openSettings(true); return; }
   if(S.greet) bootGreeting();
   loadWeather();
 }
@@ -1542,7 +1556,7 @@ async function bootGreeting(){
     const ask = part === 'morning'
       ? `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È mattina e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con due o tre frasi brevi: ${week ? `cosa c'è oggi nel programma della settimana, cominciando con «${en ? 'Today you have' : 'Oggi hai'}» (se per oggi il programma non indica nulla, dillo in breve)` : ''}${week && wxs ? '; poi ' : ''}${wxs ? 'il meteo di oggi in poche parole, con le temperature' : ''}. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI], [CERCA] né [TESTO].`
       : `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È sera e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con una o due frasi brevi: se dal programma della settimana risultano compiti o impegni per stasera, ricordali; poi di' in breve cosa c'è domani. Non inventare nulla. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI] né [TESTO].`;
-    try{ if(keys().length || (S.groq || '').trim()){ setState('speaking'); p = parse(await brain([{text:ask}], null, null)); } }catch(e){}
+    try{ if(keys().length || gkeys().length){ setState('speaking'); p = parse(await brain([{text:ask}], null, null)); } }catch(e){}
   }
   if(sp.stopped) return;
   let voice = open, trad = openIt;
