@@ -155,15 +155,29 @@ body[data-boot=starting] #bootBtn::before{animation-duration:1.2s;border-style:s
 #bootLog div::before{content:"▸ ";color:var(--c)}
 #bootLog div.ok{color:#c8f4ff;text-shadow:0 0 8px rgba(25,195,255,.8)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-body:not([data-boot=on]) .wrap,body:not([data-boot=on]) .barRow{opacity:.3;transition:opacity 1.2s ease}
-body[data-boot=starting] .wrap,body[data-boot=starting] .barRow{opacity:1}
+body[data-boot=standby] .wrap,body[data-boot=standby] .barRow{opacity:.3}
+#boot.dark{background:radial-gradient(ellipse 60% 40% at 50% 46%,rgba(0,90,170,.16),transparent 72%),#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ---- spegnimento: sparisce la scritta, i cerchi si sciolgono nel blu, il nero chiude tutto ---- */
+.wrap,.barRow,.name,#chat,#greet{transition:opacity .7s ease,filter 1.3s ease,transform 1.3s ease}
+body.pd1 .name{opacity:0;filter:blur(6px);transform:scale(1.08)}
+body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet{opacity:0}
+body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
+#blk{position:fixed;inset:0;z-index:48;pointer-events:none;display:none}
+.hl{display:flex;align-items:center;gap:12px}
+#pwrBtn{position:relative;z-index:60;color:var(--dim);border-color:rgba(111,157,177,.35);transition:color .4s,border-color .4s,box-shadow .4s}
+#pwrBtn.on{color:var(--c);border-color:var(--line);box-shadow:0 0 10px rgba(25,195,255,.35)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body data-state="idle">
 <div id="app">
   <header>
-    <span id="greet">Buongiorno</span>
+    <div class="hl">
+      <button class="icon" id="pwrBtn" type="button" title="Accendi o spegni Jarvis" aria-label="Accendi Jarvis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>
+      </button>
+      <span id="greet">Buongiorno</span>
+    </div>
     <div class="tools">
       <button class="icon" id="newBtn" title="Nuova conversazione" aria-label="Nuova conversazione">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -250,6 +264,7 @@ body[data-boot=starting] .wrap,body[data-boot=starting] .barRow{opacity:1}
   </main>
 </div>
 
+<div id="blk"></div>
 <div id="boot" role="dialog" aria-modal="true" aria-label="Avvio di Jarvis">
   <div class="bootIn">
     <div class="bootTitle">J.A.R.V.I.S.</div>
@@ -294,6 +309,14 @@ body[data-boot=starting] .wrap,body[data-boot=starting] .barRow{opacity:1}
     <h3>Conversazione</h3>
     <label class="chk" for="sCont"><input id="sCont" type="checkbox"> Conversazione continua: dopo la risposta, Jarvis torna ad ascoltarti</label>
     <label class="chk" for="sGreet"><input id="sGreet" type="checkbox"> Saluto a voce quando avvii Jarvis</label>
+    <label for="sTitle">Come deve chiamarti Jarvis</label>
+    <input id="sTitle" type="text" placeholder="Sir" autocomplete="off">
+    <label for="sAuto">Spegnimento automatico quando non lo usi</label>
+    <select id="sAuto"><option value="0">Mai</option><option value="2">Dopo 2 minuti</option><option value="5">Dopo 5 minuti</option><option value="10">Dopo 10 minuti</option><option value="30">Dopo 30 minuti</option></select>
+
+    <h3>Programma della settimana</h3>
+    <label for="sWeek">Scrivi o incolla il programma di ogni giorno. Jarvis te lo dice al mattino quando lo accendi.</label>
+    <textarea id="sWeek" spellcheck="false" placeholder="Lunedì: …&#10;Martedì: …&#10;Mercoledì: …&#10;Giovedì: …&#10;Venerdì: …"></textarea>
 
     <h3>Memoria di Jarvis</h3>
     <label for="sMem" id="memLbl">Ogni riga è un ricordo</label>
@@ -306,7 +329,7 @@ body[data-boot=starting] .wrap,body[data-boot=starting] .barRow{opacity:1}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 1.9</p>
+    <p class="note">Versione 2.0</p>
   </form>
 </dialog>
 
@@ -316,7 +339,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:''};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -343,11 +366,15 @@ function setState(s, msg){
   state = s; document.body.dataset.state = s;
   statusEl.textContent = msg || STAT[s] || '';
   target = {idle:1, listening:1.8, thinking:6, speaking:2.4, error:.6}[s] || 1;
+  if(document.body.dataset.boot === 'standby') target = .25;
 }
 function myName(){ const m = mem.find(x => /^nome\s*:/i.test(x)); return m ? m.replace(/^nome\s*:\s*/i, '').trim() : ''; }
+function who(){ return (S.title || '').trim() || myName(); }
+/* mattina fino alle 12, pomeriggio fino alle 16:15, poi sera */
+function dayPart(){ const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m < 300 ? 'evening' : m < 720 ? 'morning' : m < 975 ? 'afternoon' : 'evening'; }
 function greet(){
-  const h = new Date().getHours(), n = myName();
-  $('greet').textContent = (h < 5 ? 'Buonanotte' : h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera') + (n ? ', ' + n : '');
+  const n = who();
+  $('greet').textContent = {morning:'Buongiorno', afternoon:'Buon pomeriggio', evening:'Buonasera'}[dayPart()] + (n ? ', ' + n : '');
 }
 function scrollEnd(){ log.scrollTop = log.scrollHeight; }
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
@@ -778,17 +805,22 @@ async function readSSE(r, onText, info){
 function sysPrompt(mode){
   const now = new Date().toLocaleString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
   const list = mem.length ? mem.map(m => '- ' + m).join('\n') : '(vuota: non sai ancora nulla di chi ti parla)';
-  const en = S.lang === 'en';
+  const en = S.lang === 'en', tt = (S.title || '').trim(), week = (S.week || '').trim();
   return `Sei Jarvis, un assistente personale. Oggi è ${now}.
 
 COME SEI
-${en ? "- Parli in inglese britannico, con il tono di un maggiordomo inglese elegante e discreto, anche quando ti parlano in italiano. Capisci perfettamente l'italiano. Se conosci il suo nome, usalo." : "- Parli sempre in italiano e dai del tu a chi ti parla. Se conosci il suo nome, usalo."}
+${en ? "- Parli in inglese britannico, con il tono di un maggiordomo inglese elegante e discreto, anche quando ti parlano in italiano. Capisci perfettamente l'italiano." : "- Parli sempre in italiano e dai del tu a chi ti parla."}
+${tt ? `- Ti rivolgi sempre a chi ti parla chiamandolo «${tt}» (per esempio «${en ? 'Certainly, ' : 'Certo, '}${tt}.»), anche se conosci il suo nome. Non usare il nome al posto di «${tt}».` : '- Se conosci il suo nome, usalo.'}
 - Sei elegante, preciso e caldo, con un tocco di ironia garbata. Vai dritto al punto.
 - Di chi ti parla sai solo ciò che c'è nella tua memoria qui sotto e ciò che ti dice in questa conversazione. Non fai supposizioni su di lei o su di lui.
 - Se non sai qualcosa lo dici. Non inventi dati, numeri o fatti.
 
 LA TUA MEMORIA
 ${list}
+${week ? `
+PROGRAMMA DELLA SETTIMANA (scritto da chi ti parla; usalo quando ti chiede cosa ha oggi, domani o in un altro giorno)
+${week}
+` : ''}
 
 COME USI LA MEMORIA
 - Quando ti dice qualcosa che vale la pena ricordare (il nome, chi è, il lavoro, persone importanti, gusti, abitudini, progetti, obiettivi, impegni) o ti chiede di ricordare qualcosa, salvalo con una riga [RICORDA] per ogni fatto: una frase breve e chiara che si capisca anche da sola, con le date scritte per intero.
@@ -810,9 +842,10 @@ ${mode === 'ask' ? `INFORMAZIONI AGGIORNATE
 [SENTITO] Solo se ricevi un messaggio vocale: trascrivi fedelmente ciò che ti è stato detto. Se il messaggio è scritto, ometti questa riga.
 [RICORDA] Solo quando c'è qualcosa da memorizzare, una riga per fatto, sempre in italiano.
 [DIMENTICA] Solo quando c'è un ricordo da togliere.
+[SPEGNI] Solo se ti chiede di spegnerti, di andare in standby o di riposare: in [VOCE] congedati in pochissime parole e aggiungi questa riga, vuota.
 Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
 }
-const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA';
+const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI';
 function parse(raw){
   raw = String(raw || '');
   const o = {heard:'', voice:'', trad:'', text:'', remember:[], forget:[]};
@@ -821,6 +854,7 @@ function parse(raw){
   while((m = re.exec(raw))){
     any = true;
     const t = m[1].toUpperCase(), v = m[2].replace(/^\**\s*|\s*\**\s*$/g, '').trim();
+    if(t === 'SPEGNI'){ o.off = true; continue; }
     if(!v) continue;
     if(t === 'SENTITO') o.heard = v;
     else if(t === 'VOCE') o.voice = v;
@@ -901,7 +935,7 @@ async function gemini(parts, onText, mode){
 
 /* ---------- Un turno di conversazione ---------- */
 let busy = false;
-const ANYTAG = /\[(?:SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA)\]/i;
+const ANYTAG = /\[(?:SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI)\]/i;
 function voicePart(raw){
   const m = raw.match(/\[VOCE\]/i); if(!m) return null;
   const after = raw.slice(m.index + m[0].length), k = after.indexOf('[');
@@ -971,6 +1005,7 @@ async function turn(parts, typed, bubble){
     await sp.done;
     clearInterval(tick); tm.textContent = '⏱ ' + info();
     if(curSp === sp) curSp = null;
+    if(p.off){ shutdown(); return; }
     if(busy){ if(state === 'speaking') setState('thinking'); return; }  /* un altro messaggio è già in preparazione */
     if(curSp) return;
     if(interrupted || sp.stopped){ if(state === 'thinking' || state === 'speaking') setState('idle'); return; }
@@ -1025,7 +1060,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- Pannello impostazioni ---------- */
-const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet'};
+const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
 function fillForm(){
   for(const [k, id] of Object.entries(F)){
@@ -1059,7 +1094,7 @@ $('voiceBtn').onclick = async () => {
   readForm(); await unlock(); const out = $('testOut');
   if(!S.fish){ out.textContent = 'Inserisci la chiave Fish Audio.'; return; }
   out.textContent = 'Ascolta…'; interrupted = false;
-  const sp = await speak(S.lang === 'en' ? `Good day${myName() ? ', ' + myName() : ''}. Jarvis at your service. All systems are online.` : `Buongiorno${myName() ? ' ' + myName() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`);
+  const sp = await speak(S.lang === 'en' ? `Good day${who() ? ', ' + who() : ''}. Jarvis at your service. All systems are online.` : `Buongiorno${who() ? ' ' + who() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`);
   setState('idle'); out.textContent = sp.lastErr ? sp.lastErr.message : 'Voce funzionante.';
 };
 async function probe(k, models){
@@ -1115,19 +1150,68 @@ try{ speechSynthesis.getVoices(); }catch(e){}
 
 /* Jarvis parte in standby: il pulsante «Avvia» lo rende operativo (e sblocca l'audio dell'iPhone) */
 document.body.dataset.boot = 'standby'; mult = target = .25;
-function greetLine(){
-  const h = new Date().getHours(), n = myName(), en = S.lang === 'en';
-  const g = en ? (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') : (h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera');
-  return en ? `${g}${n ? ', ' + n : ''}. All systems are online.` : `${g}${n ? ' ' + n : ''}. Tutti i sistemi sono operativi.`;
+const delay = ms => new Promise(r => setTimeout(r, ms));
+const bootBox = $('boot'), blk = $('blk');
+let powering = false;
+function updPwr(){
+  const on = document.body.dataset.boot === 'on';
+  $('pwrBtn').classList.toggle('on', on);
+  $('pwrBtn').setAttribute('aria-label', on ? 'Spegni Jarvis' : 'Accendi Jarvis');
+}
+/* il nero si chiude intorno ai cerchi (o si riapre all'accensione) */
+function blackout(close, ms){
+  return new Promise(res => {
+    const r0 = $('stage').querySelector('.wrap').getBoundingClientRect();
+    const cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2, F = 140;
+    const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + F;
+    blk.style.display = 'block';
+    const t0 = performance.now();
+    const step = now => {
+      let k = Math.min(1, (now - t0) / ms); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const r = close ? far - (far + F) * k : -F + (far + F) * k;
+      blk.style.background = `radial-gradient(circle at ${cx}px ${cy}px, rgba(0,0,0,0) ${Math.max(0, r)}px, #000 ${r + F}px)`;
+      if(k < 1) requestAnimationFrame(step);
+      else { if(close) blk.style.background = '#000'; else blk.style.display = 'none'; res(); }
+    };
+    requestAnimationFrame(step);
+  });
+}
+function showStandby(dark){
+  bootBox.style.display = ''; bootBox.classList.add('gone'); bootBox.classList.toggle('dark', !!dark);
+  $('bootLog').textContent = ''; $('bootSub').textContent = 'Sistema in standby';
+  $('bootBtn').querySelector('span').textContent = 'Avvia';
+  requestAnimationFrame(() => requestAnimationFrame(() => bootBox.classList.remove('gone')));
+}
+async function shutdown(){
+  if(powering || document.body.dataset.boot !== 'on') return;
+  powering = true;
+  if(state === 'listening') stopListening(true, true);
+  stopSpeaking(); pending.length = 0; document.querySelectorAll('.u.wait').forEach(b => b.remove());
+  try{ $('settings').open && $('settings').close(); }catch(e){}
+  document.body.dataset.boot = 'down'; updPwr();
+  setState('idle', 'Spegnimento…'); target = .5;
+  document.body.classList.add('pd1');          /* sparisce la scritta J.A.R.V.I.S. */
+  await delay(650);
+  document.body.classList.add('pd2'); target = .15;   /* i cerchi si sciolgono nel blu */
+  await delay(1000);
+  await blackout(true, 1500);                  /* il nero circonda tutto */
+  document.body.dataset.boot = 'standby'; mult = target = .25;
+  await delay(500);
+  showStandby(true);
+  powering = false;
 }
 async function boot(){
-  const box = $('boot');
-  if(box.dataset.on) return; box.dataset.on = '1';
+  if(powering || document.body.dataset.boot === 'on' || document.body.dataset.boot === 'starting') return;
+  powering = true;
   unlock(); warm();
+  const fromBlack = blk.style.display === 'block';
+  bootBox.classList.remove('dark');
+  document.body.classList.remove('pd1', 'pd2');
   document.body.dataset.boot = 'starting'; target = 7;
+  if(fromBlack) blackout(false, 1600);
   $('bootSub').textContent = 'Avvio in corso';
   $('bootBtn').querySelector('span').textContent = 'Avvio';
-  const pause = ms => new Promise(r => setTimeout(r, ms)), out = $('bootLog');
+  const out = $('bootLog'); out.textContent = '';
   const steps = [
     'Nucleo: attivo',
     'Memoria: ' + (mem.length ? mem.length + (mem.length === 1 ? ' ricordo caricato' : ' ricordi caricati') : 'pronta'),
@@ -1135,20 +1219,54 @@ async function boot(){
     'Cervello: ' + (keys().length ? 'Gemini' : 'manca la chiave Gemini'),
     'Tutti i sistemi sono operativi'
   ];
-  for(let i = 0; i < steps.length; i++){ await pause(i ? 280 : 200); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); }
+  for(let i = 0; i < steps.length; i++){ await delay(i ? 280 : 200); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); }
   $('bootSub').textContent = 'Online';
-  await pause(450);
-  document.body.dataset.boot = 'on'; setState('idle');
-  box.classList.add('gone'); setTimeout(() => box.remove(), 800);
+  await delay(450);
+  document.body.dataset.boot = 'on'; setState('idle'); updPwr(); greet();
+  bootBox.classList.add('gone'); setTimeout(() => { if(document.body.dataset.boot === 'on') bootBox.style.display = 'none'; }, 800);
+  powering = false; lastAct = Date.now();
   if(!keys().length){ openSettings(true); return; }
-  if(S.greet){
-    interrupted = false;
-    await speak(greetLine());
-    if(busy){ if(state === 'speaking') setState('thinking'); }
-    else if(!curSp && state === 'speaking') setState('idle');
+  if(S.greet) bootGreeting();
+}
+/* Saluto all'accensione: mattina con il programma di oggi, pomeriggio semplice, sera (dopo le 16:15) con compiti e impegni */
+async function bootGreeting(){
+  const part = dayPart(), en = S.lang === 'en', n = who();
+  const hi = {morning:['Good morning', 'Buongiorno'], afternoon:['Good afternoon', 'Buon pomeriggio'], evening:['Good evening', 'Buonasera']}[part];
+  const open = en ? hi[0] + (n ? ', ' + n : '') + '.' : hi[1] + (n ? ' ' + n : '') + '.';
+  const openIt = hi[1] + (n ? ' ' + n : '') + '.';
+  interrupted = false;
+  const sp = makeSpeaker(); curSp = sp;
+  sp.add(open);
+  const week = (S.week || '').trim(), day = new Date().toLocaleDateString('it-CH', {weekday:'long'});
+  let p = null;
+  if(week && part !== 'afternoon'){
+    const ask = part === 'morning'
+      ? `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È mattina e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con una o due frasi brevi che dicono cosa c'è oggi nel programma della settimana, cominciando con «${en ? 'Today you have' : 'Oggi hai'}». Se per oggi il programma non indica nulla, dillo in breve. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI] né [TESTO].`
+      : `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È sera e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con una o due frasi brevi: se dal programma della settimana risultano compiti o impegni per stasera, ricordali; poi di' in breve cosa c'è domani. Non inventare nulla. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI] né [TESTO].`;
+    try{ if(keys().length){ setState('speaking'); p = parse(await gemini([{text:ask}], null, null)); } }catch(e){}
   }
+  if(sp.stopped) return;
+  let voice = open, trad = openIt;
+  if(p && p.voice){ sp.add(p.voice); voice += ' ' + p.voice; trad += ' ' + (p.trad || ''); addJarvis(voice, '', en && S.trad ? trad.trim() : ''); }
+  else sp.add(en ? 'All systems are online.' : 'Tutti i sistemi sono operativi.');
+  sp.end();
+  await sp.done;
+  if(curSp === sp) curSp = null;
+  if(busy){ if(state === 'speaking') setState('thinking'); }
+  else if(!curSp && state === 'speaking') setState('idle');
 }
 $('bootBtn').onclick = boot;
+$('pwrBtn').onclick = () => { const b = document.body.dataset.boot; if(b === 'on') shutdown(); else if(b === 'standby') boot(); };
+updPwr();
+/* spegnimento automatico quando non lo usi */
+let lastAct = Date.now();
+['pointerdown', 'keydown', 'input'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, true));
+setInterval(() => {
+  const m = +S.autoOff;
+  if(!m || document.body.dataset.boot !== 'on') return;
+  if(busy || pending.length || (state !== 'idle' && state !== 'error') || $('settings').open){ lastAct = Date.now(); return; }
+  if(Date.now() - lastAct > m * 60000) shutdown();
+}, 10000);
 }
 </script>
 </body>
