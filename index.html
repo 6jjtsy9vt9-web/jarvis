@@ -190,9 +190,9 @@ body.pd3{background-color:#000}
 #spark.on{animation:sparkOn 1.1s ease-out forwards}
 @keyframes sparkOff{0%{opacity:0;transform:scale(5)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.08)}}
 @keyframes sparkOn{0%{opacity:0;transform:scale(.08)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
-.wrap,.barRow,.name,#chat,#greet,.tools,.hud{transition:opacity .7s ease,filter 1.3s ease,transform 1.3s ease}
+.wrap,.barRow,.name,#chat,#greet,.tools,.hud,#pwrBtn{transition:opacity .7s ease,filter 1.3s ease,transform 1.3s ease}
 body.pd1 .name{opacity:0;filter:blur(6px);transform:scale(1.08)}
-body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet,body.pd1 .tools,body.pd1 .hud{opacity:0;pointer-events:none}
+body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet,body.pd1 .tools,body.pd1 .hud,body.pd1 #pwrBtn{opacity:0;pointer-events:none}
 body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
 body.building .wrap{transition:none}
 #coreG,#haloC,.sweep{transition:opacity .7s ease}
@@ -201,14 +201,14 @@ body.coreOff #coreG,body.coreOff #haloC,body.coreOff .sweep{opacity:0}
 body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
 @keyframes streakIn{0%{transform:scaleX(0);opacity:0}25%{opacity:1}100%{transform:scaleX(1);opacity:1}}
 .hl{display:flex;align-items:center;gap:12px}
-.hud{position:absolute;top:0;z-index:2;pointer-events:none;font-size:10.5px;line-height:1.35;letter-spacing:.18em;text-transform:uppercase;color:#7fd3f5;text-shadow:0 0 6px rgba(25,195,255,.7)}
+.hudRow{position:relative;z-index:2;width:min(92vw,560px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:calc(8px - clamp(10px,2.4vh,28px));pointer-events:none}
+.hud{max-width:46%;font-size:10.5px;line-height:1.35;letter-spacing:.18em;text-transform:uppercase;color:#7fd3f5;text-shadow:0 0 6px rgba(25,195,255,.7)}
 .hud .big{font-size:clamp(18px,5.2vw,25px);font-weight:500;letter-spacing:.06em;color:#c8f4ff;text-shadow:0 0 6px rgba(191,243,255,.8),0 0 16px rgba(25,195,255,.7)}
-.hud.tl{left:-13%;padding-left:8px;border-left:2px solid rgba(25,195,255,.7);text-align:left}
-.hud.tr{right:-13%;padding-right:8px;border-right:2px solid rgba(25,195,255,.7);text-align:right}
+.hud.tl{padding-left:8px;border-left:2px solid rgba(25,195,255,.7);text-align:left}
+.hud.tr{margin-left:auto;padding-right:8px;border-right:2px solid rgba(25,195,255,.7);text-align:right}
 .hud.tr:empty,.hud .big:empty{display:none}
-@media(min-width:900px){.hud.tl{left:-30%}.hud.tr{right:-30%}}
 .u.live{opacity:.85;border-style:dashed}
-#pwrBtn{position:relative;z-index:60;color:var(--dim);border-color:rgba(111,157,177,.35);transition:color .4s,border-color .4s,box-shadow .4s}
+#pwrBtn{color:var(--dim);border-color:rgba(111,157,177,.35);transition:color .4s,border-color .4s,box-shadow .4s,opacity .7s ease}
 #pwrBtn.on{color:var(--c);border-color:var(--line);box-shadow:0 0 10px rgba(25,195,255,.35)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -234,6 +234,10 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
 
   <main>
     <section id="stage">
+      <div class="hudRow" aria-hidden="true">
+        <div class="hud tl"><div class="big" id="hudTime">--:--</div><div id="hudDate"></div></div>
+        <div class="hud tr"><div class="big" id="hudTemp"></div><div id="hudWx"></div></div>
+      </div>
       <div class="orb">
       <div class="wrap">
         <div class="streak"></div>
@@ -300,8 +304,6 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
         <div class="name">J.A.R.V.I.S.</div>
       </div>
       <div id="spark"></div>
-      <div class="hud tl" aria-hidden="true"><div class="big" id="hudTime">--:--</div><div id="hudDate"></div></div>
-      <div class="hud tr" aria-hidden="true"><div class="big" id="hudTemp"></div><div id="hudWx"></div></div>
       </div>
       <div class="barRow">
         <div id="bar"><div><div id="wave"></div><div id="status">Tocca per parlare</div></div></div>
@@ -412,7 +414,7 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 2.5</p>
+    <p class="note">Versione 2.6</p>
   </form>
 </dialog>
 
