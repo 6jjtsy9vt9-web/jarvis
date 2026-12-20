@@ -130,6 +130,21 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .row .btn{flex:1 1 auto}
 #testOut{margin-top:12px;font-size:14px;white-space:pre-wrap;color:var(--dim);min-height:1em}
 .note{font-size:13px;color:var(--dim);margin:8px 0 0}
+.rst{font-size:12.5px;color:#8fd8f5;margin:-2px 0 7px;letter-spacing:.02em;display:flex;gap:6px;align-items:baseline}
+.rst::before{content:'↻';color:var(--c)}
+.rst.lim{color:#ffb24d}.rst.lim::before{color:#ffb24d}
+.rst.off{color:var(--dim)}.rst.off::before{content:'–';color:var(--dim)}
+.use{margin:14px 0 2px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,30,50,.35)}
+.useTop{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--dim);margin-bottom:8px}
+.useTop b{font-size:17px;font-weight:600;color:var(--c);letter-spacing:.04em}
+.ubar{position:relative;height:12px;border-radius:7px;background:#000;border:1px solid rgba(25,195,255,.35);overflow:hidden}
+.ubar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;background:linear-gradient(90deg,#0a6fa8,var(--c));box-shadow:0 0 12px rgba(25,195,255,.8);transition:width .7s ease}
+.ubar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.55) 9px 11px)}
+.use.hi .ubar i{background:linear-gradient(90deg,#8a5a00,#ffb24d);box-shadow:0 0 12px rgba(255,178,77,.7)}
+.use.hi .useTop b{color:#ffb24d}
+.use.full .ubar i{background:linear-gradient(90deg,#7a1010,#ff5a5a);box-shadow:0 0 12px rgba(255,90,90,.7)}
+.use.full .useTop b{color:#ff6b6b}
+.useSub{font-size:12px;color:var(--dim);margin-top:7px}
 /* ---- schermata di avvio: nero pieno, un piccolo Jarvis come pulsante ---- */
 #boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;
   background:radial-gradient(circle at 50% 50%,rgba(0,100,190,.16),transparent 42%),#000;transition:opacity .7s ease}
@@ -339,15 +354,18 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
     <h3>Cervello veloce: Groq</h3>
     <p class="note">Se c'è una chiave Groq, Jarvis risponde con Groq e tiene Gemini di riserva. Con due chiavi, quando la prima arriva al limite passa alla seconda.</p>
     <div class="two">
-      <div><label for="sGroq">Chiave Groq 1</label><input id="sGroq" type="password" autocomplete="off" spellcheck="false"></div>
-      <div><label for="sGroq2">Chiave Groq 2</label><input id="sGroq2" type="password" autocomplete="off" spellcheck="false"></div>
+      <div><label for="sGroq">Chiave Groq 1</label><div class="rst off" id="rGroq">Vuota</div><input id="sGroq" type="password" autocomplete="off" spellcheck="false"></div>
+      <div><label for="sGroq2">Chiave Groq 2</label><div class="rst off" id="rGroq2">Vuota</div><input id="sGroq2" type="password" autocomplete="off" spellcheck="false"></div>
     </div>
+    <div class="use" id="uGroq"><div class="useTop"><span>Groq usato · 2 chiavi</span><b id="uGroqP">0%</b></div><div class="ubar"><i></i></div><div class="useSub" id="uGroqS"></div></div>
 
     <h3>Cervello: Gemini</h3>
     <div class="two">
-      <div><label for="sG1">Chiave Gemini 1</label><input id="sG1" type="password" autocomplete="off" spellcheck="false"></div>
-      <div><label for="sG2">Chiave Gemini 2 (riserva)</label><input id="sG2" type="password" autocomplete="off" spellcheck="false"></div>
+      <div><label for="sG1">Chiave Gemini 1</label><div class="rst off" id="rG1">Vuota</div><input id="sG1" type="password" autocomplete="off" spellcheck="false"></div>
+      <div><label for="sG2">Chiave Gemini 2 (riserva)</label><div class="rst off" id="rG2">Vuota</div><input id="sG2" type="password" autocomplete="off" spellcheck="false"></div>
     </div>
+    <div class="use" id="uGem"><div class="useTop"><span>Gemini usato oggi · 2 chiavi</span><b id="uGemP">0%</b></div><div class="ubar"><i></i></div><div class="useSub" id="uGemS"></div></div>
+    <p class="note">Le barre sono il conto che fa Jarvis su questo telefono: Google e Groq non dicono a una pagina web quanto resta. I limiti partono da una stima e diventano esatti appena una chiave li raggiunge.</p>
     <label for="sModel">Modello</label>
     <select id="sModel"><option value="auto">Automatico (il più recente)</option></select>
     <label class="chk" for="sSearch"><input id="sSearch" type="checkbox"> Cerca su Google quando servono informazioni aggiornate</label>
@@ -394,7 +412,7 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 2.4</p>
+    <p class="note">Versione 2.5</p>
   </form>
 </dialog>
 
@@ -781,10 +799,47 @@ function keys(){ return [S.g1, S.g2].map(k => (k || '').trim()).filter(Boolean);
 
 /* ---------- Groq: il cervello veloce (Gemini resta di riserva e per le ricerche) ---------- */
 const GROQ = 'https://api.groq.com/openai/v1/';
-const groqWait = {};                                   /* chiave → fino a quando è al limite */
 const gkeys = () => [...new Set([S.groq, S.groq2].map(k => (k || '').trim()).filter(Boolean))];
-const gready = () => gkeys().filter(k => !(groqWait[k] > Date.now()));
-const groqLimit = (k, r) => { const w = +(r.headers.get('retry-after') || 0); groqWait[k] = Date.now() + Math.max(20, w || 60) * 1000; };
+/* ---------- Consumi: Jarvis conta da sé quanto usi ogni chiave ---------- */
+let use = store.get('jarvis.use', {});
+function saveUse(){
+  const live = new Set([...gkeys(), ...keys()].map(fp));   /* via i conti delle chiavi che non ci sono più */
+  for(const id of Object.keys(use)) if(!live.has(id.split('|')[1])) delete use[id];
+  store.set('jarvis.use', use); if($('settings').open) renderUsage();
+}
+const fp = k => k.slice(-8);
+/* Groq: ogni modello ha un limite al giorno che si ricarica un po' alla volta (in 24 ore torna pieno) */
+const GROQ_LIM = [['kimi-k2', 1000, 300000], ['llama-3.3-70b', 1000, 100000], ['gpt-oss', 1000, 200000], ['llama-3.1-8b', 14400, 500000], ['llama-4', 1000, 500000], ['qwen3', 1000, 500000]];
+function qrec(k, m, peek){
+  const id = 'q|' + fp(k) + '|' + m, now = Date.now();
+  let r = use[id];
+  if(!r){ const d = GROQ_LIM.find(x => m.toLowerCase().includes(x[0])) || [0, 1000, 100000]; r = {rq:0, tk:0, at:now, rpd:d[1], tpd:d[2], until:0, dayUntil:0}; if(peek) return r; use[id] = r; }
+  const dt = now - r.at;                                  /* quello che si è ricaricato dall'ultima volta */
+  r.rq = Math.max(0, r.rq - dt * r.rpd / 864e5); r.tk = Math.max(0, r.tk - dt * r.tpd / 864e5); r.at = now;
+  return r;
+}
+const gtop = () => { const c = store.get('jarvis.groqModels', null); return ((c && c.list) || []).slice(0, 3); };
+const gfree = (k, m, peek) => !(qrec(k, m, peek).until > Date.now());
+const gready = () => gkeys().filter(k => { const t = gtop(); return !t.length || t.some(m => gfree(k, m)); });
+function qpct(k, m){ const r = qrec(k, m, 1); return r.dayUntil > Date.now() ? 1 : Math.min(1, Math.max(r.rq / r.rpd, r.tk / r.tpd)); }
+function qfull(k, m){ const r = qrec(k, m, 1); return Math.max(r.until, Date.now() + Math.max(r.rq / r.rpd, r.tk / r.tpd) * 864e5); }
+function durMs(x){ let ms = 0, m; const re = /([\d.]+)\s*(ms|h|m|s)/g; while((m = re.exec(x))) ms += +m[1] * {ms:1, s:1e3, m:6e4, h:36e5}[m[2]]; return ms; }
+function groqLimited(k, m, body){
+  let msg = ''; try{ msg = JSON.parse(body).error.message || ''; }catch(e){ msg = String(body || ''); }
+  const r = qrec(k, m), now = Date.now();
+  const lim = msg.match(/on (requests|tokens) per (minute|day)[^:]*:\s*Limit (\d+),\s*Used (\d+)/i);
+  const wait = durMs((msg.match(/try again in\s*([\dhms.]+)/i) || [])[1] || '');
+  if(lim && /day/i.test(lim[2])){                         /* limite del giorno: ora sappiamo quello vero */
+    if(/tok/i.test(lim[1])){ r.tpd = +lim[3]; r.tk = +lim[4]; } else { r.rpd = +lim[3]; r.rq = +lim[4]; }
+    r.until = r.dayUntil = now + Math.max(wait, 60e3);
+  } else r.until = now + Math.max(wait, lim ? 3e3 : 20e3);  /* limite al minuto: pausa breve */
+  saveUse();
+}
+function groqUsed(k, m, tok, h){
+  const r = qrec(k, m); r.rq += 1; r.tk += tok;
+  try{ const L = h.get('x-ratelimit-limit-requests'), R = h.get('x-ratelimit-remaining-requests'); if(L && R != null && +L > 0){ r.rpd = +L; r.rq = Math.max(0, +L - +R); } }catch(e){}
+  saveUse();
+}
 const GROQ_PREF = ['kimi-k2', 'llama-3.3-70b', 'gpt-oss-120b', 'llama-4-maverick', 'qwen3', 'gpt-oss-20b', 'llama-4-scout', 'llama-3.1-8b'];
 function groqRank(ids){
   const ok = ids.filter(id => !/whisper|tts|guard|embed|compound|orpheus|playai|distil|prompt/i.test(id));
@@ -811,10 +866,9 @@ async function groqModels(force, key){
 async function groqChat(text, onText, mode){
   const list = await groqModels();
   const msgs = [{role:'system', content:sysPrompt(mode)}, ...hist.slice(-24).map(h => ({role:h.role === 'model' ? 'assistant' : 'user', content:h.text})), {role:'user', content:text}];
-  let err = null, ks = gready(), ki = 0;
-  for(let mi = 0; mi < Math.min(3, list.length); mi++){
-    const model = list[mi], key = ks[ki];
-    if(!key) break;
+  let err = null; const bad = new Set();
+  for(const model of list.slice(0, 3)) for(const key of gkeys()){
+    if(bad.has(key) || !gfree(key, model)) continue;
     const body = {model, messages:msgs, stream:true, temperature:.8, max_tokens:1024};
     if(/gpt-oss/i.test(model)) body.reasoning_effort = 'low';
     if(/qwen3/i.test(model)) body.reasoning_effort = 'none';
@@ -823,19 +877,21 @@ async function groqChat(text, onText, mode){
     catch(e){ throw new Error('Non riesco a raggiungere Groq.'); }
     if(!r.ok){
       const t = await r.text();
-      if(r.status === 429 || r.status === 401){                 /* questa chiave non va: prova l'altra */
-        if(r.status === 429) groqLimit(key, r);
-        err = new Error(groqMsg(r.status, t)); ki++; mi--; continue;
-      }
-      if(r.status === 400 || r.status === 404){ err = new Error(groqMsg(r.status, t)); store.set('jarvis.groqModels', null); continue; }
+      if(r.status === 429){ groqLimited(key, model, t); err = new Error(groqMsg(429, t)); continue; }   /* prova l'altra chiave, poi l'altro modello */
+      if(r.status === 401){ bad.add(key); err = new Error(groqMsg(401, t)); continue; }
+      if(r.status === 400 || r.status === 404){ err = new Error(groqMsg(r.status, t)); store.set('jarvis.groqModels', null); break; }
       throw new Error(groqMsg(r.status, t));
     }
     lastRun = {model, tries:1, searched:false};
-    let out = '', buf = '';
+    let out = '', buf = '', tok = 0;
     const take = line => {
       line = line.trim(); if(!line.startsWith('data:')) return;
       const d = line.slice(5).trim(); if(!d || d === '[DONE]') return;
-      try{ const j = JSON.parse(d), c = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content; if(c){ out += c; if(onText) onText(out); } }catch(e){}
+      try{
+        const j = JSON.parse(d), c = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+        const u = (j.x_groq && j.x_groq.usage) || j.usage; if(u && u.total_tokens) tok = u.total_tokens;
+        if(c){ out += c; if(onText) onText(out); }
+      }catch(e){}
     };
     try{
       const rd = r.body.getReader(), dec = new TextDecoder();
@@ -843,10 +899,11 @@ async function groqChat(text, onText, mode){
     }catch(e){ if(!out) throw new Error('La connessione con Groq si è interrotta.'); }
     buf.split('\n').forEach(take);
     out = out.trim();
+    groqUsed(key, model, tok || Math.ceil((JSON.stringify(msgs).length + out.length) / 3.5), r.headers);
     if(!out) throw new Error('Groq non ha dato una risposta.');
     return out;
   }
-  throw err || new Error('Nessun modello Groq disponibile.');
+  throw err || new Error('Groq ha raggiunto il limite per adesso.');
 }
 async function groqTranscribe(blob){
   let last = null;
@@ -910,7 +967,29 @@ async function modelList(){
 let spent = store.get('jarvis.spent', {});
 const spentKey = (k, m) => k.slice(-8) + '|' + m;
 function isSpent(k, m){ const t = spent[spentKey(k, m)]; return !!t && t > Date.now(); }
-function nextReset(){ const d = new Date(), r = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 8)); if(r <= d) r.setUTCDate(r.getUTCDate() + 1); return r.getTime(); }
+function nextReset(){                                     /* mezzanotte in California = le 9 da noi (le 8 d'estate) */
+  const now = Date.now();
+  try{
+    const p = new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles', hour:'numeric', minute:'numeric', second:'numeric', hourCycle:'h23'}).formatToParts(new Date(now));
+    const g = t => +p.find(x => x.type === t).value;
+    return now - now % 1000 + (86400 - (g('hour') * 3600 + g('minute') * 60 + g('second'))) * 1000;
+  }catch(e){ const d = new Date(), r = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 8)); if(r <= d) r.setUTCDate(r.getUTCDate() + 1); return r.getTime(); }
+}
+const pday = () => { try{ return new Intl.DateTimeFormat('en-CA', {timeZone:'America/Los_Angeles'}).format(new Date()); }catch(e){ return new Date(Date.now() - 8 * 36e5).toISOString().slice(0, 10); } };
+function grec(k, m, peek){
+  const id = 'g|' + fp(k) + '|' + m, d = pday();
+  let r = use[id];
+  if(!r){ r = {day:d, n:0, lim:null}; if(peek) return r; use[id] = r; }
+  if(r.day !== d){ r.day = d; r.n = 0; }
+  return r;
+}
+const glim = r => r.lim == null ? 20 : r.lim;             /* stima: 20 richieste al giorno per modello, finché Google non dice il numero vero */
+function gemUsed(k, m){ grec(k, m).n++; saveUse(); }
+function gtopGem(){
+  if(S.model && S.model !== 'auto') return [S.model];
+  const c = store.get('jarvis.models2', null);
+  return (c && c.list && c.list.length) ? c.list : ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+}
 function quotaInfo(body){
   let e = {}; try{ e = JSON.parse(body).error || {}; }catch(x){}
   const det = e.details || [];
@@ -922,6 +1001,7 @@ function quotaInfo(body){
 function markSpent(k, m, q){
   spent[spentKey(k, m)] = q.daily ? nextReset() : Date.now() + Math.max(10, q.retry || 30) * 1000;
   store.set('jarvis.spent', spent);
+  if(q.daily){ const r = grec(k, m); if(q.limit !== '') r.lim = +q.limit; r.n = Math.max(r.n, glim(r)); saveUse(); }
 }
 function quotaText(q){
   if(!q) return '';
@@ -1079,7 +1159,7 @@ async function gemini(parts, onText, mode){
         if(!r.ok) t = await r.text();
       }catch(e){ other = new Error('Non riesco a raggiungere Gemini: controlla la connessione.'); continue; }
       if(r.ok){
-        activeKey = idx;
+        activeKey = idx; gemUsed(k, model);
         if(dropped){ noSearch[model] = nextReset(); store.set('jarvis.nosearch', noSearch); }
         lastRun = {model, tries:tried, searched:false};
         const out = (await readSSE(r, onText, lastRun)).trim();
@@ -1252,8 +1332,60 @@ function readForm(){
   mem = $('sMem').value.split('\n').map(x => x.trim()).filter(Boolean); store.set('jarvis.memory', mem);
   greet();
 }
+const hhmm = t => new Date(t).toLocaleTimeString('it-CH', {hour:'2-digit', minute:'2-digit'});
+function when(t){
+  const d = new Date(t), a = new Date(); a.setHours(0, 0, 0, 0);
+  const days = Math.round((new Date(d).setHours(0, 0, 0, 0) - a) / 864e5);
+  return (days <= 0 ? 'alle ' : days === 1 ? 'domani alle ' : d.toLocaleDateString('it-CH', {weekday:'long'}) + ' alle ') + hhmm(t);
+}
+function setRst(id, txt, cls){ const e = $(id); e.textContent = txt; e.className = 'rst' + (cls ? ' ' + cls : ''); }
+function setBar(id, pct, sub){
+  const box = $(id), p = Math.round(pct * 100);
+  box.querySelector('i').style.width = Math.min(100, pct * 100) + '%';
+  $(id + 'P').textContent = p + '%'; $(id + 'S').textContent = sub;
+  box.classList.toggle('hi', pct >= .75 && pct < 1); box.classList.toggle('full', pct >= 1);
+}
+function renderUsage(){
+  const now = Date.now(), val = id => ($(id).value || '').trim();
+  /* Groq */
+  const qk = [val('sGroq'), val('sGroq2')], qm = gtop().length ? gtop() : ['llama-3.3-70b-versatile'];
+  let qs = 0, qn = 0;
+  qk.forEach((k, i) => {
+    const id = i ? 'rGroq2' : 'rGroq';
+    if(!k) return setRst(id, 'Vuota', 'off');
+    if(i && k === qk[0]) return setRst(id, 'È la stessa chiave della 1', 'off');
+    qm.forEach(m => { qs += qpct(k, m); qn++; });
+    const bl = qm.filter(m => !gfree(k, m, 1));
+    if(bl.length) return setRst(id, (bl.length === qm.length ? 'Al limite' : 'In parte al limite') + ': torna libera ' + when(Math.min(...bl.map(m => qrec(k, m, 1).until))), 'lim');
+    const full = Math.max(...qm.map(m => qfull(k, m)));
+    setRst(id, full - now < 6e4 ? 'Tutta disponibile' : 'Si ripristina del tutto ' + when(full));
+  });
+  setBar('uGroq', qn ? qs / qn : 0, qn ? 'Si ricarica da sola: in 24 ore torna piena.' : 'Inserisci una chiave Groq per vedere i consumi.');
+  /* Gemini */
+  const gk = [val('sG1'), val('sG2')], gm = gtopGem(), rs = nextReset();
+  let used = 0, cap = 0, est = false;
+  gk.forEach((k, i) => {
+    const id = i ? 'rG2' : 'rG1';
+    if(!k) return setRst(id, 'Vuota', 'off');
+    if(i && k === gk[0]) return setRst(id, 'È la stessa chiave della 1', 'off');
+    gm.forEach(m => {
+      const r = grec(k, m, 1), l = glim(r); if(r.lim == null) est = true;
+      const sp = spent[spentKey(k, m)] > now && spent[spentKey(k, m)] - now > 36e5;
+      cap += l; used += sp ? l : Math.min(r.n, l);
+    });
+    const ts = gm.map(m => spent[spentKey(k, m)] || 0).filter(t => t > now);
+    if(ts.length){
+      const all = ts.length === gm.length, t = all ? Math.min(...ts) : Math.max(...ts);
+      return setRst(id, (t - now > 36e5 ? (all ? 'Al limite di oggi' : 'In parte al limite') : 'Pausa breve') + ': torna libera ' + when(t), 'lim');
+    }
+    setRst(id, 'Si ripristina ogni giorno alle ' + hhmm(rs));
+  });
+  setBar('uGem', cap ? used / cap : 0, cap ? used + (used === 1 ? ' risposta' : ' risposte') + ' oggi su ' + (est ? 'circa ' : '') + cap + ' · si azzera ' + when(rs) + '.' : 'Inserisci una chiave Gemini per vedere i consumi.');
+}
+['sGroq', 'sGroq2', 'sG1', 'sG2', 'sModel'].forEach(id => $(id).addEventListener('input', renderUsage));
+setInterval(() => { if($('settings').open) renderUsage(); }, 15000);
 function openSettings(first){
-  fillForm(); $('testOut').textContent = '';
+  fillForm(); $('testOut').textContent = ''; renderUsage();
   $('setLead').textContent = first ? 'Inserisci le tue chiavi per attivare Jarvis: restano salvate solo in questo browser, su questo dispositivo.' : 'Le chiavi restano salvate solo in questo browser, su questo dispositivo.';
   if(!$('settings').open) $('settings').showModal();
 }
@@ -1279,7 +1411,7 @@ async function probe(k, models){
         body:JSON.stringify({contents:[{role:'user', parts:[{text:'Rispondi solo: ok'}]}], generationConfig:Object.assign({maxOutputTokens:64}, think ? {thinkingConfig:think} : {})})});
       t = await r.text();
     }catch(e){ return 'Gemini non raggiungibile: controlla la connessione'; }
-    if(r.ok) return 'risponde con ' + m + (notes.length ? ' (' + notes.join('; ') + ')' : '');
+    if(r.ok){ gemUsed(k, m); return 'risponde con ' + m + (notes.length ? ' (' + notes.join('; ') + ')' : ''); }
     if(r.status === 429){ const q = quotaInfo(t); markSpent(k, m, q); notes.push(quotaText(Object.assign({model:m}, q))); continue; }
     if(r.status === 404 || (r.status === 400 && /thinking|not supported/i.test(t))){ continue; }
     return gemMsg(r.status, t);
@@ -1317,7 +1449,7 @@ $('testBtn').onclick = async () => {
     try{ const l = await groqModels(true, k); lines.push('Chiave Groq ' + (i + 1) + ': funziona' + (l[0] ? ' (risponde con ' + l[0] + ')' : '')); }
     catch(e){ lines.push('Chiave Groq ' + (i + 1) + ': ' + e.message.replace(/^Groq:\s*/, '')); }
   }
-  out.textContent = lines.join('\n');
+  out.textContent = lines.join('\n'); renderUsage();
 };
 
 /* ---------- Suoni di Jarvis (creati al momento, nessun file) ---------- */
