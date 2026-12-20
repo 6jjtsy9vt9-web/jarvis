@@ -175,9 +175,9 @@ body.pd3{background-color:#000}
 #spark.on{animation:sparkOn 1.1s ease-out forwards}
 @keyframes sparkOff{0%{opacity:0;transform:scale(5)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.08)}}
 @keyframes sparkOn{0%{opacity:0;transform:scale(.08)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
-.wrap,.barRow,.name,#chat,#greet,.tools{transition:opacity .7s ease,filter 1.3s ease,transform 1.3s ease}
+.wrap,.barRow,.name,#chat,#greet,.tools,.hud{transition:opacity .7s ease,filter 1.3s ease,transform 1.3s ease}
 body.pd1 .name{opacity:0;filter:blur(6px);transform:scale(1.08)}
-body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet,body.pd1 .tools{opacity:0;pointer-events:none}
+body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet,body.pd1 .tools,body.pd1 .hud{opacity:0;pointer-events:none}
 body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
 body.building .wrap{transition:none}
 #coreG,#haloC,.sweep{transition:opacity .7s ease}
@@ -186,6 +186,13 @@ body.coreOff #coreG,body.coreOff #haloC,body.coreOff .sweep{opacity:0}
 body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
 @keyframes streakIn{0%{transform:scaleX(0);opacity:0}25%{opacity:1}100%{transform:scaleX(1);opacity:1}}
 .hl{display:flex;align-items:center;gap:12px}
+.hud{position:absolute;top:0;z-index:2;pointer-events:none;font-size:10.5px;line-height:1.35;letter-spacing:.18em;text-transform:uppercase;color:#7fd3f5;text-shadow:0 0 6px rgba(25,195,255,.7)}
+.hud .big{font-size:clamp(18px,5.2vw,25px);font-weight:500;letter-spacing:.06em;color:#c8f4ff;text-shadow:0 0 6px rgba(191,243,255,.8),0 0 16px rgba(25,195,255,.7)}
+.hud.tl{left:-13%;padding-left:8px;border-left:2px solid rgba(25,195,255,.7);text-align:left}
+.hud.tr{right:-13%;padding-right:8px;border-right:2px solid rgba(25,195,255,.7);text-align:right}
+.hud.tr:empty,.hud .big:empty{display:none}
+@media(min-width:900px){.hud.tl{left:-30%}.hud.tr{right:-30%}}
+.u.live{opacity:.85;border-style:dashed}
 #pwrBtn{position:relative;z-index:60;color:var(--dim);border-color:rgba(111,157,177,.35);transition:color .4s,border-color .4s,box-shadow .4s}
 #pwrBtn.on{color:var(--c);border-color:var(--line);box-shadow:0 0 10px rgba(25,195,255,.35)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -278,6 +285,8 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
         <div class="name">J.A.R.V.I.S.</div>
       </div>
       <div id="spark"></div>
+      <div class="hud tl" aria-hidden="true"><div class="big" id="hudTime">--:--</div><div id="hudDate"></div></div>
+      <div class="hud tr" aria-hidden="true"><div class="big" id="hudTemp"></div><div id="hudWx"></div></div>
       </div>
       <div class="barRow">
         <div id="bar"><div><div id="wave"></div><div id="status">Tocca per parlare</div></div></div>
@@ -327,6 +336,10 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
     <h2>Impostazioni</h2>
     <p class="lead" id="setLead">Le chiavi restano salvate solo in questo browser, su questo dispositivo.</p>
 
+    <h3>Cervello veloce: Groq</h3>
+    <label for="sGroq">Chiave Groq (se c'è, Jarvis risponde con Groq e tiene Gemini di riserva)</label>
+    <input id="sGroq" type="password" autocomplete="off" spellcheck="false">
+
     <h3>Cervello: Gemini</h3>
     <div class="two">
       <div><label for="sG1">Chiave Gemini 1</label><input id="sG1" type="password" autocomplete="off" spellcheck="false"></div>
@@ -354,6 +367,10 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
     <h3>Conversazione</h3>
     <label class="chk" for="sCont"><input id="sCont" type="checkbox"> Conversazione continua: dopo la risposta, Jarvis torna ad ascoltarti</label>
     <label class="chk" for="sGreet"><input id="sGreet" type="checkbox"> Saluto a voce quando avvii Jarvis</label>
+    <label class="chk" for="sLive"><input id="sLive" type="checkbox"> Scrivi le mie parole mentre parlo (riconoscimento vocale dell'iPhone)</label>
+    <label class="chk" for="sSounds"><input id="sSounds" type="checkbox"> Suoni di Jarvis</label>
+    <label for="sCity">Città per il meteo (se vuoto, usa la posizione del telefono)</label>
+    <input id="sCity" type="text" placeholder="es. Lugano" autocomplete="off">
     <label for="sTitle">Come deve chiamarti Jarvis</label>
     <input id="sTitle" type="text" placeholder="Sir" autocomplete="off">
     <label for="sAuto">Spegnimento automatico quando non lo usi</label>
@@ -374,7 +391,7 @@ body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 2.2</p>
+    <p class="note">Versione 2.3</p>
   </form>
 </dialog>
 
@@ -384,7 +401,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:''};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', live:true, sounds:true, city:''};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -497,6 +514,7 @@ function frame(now){
     const d = Math.abs(i - mid) / mid; let v;
     if(an) v = (fbuf[2 + Math.round(d * 34)] / 255) * (1.1 - d * .5);
     else if(state === 'thinking') v = .2 + .18 * Math.sin(now / 140 + i * .7);
+    else if(state === 'listening') v = (.22 + .2 * Math.sin(now / 110 + i * .8)) * (1 - d * .5);
     else if(state === 'speaking') v = (.25 + .55 * level) * (1 - d * .6) * (.7 + .3 * Math.sin(now / 70 + i));
     else v = (.12 + .08 * Math.sin(now / 700 + i * .5)) * (1 - d * .5);
     bars[i].style.transform = 'scaleY(' + Math.max(.06, Math.min(1, v)).toFixed(3) + ')';
@@ -670,6 +688,8 @@ async function getMic(){
 function releaseMic(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 async function listen(){
   stopSpeaking(); warm();
+  if(SRec && S.live && !srBroken){ unlock(); sfx('listen'); listenSR(); return; }   /* subito, finché vale il tocco */
+  await unlock(); sfx('listen');
   try{
     await unlock();
     setAudioSession('play-and-record');
@@ -704,6 +724,7 @@ function vadTick(now){
   return Math.min(1, rms * 8);
 }
 function stopListening(manual, cancel){
+  if(srCtl){ cancel ? srCtl.cancel() : srCtl.stop(); return; }
   if(!recording) return;
   recording = false;
   vad.manual = !!manual; vad.cancel = !!cancel; vad.dur = performance.now() - vad.t0;
@@ -720,6 +741,12 @@ async function finishRecording(){
   try{
     const wav = pcmToWav16k(chunksPcm, pcmRate);
     if(!wav) throw new Error('Non ho ricevuto audio dal microfono. Riprova.');
+    sfx('done');
+    if((S.groq || '').trim()){   /* la trascrizione ha limiti suoi, separati da quelli delle risposte */
+      let t = '';
+      try{ t = await groqTranscribe(wav); }catch(e){}
+      if(t){ await turn([{text:t}], t, null, true); return; }
+    }
     const data = await toB64(wav);
     await turn([{inline_data:{mime_type:'audio/wav', data}}, {text:'(Messaggio vocale)'}], null);
   }catch(e){ fail(e); }
@@ -748,6 +775,90 @@ function toB64(b){
 /* ---------- Gemini ---------- */
 const API = 'https://generativelanguage.googleapis.com/v1beta/';
 function keys(){ return [S.g1, S.g2].map(k => (k || '').trim()).filter(Boolean); }
+
+/* ---------- Groq: il cervello veloce (Gemini resta di riserva e per le ricerche) ---------- */
+const GROQ = 'https://api.groq.com/openai/v1/';
+let groqWait = 0;
+const GROQ_PREF = ['kimi-k2', 'llama-3.3-70b', 'gpt-oss-120b', 'llama-4-maverick', 'qwen3', 'gpt-oss-20b', 'llama-4-scout', 'llama-3.1-8b'];
+function groqRank(ids){
+  const ok = ids.filter(id => !/whisper|tts|guard|embed|compound|orpheus|playai|distil|prompt/i.test(id));
+  const sc = id => { const i = GROQ_PREF.findIndex(x => id.toLowerCase().includes(x)); return i < 0 ? 99 : i; };
+  return ok.sort((a, b) => sc(a) - sc(b));
+}
+function groqMsg(status, t){
+  if(status === 401) return 'La chiave Groq non è valida.';
+  if(status === 429) return 'Groq ha raggiunto il limite per adesso.';
+  if(status >= 500) return 'Groq non risponde in questo momento.';
+  let m = ''; try{ m = JSON.parse(t).error.message; }catch(e){}
+  return 'Groq: errore ' + status + (m ? ' (' + m + ')' : '');
+}
+async function groqModels(force){
+  const c = store.get('jarvis.groqModels', null);
+  if(!force && c && c.list && c.list.length && Date.now() - c.t < 864e5) return c.list;
+  const r = await fetch(GROQ + 'models', {headers:{'Authorization':'Bearer ' + S.groq.trim()}});
+  if(!r.ok) throw new Error(groqMsg(r.status, await r.text()));
+  const j = await r.json();
+  const list = groqRank((j.data || []).filter(m => m.active !== false).map(m => m.id));
+  store.set('jarvis.groqModels', {list, t:Date.now()});
+  return list;
+}
+async function groqChat(text, onText, mode){
+  const list = await groqModels();
+  const msgs = [{role:'system', content:sysPrompt(mode)}, ...hist.slice(-24).map(h => ({role:h.role === 'model' ? 'assistant' : 'user', content:h.text})), {role:'user', content:text}];
+  let err = null;
+  for(const model of list.slice(0, 3)){
+    const body = {model, messages:msgs, stream:true, temperature:.8, max_tokens:1024};
+    if(/gpt-oss/i.test(model)) body.reasoning_effort = 'low';
+    if(/qwen3/i.test(model)) body.reasoning_effort = 'none';
+    let r;
+    try{ r = await fetch(GROQ + 'chat/completions', {method:'POST', headers:{'Authorization':'Bearer ' + S.groq.trim(), 'Content-Type':'application/json'}, body:JSON.stringify(body)}); }
+    catch(e){ throw new Error('Non riesco a raggiungere Groq.'); }
+    if(!r.ok){
+      const t = await r.text();
+      if(r.status === 429){ const w = +(r.headers.get('retry-after') || 0); groqWait = Date.now() + Math.max(20, w || 60) * 1000; throw new Error(groqMsg(429, t)); }
+      if(r.status === 400 || r.status === 404){ err = new Error(groqMsg(r.status, t)); store.set('jarvis.groqModels', null); continue; }
+      throw new Error(groqMsg(r.status, t));
+    }
+    lastRun = {model, tries:1, searched:false};
+    let out = '', buf = '';
+    const take = line => {
+      line = line.trim(); if(!line.startsWith('data:')) return;
+      const d = line.slice(5).trim(); if(!d || d === '[DONE]') return;
+      try{ const j = JSON.parse(d), c = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content; if(c){ out += c; if(onText) onText(out); } }catch(e){}
+    };
+    try{
+      const rd = r.body.getReader(), dec = new TextDecoder();
+      for(;;){ const {value, done} = await rd.read(); if(done) break; buf += dec.decode(value, {stream:true}); let i; while((i = buf.indexOf('\n')) >= 0){ take(buf.slice(0, i)); buf = buf.slice(i + 1); } }
+    }catch(e){ if(!out) throw new Error('La connessione con Groq si è interrotta.'); }
+    buf.split('\n').forEach(take);
+    out = out.trim();
+    if(!out) throw new Error('Groq non ha dato una risposta.');
+    return out;
+  }
+  throw err || new Error('Nessun modello Groq disponibile.');
+}
+async function groqTranscribe(blob){
+  let last = null;
+  for(const model of ['whisper-large-v3-turbo', 'whisper-large-v3']){
+    const fd = new FormData();
+    fd.append('file', blob, 'voce.wav'); fd.append('model', model); fd.append('language', 'it'); fd.append('response_format', 'json');
+    const r = await fetch(GROQ + 'audio/transcriptions', {method:'POST', headers:{'Authorization':'Bearer ' + S.groq.trim()}, body:fd});
+    if(r.ok) return ((await r.json()).text || '').trim();
+    last = new Error(groqMsg(r.status, await r.text()));
+    if(r.status !== 400 && r.status !== 404) break;
+  }
+  throw last;
+}
+/* Il cervello: Groq se c'è la chiave, altrimenti (o se Groq ha un problema) Gemini */
+async function brain(parts, onText, mode){
+  const textOnly = parts.every(x => typeof x.text === 'string');
+  if((S.groq || '').trim() && textOnly && mode !== 'search' && Date.now() > groqWait){
+    let got = false;
+    try{ return await groqChat(parts.map(x => x.text).join('\n'), r => { got = true; if(onText) onText(r); }, mode); }
+    catch(e){ if(got || !keys().length) throw e; }
+  }
+  return gemini(parts, onText, mode);
+}
 function gemMsg(status, body){
   if(status === 400 && /API key not valid|API_KEY_INVALID/i.test(body)) return 'La chiave Gemini non è valida: controllala nelle impostazioni.';
   if(status === 403) return 'La chiave Gemini non ha accesso a questo servizio.';
@@ -862,7 +973,9 @@ ${tt ? `- Ti rivolgi sempre a chi ti parla chiamandolo «${tt}» (per esempio «
 
 LA TUA MEMORIA
 ${list}
-${week ? `
+${wxText() ? `
+METEO (Open-Meteo, aggiornato da poco): ${wxText()}. Usalo quando ti chiede del tempo, senza cercare su Google.
+` : ''}${week ? `
 PROGRAMMA DELLA SETTIMANA (scritto da chi ti parla; usalo quando ti chiede cosa ha oggi, domani o in un altro giorno)
 ${week}
 ` : ''}
@@ -875,7 +988,7 @@ COME USI LA MEMORIA
 - Quando ti chiede di ricordare o dimenticare qualcosa, confermalo brevemente a voce.
 
 ${mode === 'ask' ? `INFORMAZIONI AGGIORNATE
-- In questa risposta non puoi consultare internet. Se per rispondere bene ti servono informazioni aggiornate o che cambiano nel tempo e che non conosci con certezza (meteo, notizie, risultati sportivi, orari, prezzi, eventi recenti, negozi e locali aperti), non rispondere: scrivi solo [CERCA] seguito da ciò che cercheresti su Google, e nient'altro. Riceverai subito i risultati.
+- In questa risposta non puoi consultare internet. Se per rispondere bene ti servono informazioni aggiornate o che cambiano nel tempo e che non conosci con certezza (${wxText() ? '' : 'meteo, '}notizie, risultati sportivi, orari, prezzi, eventi recenti, negozi e locali aperti), non rispondere: scrivi solo [CERCA] seguito da ciò che cercheresti su Google, e nient'altro. Riceverai subito i risultati.
 - Per tutto il resto (conversazione, consigli, testi, spiegazioni, ciò che sai già, data e ora di oggi) rispondi subito, senza [CERCA].
 
 ` : mode === 'search' ? `INFORMAZIONI AGGIORNATE
@@ -994,7 +1107,7 @@ function nextPending(){
   turn([{text:x.t}], x.t, x.b);
 }
 const secs = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
-async function turn(parts, typed, bubble){
+async function turn(parts, typed, bubble, voiced){
   busy = true; interrupted = false;
   const t0 = performance.now(); let tText = 0;
   if(bubble){ bubble.classList.remove('wait'); put(bubble); } else bubble = addUser(typed || 'Messaggio vocale…');
@@ -1017,14 +1130,15 @@ async function turn(parts, typed, bubble){
   };
   try{
     const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
-    let raw = await gemini(parts, onT, S.search ? 'ask' : null), searched = false;
-    if(S.search && !voicePart(raw) && /\[CERCA\]/i.test(raw)){
+    const canSearch = !!S.search && keys().length > 0;
+    let raw = await brain(parts, onT, canSearch ? 'ask' : null), searched = false;
+    if(canSearch && !voicePart(raw) && /\[CERCA\]/i.test(raw)){
       /* serve un'informazione aggiornata: Jarvis avvisa e cerca su Google */
       searched = true;
       if(!sp.stopped) sp.add(S.lang === 'en' ? 'One moment, let me check.' : 'Un attimo, controllo.');
       if(state === 'thinking') setState('thinking', 'Cerco su Google…');
       queued = 0;
-      raw = await gemini(parts, onT, 'search');
+      raw = await brain(parts, onT, 'search');
     }
     const tAll = performance.now(), run = lastRun;
     if(searched) run.searched = true;
@@ -1042,7 +1156,7 @@ async function turn(parts, typed, bubble){
     /* riga dei tempi: serve a capire dove si perde tempo */
     const info = () => [
       sp.started && !prev ? 'voce dopo ' + secs(sp.started - t0) : '',
-      'Gemini ' + secs((tText || tAll) - t0) + (tAll - (tText || tAll) > 300 ? ' (finito a ' + secs(tAll - t0) + ')' : ''),
+      (/gemini/i.test(run.model || 'gemini') ? 'Gemini ' : 'Groq ') + secs((tText || tAll) - t0) + (tAll - (tText || tAll) > 300 ? ' (finito a ' + secs(tAll - t0) + ')' : ''),
       run.model || '', run.tries > 1 ? run.tries + ' tentativi' : '', run.searched ? 'con ricerca Google' : ''
     ].filter(Boolean).join(' · ');
     const tm = el('div', 'tm', '⏱ ' + info()); jm.appendChild(tm);
@@ -1055,7 +1169,7 @@ async function turn(parts, typed, bubble){
     if(curSp) return;
     if(interrupted || sp.stopped){ if(state === 'thinking' || state === 'speaking') setState('idle'); return; }
     setState('idle');
-    if(S.cont && !typed) listen();
+    if(S.cont && (!typed || voiced)) listen();
   }catch(e){
     busy = false; sp.stop(); if(curSp === sp) curSp = null;
     if(shown) live.remove();
@@ -1105,7 +1219,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- Pannello impostazioni ---------- */
-const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek'};
+const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', live:'sLive', sounds:'sSounds', city:'sCity'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
 function fillForm(){
   for(const [k, id] of Object.entries(F)){
@@ -1132,7 +1246,7 @@ function openSettings(first){
 }
 $('setBtn').onclick = () => openSettings(false);
 $('sSpeed').oninput = e => $('speedVal').textContent = (+e.target.value).toFixed(2);
-$('sShow').onchange = e => ['sG1','sG2','sFish'].forEach(id => $(id).type = e.target.checked ? 'text' : 'password');
+$('sShow').onchange = e => ['sG1','sG2','sFish','sGroq'].forEach(id => $(id).type = e.target.checked ? 'text' : 'password');
 $('saveBtn').onclick = () => { readForm(); $('settings').close(); setState('idle', 'Impostazioni salvate'); };
 $('setForm').addEventListener('submit', e => e.preventDefault());
 $('voiceBtn').onclick = async () => {
@@ -1185,8 +1299,134 @@ $('testBtn').onclick = async () => {
       else lines.push('Fish Audio: ' + fishMsg(r.status));
     }catch(e){ lines.push('Fish Audio: non raggiungibile'); }
   } else lines.push('Fish Audio: chiave vuota');
+  if((S.groq || '').trim()){
+    try{ const l = await groqModels(true); lines.push('Chiave Groq: funziona' + (l[0] ? ' (risponde con ' + l[0] + ')' : '')); }
+    catch(e){ lines.push('Groq: ' + e.message); }
+  } else lines.push('Groq: chiave vuota (facoltativa)');
   out.textContent = lines.join('\n');
 };
+
+/* ---------- Suoni di Jarvis (creati al momento, nessun file) ---------- */
+function sfx(kind){
+  if(!S.sounds || !ctx) return;
+  try{
+    const t = ctx.currentTime;
+    const tone = (f0, f1, at, dur, vol, type) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f0, t + at); o.frequency.exponentialRampToValueAtTime(f1, t + at + dur);
+      g.gain.setValueAtTime(.0001, t + at); g.gain.exponentialRampToValueAtTime(vol, t + at + Math.min(.03, dur / 3)); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
+      o.connect(g); g.connect(ctx.destination); o.start(t + at); o.stop(t + at + dur + .05);
+    };
+    const air = (at, dur, f0, f1, vol) => {
+      const n = Math.floor(ctx.sampleRate * dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      for(let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = b; f.type = 'bandpass'; f.Q.value = 1.4;
+      f.frequency.setValueAtTime(f0, t + at); f.frequency.exponentialRampToValueAtTime(f1, t + at + dur);
+      g.gain.setValueAtTime(.0001, t + at); g.gain.exponentialRampToValueAtTime(vol, t + at + dur * .45); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
+      src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(t + at); src.stop(t + at + dur + .05);
+    };
+    if(kind === 'on'){ air(0, 1.3, 250, 3200, .09); tone(180, 720, 0, 1.1, .07); tone(1318, 1318, 1.05, .5, .05); tone(1976, 1976, 1.15, .6, .035); }
+    else if(kind === 'off'){ air(0, 1.5, 2600, 180, .08); tone(760, 90, 0, 1.5, .07); }
+    else if(kind === 'listen'){ tone(988, 988, 0, .07, .06); tone(1480, 1480, .085, .1, .06); }
+    else if(kind === 'done'){ tone(1318, 880, 0, .13, .05); }
+    else if(kind === 'tap'){ tone(2200, 1800, 0, .05, .03, 'triangle'); }
+  }catch(e){}
+}
+
+/* ---------- Ora e meteo intorno al cerchio ---------- */
+const WMO = c => c === 0 ? 'sereno' : c <= 2 ? 'poco nuvoloso' : c === 3 ? 'coperto' : c <= 48 ? 'nebbia' : c <= 57 ? 'pioviggine' : c <= 67 ? 'pioggia' : c <= 77 ? 'neve' : c <= 82 ? 'rovesci' : c <= 86 ? 'rovesci di neve' : 'temporale';
+let wx = store.get('jarvis.wx', null);
+function wxFresh(){ return wx && Date.now() - wx.at < 3 * 3600e3 ? wx : null; }
+function wxText(){
+  const w = wxFresh(); if(!w) return '';
+  return `${w.place ? 'a ' + w.place + ', ' : ''}adesso ${w.t}°C e ${WMO(w.code)}; oggi minima ${w.min}° e massima ${w.max}°; domani ${WMO(w.code2)}, massima ${w.max2}°`;
+}
+function showClock(){
+  const d = new Date();
+  $('hudTime').textContent = d.toLocaleTimeString('it-CH', {hour:'2-digit', minute:'2-digit'});
+  $('hudDate').textContent = d.toLocaleDateString('it-CH', {weekday:'short', day:'numeric', month:'short'}).replace(/\./g, '');
+}
+function showWx(){
+  const w = wxFresh();
+  $('hudTemp').textContent = w ? w.t + '°' : '';
+  $('hudWx').textContent = w ? WMO(w.code) + (w.place ? ' · ' + w.place : '') : '';
+  $('hudTemp').parentNode.style.display = w ? '' : 'none';
+}
+async function getPlace(){
+  const city = (S.city || '').trim(), c = store.get('jarvis.place', null);
+  if(c && (c.city || '') === city) return c;
+  if(city){
+    const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=it&name=' + encodeURIComponent(city));
+    const j = r.ok ? await r.json() : {}, g = (j.results || [])[0];
+    if(!g) return null;
+    const v = {lat:g.latitude, lon:g.longitude, name:g.name, city};
+    store.set('jarvis.place', v); return v;
+  }
+  if(!navigator.geolocation) return null;
+  return new Promise(res => navigator.geolocation.getCurrentPosition(
+    p => { const v = {lat:+p.coords.latitude.toFixed(3), lon:+p.coords.longitude.toFixed(3), name:'', city:''}; store.set('jarvis.place', v); res(v); },
+    () => res(null), {maximumAge:3600e3, timeout:12000}));
+}
+let wxBusy = false;
+async function loadWeather(force){
+  if(wxBusy || (!force && wx && Date.now() - wx.at < 30 * 60e3)) return;
+  wxBusy = true;
+  try{
+    const pl = await getPlace();
+    if(pl){
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=2&timezone=auto`);
+      if(r.ok){
+        const j = await r.json(), c = j.current || {}, d = j.daily || {};
+        wx = {t:Math.round(c.temperature_2m), code:c.weather_code, min:Math.round(d.temperature_2m_min[0]), max:Math.round(d.temperature_2m_max[0]),
+              code2:d.weather_code[1], max2:Math.round(d.temperature_2m_max[1]), place:pl.name || '', at:Date.now()};
+        store.set('jarvis.wx', wx);
+      }
+    }
+  }catch(e){}
+  wxBusy = false; showWx();
+}
+showClock(); showWx();
+setInterval(showClock, 10000);
+setInterval(() => { if(document.body.dataset.boot === 'on') loadWeather(); }, 10 * 60e3);
+
+/* ---------- Riconoscimento vocale dell'iPhone: vedi le parole mentre parli ---------- */
+const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let srBroken = false, srCtl = null;
+function listenSR(){
+  let fin = '', mid = '', last = 0, cancelled = false, fallback = false, ended = false;
+  const t0 = performance.now(), rec = new SRec();
+  rec.lang = 'it-IT'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+  clearEmpty();
+  const bubble = addUser('…'); bubble.classList.add('live');
+  const text = () => (fin + ' ' + mid).replace(/\s+/g, ' ').trim();
+  const end = () => {
+    if(ended) return; ended = true;
+    clearInterval(timer); srCtl = null; setAudioSession('playback');
+    const t = text();
+    if(fallback){ bubble.remove(); srBroken = true; listen(); return; }
+    if(cancelled || !t){ bubble.remove(); setState('idle', cancelled ? null : 'Non ho sentito nulla. Tocca per parlare.'); return; }
+    sfx('done'); bubble.classList.remove('live'); bubble.textContent = t;
+    turn([{text:t}], t, bubble, true);
+  };
+  rec.onresult = e => {
+    let f = '', m = '';
+    for(let k = 0; k < e.results.length; k++){ const r = e.results[k]; if(r.isFinal) f += r[0].transcript + ' '; else m += r[0].transcript; }
+    if(f + m !== fin + mid){ fin = f; mid = m; last = performance.now(); bubble.textContent = text() || '…'; scrollEnd(); }
+  };
+  rec.onerror = e => { if(/not-allowed|service-not-allowed|audio-capture|network/.test(e.error) && !text()) fallback = true; };
+  rec.onend = end;
+  const timer = setInterval(() => {
+    const now = performance.now();
+    if(last && now - last > 1000) rec.stop();                     /* hai finito di parlare */
+    else if(!last && now - t0 > 8000){ cancelled = !text(); rec.stop(); }
+    else if(now - t0 > 60000) rec.stop();
+  }, 100);
+  srCtl = {stop(){ try{ rec.stop(); }catch(e){ end(); } }, cancel(){ cancelled = true; try{ rec.abort(); }catch(e){ end(); } }};
+  setState('listening');
+  try{ rec.start(); }catch(e){ fallback = true; end(); }
+}
 
 /* ---------- Avvio ---------- */
 greet(); setInterval(greet, 600000);
@@ -1230,7 +1470,7 @@ async function shutdown(){
   if(state === 'listening') stopListening(true, true);
   stopSpeaking(); pending.length = 0; document.querySelectorAll('.u.wait').forEach(b => b.remove());
   try{ $('settings').open && $('settings').close(); }catch(e){}
-  document.body.dataset.boot = 'down'; updPwr();
+  document.body.dataset.boot = 'down'; updPwr(); sfx('off');
   setState('idle', 'Spegnimento…'); target = .5;
   document.body.classList.add('pd1');                  /* sparisce la scritta J.A.R.V.I.S. */
   await delay(650);
@@ -1247,7 +1487,7 @@ async function shutdown(){
 async function boot(){
   if(powering || document.body.dataset.boot === 'on' || document.body.dataset.boot === 'starting') return;
   powering = true;
-  unlock(); warm();
+  await unlock(); warm(); sfx('tap');
   document.body.dataset.boot = 'starting';
   $('bootSub').textContent = 'Avvio in corso';
   const out = $('bootLog'); out.textContent = '';
@@ -1255,7 +1495,7 @@ async function boot(){
     'Nucleo: attivo',
     'Memoria: ' + (mem.length ? mem.length + (mem.length === 1 ? ' ricordo caricato' : ' ricordi caricati') : 'pronta'),
     'Voce: ' + (S.fish ? 'Fish Audio' : 'voce del telefono'),
-    'Cervello: ' + (keys().length ? 'Gemini' : 'manca la chiave Gemini'),
+    'Cervello: ' + ([(S.groq || '').trim() ? 'Groq' : '', keys().length ? 'Gemini' : ''].filter(Boolean).join(' + ') || 'manca la chiave'),
     'Tutti i sistemi sono operativi'
   ];
   for(let i = 0; i < steps.length; i++){ await delay(i ? 240 : 180); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); }
@@ -1268,7 +1508,7 @@ async function boot(){
   const rings = $('ringsAll'); buildArc(0); rings.setAttribute('mask', 'url(#buildMask)');
   document.body.classList.add('building');
   document.body.classList.remove('pd2');
-  document.body.classList.add('lineIn'); spark('on');
+  document.body.classList.add('lineIn'); spark('on'); sfx('on');
   target = 6; mult = 6;
   await delay(500);
   /* 2) dalla linea si crea il cerchio, mentre il blu si allarga */
@@ -1281,8 +1521,9 @@ async function boot(){
   document.body.classList.remove('pd1', 'building', 'lineIn');
   document.body.dataset.boot = 'on'; setState('idle'); updPwr(); greet();
   powering = false; lastAct = Date.now();
-  if(!keys().length){ openSettings(true); return; }
+  if(!keys().length && !(S.groq || '').trim()){ openSettings(true); return; }
   if(S.greet) bootGreeting();
+  loadWeather();
 }
 /* Saluto all'accensione: mattina con il programma di oggi, pomeriggio semplice, sera (dopo le 16:15) con compiti e impegni */
 async function bootGreeting(){
@@ -1293,13 +1534,15 @@ async function bootGreeting(){
   interrupted = false;
   const sp = makeSpeaker(); curSp = sp;
   sp.add(open);
+  if(part === 'morning') await Promise.race([loadWeather(), delay(2500)]);   /* il meteo per il saluto, mentre dice «Good morning» */
   const week = (S.week || '').trim(), day = new Date().toLocaleDateString('it-CH', {weekday:'long'});
   let p = null;
-  if(week && part !== 'afternoon'){
+  const wxs = wxText();
+  if((week && part !== 'afternoon') || (part === 'morning' && wxs)){
     const ask = part === 'morning'
-      ? `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È mattina e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con una o due frasi brevi che dicono cosa c'è oggi nel programma della settimana, cominciando con «${en ? 'Today you have' : 'Oggi hai'}». Se per oggi il programma non indica nulla, dillo in breve. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI] né [TESTO].`
+      ? `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È mattina e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con due o tre frasi brevi: ${week ? `cosa c'è oggi nel programma della settimana, cominciando con «${en ? 'Today you have' : 'Oggi hai'}» (se per oggi il programma non indica nulla, dillo in breve)` : ''}${week && wxs ? '; poi ' : ''}${wxs ? 'il meteo di oggi in poche parole, con le temperature' : ''}. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI], [CERCA] né [TESTO].`
       : `(Messaggio automatico: Jarvis è appena stato acceso; non l'ha scritto chi ti parla.) È sera e oggi è ${day}. Hai già detto «${open}». Ora, in [VOCE], continua con una o due frasi brevi: se dal programma della settimana risultano compiti o impegni per stasera, ricordali; poi di' in breve cosa c'è domani. Non inventare nulla. Non ripetere il saluto. Non usare [RICORDA], [DIMENTICA], [SPEGNI] né [TESTO].`;
-    try{ if(keys().length){ setState('speaking'); p = parse(await gemini([{text:ask}], null, null)); } }catch(e){}
+    try{ if(keys().length || (S.groq || '').trim()){ setState('speaking'); p = parse(await brain([{text:ask}], null, null)); } }catch(e){}
   }
   if(sp.stopped) return;
   let voice = open, trad = openIt;
