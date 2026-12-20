@@ -202,12 +202,12 @@ dialog::backdrop{background:rgba(var(--k8),.72)}
 #menuBtn svg{width:19px;height:19px}
 #muteBtn{display:none;color:#ffb24d;border-color:rgba(255,178,77,.45)}
 body.muted #muteBtn{display:grid}
-#timerChip{display:none;align-items:center;gap:10px;margin:-4px 0 -2px;padding:5px 6px 5px 14px;border:1px solid var(--line);border-radius:22px;background:rgba(var(--k18),.85);box-shadow:0 0 14px rgba(var(--k1),.25);color:rgb(var(--k12));font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums;z-index:2}
-#timerChip.on{display:flex}
+.lc{display:none;align-items:center;gap:10px;padding:5px 6px 5px 14px;border:1px solid var(--line);border-radius:22px;background:rgba(var(--k18),.85);box-shadow:0 0 14px rgba(var(--k1),.25);color:rgb(var(--k12));font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.lc.on{display:flex}
 #timerChip.ring{animation:tRing 1s ease-in-out infinite}
 @keyframes tRing{50%{box-shadow:0 0 26px rgba(var(--k1),.9);border-color:var(--c)}}
-#timerChip small{color:var(--dim);font-size:12.5px;letter-spacing:.02em}
-#timerChip button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+.lc small{color:var(--dim);font-size:12.5px;letter-spacing:.02em}
+.lc button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
 .trc{margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--k21),.4)}
 .trc .lg{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
 .trc .ph{font-size:1.18em;line-height:1.4;color:rgb(var(--k12));margin:4px 0 8px;overflow-wrap:anywhere}
@@ -316,9 +316,9 @@ body.pd3{background-color:rgb(var(--k8))}
 #spark.on{animation:sparkOn 1.1s ease-out forwards}
 @keyframes sparkOff{0%{opacity:0;transform:scale(5)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.08)}}
 @keyframes sparkOn{0%{opacity:0;transform:scale(.08)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
-.wrap,.barRow,.name,#chat,#greet,.tools,.hud,#pwrBtn,#menuBtn,#timerChip{transition:opacity .7s ease,filter 1.3s ease,transform 1.3s ease}
+.wrap,.barRow,.name,#chat,#greet,.tools,.hud,#pwrBtn,#menuBtn,#lchips{transition:opacity .7s ease,filter 1.3s ease,transform 1.3s ease}
 body.pd1 .name{opacity:0;filter:blur(6px);transform:scale(1.08)}
-body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet,body.pd1 .tools,body.pd1 .hud,body.pd1 #pwrBtn,body.pd1 #menuBtn,body.pd1 #timerChip{opacity:0;pointer-events:none}
+body.pd1 .barRow,body.pd1 #chat,body.pd1 #greet,body.pd1 .tools,body.pd1 .hud,body.pd1 #pwrBtn,body.pd1 #menuBtn,body.pd1 #lchips{opacity:0;pointer-events:none}
 body.pd2 .wrap{opacity:0;filter:blur(14px);transform:scale(.86)}
 body.building .wrap{transition:none}
 #coreG,#haloC,.sweep{transition:opacity .7s ease}
@@ -337,6 +337,103 @@ body.lineIn .streak{animation:streakIn 1.15s cubic-bezier(.2,.7,.2,1) both}
 #pwrBtn{color:var(--dim);border-color:rgba(var(--k4),.35);transition:color .4s,border-color .4s,box-shadow .4s,opacity .7s ease}
 #pwrBtn.on{color:var(--c);border-color:var(--line);box-shadow:0 0 10px rgba(var(--k1),.35)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- 3.3: scuola, studio e tempo ---- */
+.tSec{margin:18px 2px 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--c);font-weight:500}
+.prof+.tSec{margin-top:4px}
+.opts.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opts.seg button{align-items:center;text-align:center;font-size:13px;padding:8px 2px;min-height:40px;gap:0}
+.stP,.cvP{margin-top:6px}
+.stP .lead{margin:12px 0 0}
+.two3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.two3 .btn{height:auto;min-height:44px}
+.pl{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:rgba(var(--k21),.35);overflow:hidden}
+.pl h4{margin:0;padding:11px 14px 3px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:500}
+.pr{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px 8px 14px;border-top:1px solid rgba(var(--k1),.12);font-size:15px}
+.pl h4+.pr,.pl>.pr:first-child{border-top:0}
+.pr .tx{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.pr .tx b{font-weight:600;color:rgb(var(--k12))}
+.pr .tx small{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
+.pr .tx small.soon{color:var(--c)}
+.pr .tx small.late{color:#ffb24d}
+.pr button{flex:none;min-width:32px;height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;font-size:13px}
+.pr button.go{border-color:var(--c);color:var(--c)}
+.pr button.ck{width:30px;min-width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid var(--c);color:rgb(var(--k8));font-size:16px;line-height:1}
+.pr.done .tx{opacity:.5;text-decoration:line-through}
+.pr.done button.ck{background:var(--c)}
+.pr .big{flex:none;min-width:70px;font-size:26px;font-weight:500;color:rgb(var(--k12));font-variant-numeric:tabular-nums}
+.pr .big.sm{min-width:44px;font-size:17px;text-align:center;color:var(--c)}
+.pr.off .big,.pr.off .tx{opacity:.45}
+.pr .num{font-variant-numeric:tabular-nums;color:rgb(var(--k12))}
+.pr .num.dim{color:var(--dim);min-width:74px;text-align:right}
+.pr i.dot{flex:none;width:9px;height:9px;border-radius:50%}
+.pr input.sw{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;margin:0;padding:0;border-radius:14px;background:rgba(var(--k1),.12);border:1px solid var(--line);position:relative;cursor:pointer;transition:background .2s,border-color .2s}
+.pr input.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.pr input.sw:checked{background:rgba(var(--k1),.42);border-color:var(--c)}
+.pr input.sw:checked::after{transform:translateX(18px);background:rgb(var(--k12))}
+.pEmpty{margin:16px 0 4px;text-align:center;color:var(--dim);font-size:14px}
+.evGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.evC{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 8px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(var(--k1),.15),rgba(var(--k21),.35));text-align:center}
+.evC.now{border-color:var(--c);box-shadow:0 0 16px rgba(var(--k1),.35)}
+.evC b{font-size:40px;line-height:1.1;font-weight:500;color:rgb(var(--k12));text-shadow:0 0 14px rgba(var(--k1),.7);font-variant-numeric:tabular-nums}
+.evC small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.evC span{margin-top:6px;font-size:15px;overflow-wrap:anywhere}
+.evC em{font-style:normal;font-size:12px;color:var(--dim)}
+.evC button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--dim);cursor:pointer}
+.calHead{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.calHead b{font-size:17px;font-weight:600;color:rgb(var(--k13));text-transform:capitalize}
+.calHead button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--c);font-size:22px;cursor:pointer}
+.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.calGrid .wd{font-size:11px;color:var(--dim);text-align:center;padding:2px 0;text-transform:uppercase;letter-spacing:.06em}
+.calGrid button{aspect-ratio:1;min-height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px;border:1px solid transparent;border-radius:12px;background:rgba(var(--k21),.3);color:var(--ink);font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums}
+.calGrid button.out{opacity:.35}
+.calGrid button.today{border-color:var(--c);color:var(--hi);box-shadow:0 0 10px rgba(var(--k1),.4)}
+.calGrid button.sel{background:rgba(var(--k1),.24)}
+.calGrid .dots{display:flex;gap:2px;height:5px}
+.calGrid .dots i,.calLeg i{display:inline-block;width:5px;height:5px;border-radius:50%}
+.calLeg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--dim)}
+.calLeg i{width:7px;height:7px;margin-right:5px;vertical-align:1px}
+.calLeg button{margin-left:auto;height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--line);background:transparent;color:var(--c);cursor:pointer;font-size:13px}
+.d-s{background:rgba(var(--k1),.4)}.d-c{background:var(--c)}.d-v{background:#ffb24d}.d-e{background:#5fe0a0}.d-p{background:#c79bff}.d-b{background:#ff7aa8}
+.voto{display:flex;align-items:center;gap:14px;margin-top:8px;padding:12px 14px;border:1px solid var(--c);border-radius:14px;background:rgba(var(--k1),.1);white-space:normal}
+.voto b{flex:none;min-width:56px;font-size:40px;font-weight:600;line-height:1;text-align:center;color:rgb(var(--k12));text-shadow:0 0 14px rgba(var(--k1),.8)}
+.voto small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+#lchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:94vw;margin:-4px 0 -2px;z-index:2}
+#lchips:not(:has(.lc.on)){display:none}
+.lc.paused b{opacity:.55}
+.lc span{font-size:15px}
+.ovl{position:fixed;inset:0;z-index:120;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:rgba(var(--k8),.97);color:var(--ink);text-align:center}
+.fcTop{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;right:12px;display:flex;align-items:center;gap:12px}
+.fcTop b{flex:1;min-width:0;text-align:left;font-size:16px;font-weight:600;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcTop span{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.fcTop button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+.fcBar{width:min(92vw,420px);height:4px;border-radius:2px;background:rgba(var(--k1),.15);overflow:hidden}
+.fcBar i{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 8px var(--c);transition:width .35s ease}
+.fcCard{position:relative;width:min(92vw,420px);height:min(52vh,300px);border:0;background:none;padding:0;perspective:1200px;cursor:pointer;color:var(--ink);font:inherit}
+.fcCard>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;border:1px solid var(--c);border-radius:22px;background:linear-gradient(160deg,rgb(var(--k21)),rgb(var(--k19)));box-shadow:inset 0 0 40px rgba(var(--k1),.12),0 0 26px rgba(var(--k1),.3);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.fcCard.noAnim>span{transition:none}
+.fcB{transform:rotateY(180deg)}
+.fcCard.flip .fcF{transform:rotateY(-180deg)}
+.fcCard.flip .fcB{transform:rotateY(0)}
+.fcCard small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+.fcCard b{font-size:clamp(18px,5.4vw,24px);font-weight:500;line-height:1.35;color:rgb(var(--k12));overflow-wrap:anywhere}
+.fcCard em{font-style:normal;font-size:13px;color:var(--dim)}
+.fcBtns{display:flex;gap:10px;width:min(92vw,420px);visibility:hidden;opacity:0;transition:opacity .25s}
+.fcBtns.on{visibility:visible;opacity:1}
+.fcBtns .btn{flex:1;height:52px}
+.fcEnd{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,420px)}
+.fcEnd b{font-size:56px;font-weight:500;color:rgb(var(--k12));text-shadow:0 0 18px rgba(var(--k1),.8);font-variant-numeric:tabular-nums}
+.fcEnd .row{width:100%}
+#alarmBox .alT{font-size:min(26vw,120px);font-weight:300;letter-spacing:.04em;color:rgb(var(--k12));text-shadow:0 0 30px rgba(var(--k1),.9);font-variant-numeric:tabular-nums;animation:alP 1.2s ease-in-out infinite}
+@keyframes alP{50%{text-shadow:0 0 50px rgba(var(--k1),1);transform:scale(1.03)}}
+.alL{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
+.alBtns{display:flex;flex-direction:column;gap:12px;width:min(86vw,340px);margin-top:20px}
+.alBtns .btn{height:58px;font-size:18px}
+#nightBox{background:#000;cursor:pointer;gap:10px;user-select:none;-webkit-user-select:none}
+#nightBox .nT{font-size:min(30vw,170px);font-weight:200;letter-spacing:.03em;line-height:1;color:rgba(var(--k1),.5);text-shadow:0 0 24px rgba(var(--k1),.25);font-variant-numeric:tabular-nums}
+#nightBox .nD{font-size:16px;color:rgba(var(--k1),.42);letter-spacing:.08em}
+#nightBox .nA{font-size:15px;color:rgba(var(--k1),.38);margin-top:10px}
+#nightBox .nH{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));font-size:14px;color:rgba(var(--k1),.55);opacity:0;transition:opacity .3s}
+#nightBox.hint .nH{opacity:1}
 </style>
 <script>
 /* ---------- Aspetto: colori, sfondo, grandezza (prima che la pagina compaia) ---------- */
@@ -476,7 +573,11 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       </div>
       <div id="spark"></div>
       </div>
-      <div id="timerChip" role="timer" aria-live="off"><span id="tcIco" aria-hidden="true">⏱</span><b id="tcT">00:00</b><small id="tcL"></small><button type="button" id="tcX" aria-label="Ferma il timer">✕</button></div>
+      <div id="lchips">
+      <div id="timerChip" class="lc" role="timer" aria-live="off"><span id="tcIco" aria-hidden="true">⏱</span><b id="tcT">00:00</b><small id="tcL"></small><button type="button" id="tcX" aria-label="Ferma il timer">✕</button></div>
+      <div id="modeChip" class="lc"><span aria-hidden="true">🎓</span><b id="mcT">Interrogazione</b><small id="mcL"></small><button type="button" id="mcX" aria-label="Chiudi la modalità di studio">✕</button></div>
+      <div id="cronoChip" class="lc" role="timer" aria-live="off"><span aria-hidden="true">⏲</span><b id="ccT">00:00</b><small>cronometro</small><button type="button" id="ccP" aria-label="Pausa">❚❚</button><button type="button" id="ccX" aria-label="Azzera il cronometro">✕</button></div>
+      </div>
       <div class="barRow">
         <div id="bar"><div><div id="wave"></div><div id="status">Tocca per parlare</div></div></div>
       </div>
@@ -549,21 +650,39 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <span class="pTx"><b id="pName">Il tuo profilo</b><small id="pSub">Nome, compleanno, città</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </button>
+      <h3 class="tSec">Scuola</h3>
+      <div class="tiles">
+        <button class="tile" type="button" data-go="scuola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 2 3 3 0 0 1 3-2h6v14h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/><path d="M12 7v14"/></svg><span>Programma</span><small data-sub="scuola"></small></button>
+        <button class="tile" type="button" data-go="compiti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V2.8h6V4M8.5 12.5l2.2 2.2 4.8-4.8"/></svg><span>Compiti e verifiche</span><small data-sub="compiti"></small></button>
+        <button class="tile" type="button" data-go="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.1c1.6 1.4 3.4 2.1 5.5 2.1s3.9-.7 5.5-2.1v-4.1M21.5 9.5v5"/></svg><span>Studio</span><small data-sub="studio"></small></button>
+        <button class="tile" type="button" data-go="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="13" height="13.5" rx="2"/><path d="M8 4.5h11a2 2 0 0 1 2 2V17"/><path d="M7 12.5h5M7 15.5h3"/></svg><span>Flashcard</span><small data-sub="flash"></small></button>
+        <button class="tile" type="button" data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".9" fill="currentColor"/><circle cx="12" cy="14.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".9" fill="currentColor"/></svg><span>Calendario</span><small data-sub="cal"></small></button>
+        <button class="tile" type="button" data-go="trad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>Traduttore</span><small data-sub="trad"></small></button>
+      </div>
+      <h3 class="tSec">Tempo e organizzazione</h3>
+      <div class="tiles">
+        <button class="tile" type="button" data-go="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.5h5M12 2.5V6"/></svg><span>Timer e studio</span><small data-sub="timer"></small></button>
+        <button class="tile" type="button" data-go="sveglia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.6M3.8 5.2l2.7-2.4M20.2 5.2l-2.7-2.4M7 19.5l-1.6 2M17 19.5l1.6 2"/></svg><span>Sveglia</span><small data-sub="sveglia"></small></button>
+        <button class="tile" type="button" data-go="crono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4.2-5.6"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor"/><path d="M12 9v1.6M6 11.5l1.1 1.1M18 11.5l-1.1 1.1"/></svg><span>Cronometro</span><small data-sub="crono"></small></button>
+        <button class="tile" type="button" data-go="conto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.6 4.5 6 4.5 9s-4.5 4.4-4.5 9M16.5 3c0 4.6-4.5 6-4.5 9s4.5 4.4 4.5 9"/><path d="M9.5 18.5h5"/></svg><span>Conto alla rovescia</span><small data-sub="conto"></small></button>
+        <button class="tile" type="button" data-go="prom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>Promemoria</span><small data-sub="prom"></small></button>
+        <button class="tile" type="button" data-go="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.3 4.8M3.5 12l1.3 1.3 2.5-2.5M3.5 18l1.3 1.3 2.5-2.5"/></svg><span>Note e liste</span><small data-sub="note"></small></button>
+      </div>
+      <h3 class="tSec">Jarvis</h3>
       <div class="tiles">
         <button class="tile" type="button" data-go="aspetto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg><span>Aspetto</span><small data-sub="aspetto"></small></button>
         <button class="tile" type="button" data-go="jarvis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span>Jarvis</span><small data-sub="jarvis"></small></button>
         <button class="tile" type="button" data-go="voce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span>Voce</span><small data-sub="voce"></small></button>
-        <button class="tile" type="button" data-go="chiavi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14.5 8.5l2 2"/></svg><span>Chiavi</span><small data-sub="chiavi"></small></button>
-        <button class="tile" type="button" data-go="scuola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 2 3 3 0 0 1 3-2h6v14h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/><path d="M12 7v14"/></svg><span>Scuola</span><small data-sub="scuola"></small></button>
-        <button class="tile" type="button" data-go="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.5h5M12 2.5V6"/></svg><span>Timer e studio</span><small data-sub="timer"></small></button>
-        <button class="tile" type="button" data-go="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.3 4.8M3.5 12l1.3 1.3 2.5-2.5M3.5 18l1.3 1.3 2.5-2.5"/></svg><span>Note e liste</span><small data-sub="note"></small></button>
-        <button class="tile" type="button" data-go="trad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>Traduttore</span><small data-sub="trad"></small></button>
         <button class="tile" type="button" data-go="memoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/><circle cx="12" cy="12" r="2"/></svg><span>Memoria</span><small data-sub="memoria"></small></button>
-        <button class="tile" type="button" data-go="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 20v-8M12 20V5M18 20v-5M3 20.5h18"/></svg><span>Statistiche</span><small data-sub="stats"></small></button>
-        <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
+        <button class="tile" type="button" data-go="chiavi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14.5 8.5l2 2"/></svg><span>Chiavi</span><small data-sub="chiavi"></small></button>
         <button class="tile" type="button" data-go="guida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20M9.8 8.3a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5M12 14.6h.01"/></svg><span>Cosa posso dire</span><small data-sub="guida"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.2</p>
+      <h3 class="tSec">Sistema</h3>
+      <div class="tiles">
+        <button class="tile" type="button" data-go="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 20v-8M12 20V5M18 20v-5M3 20.5h18"/></svg><span>Statistiche</span><small data-sub="stats"></small></button>
+        <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
+      </div>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.3</p>
     </section>
 
     <section class="pg" data-pg="profilo">
@@ -731,9 +850,127 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <div class="gList" id="gList"></div>
     </section>
 
+    <section class="pg" data-pg="studio">
+      <div class="opts c5 seg" id="stTabs"><button type="button" data-t="interroga" class="on" aria-pressed="true">Interroga</button><button type="button" data-t="spiega">Spiegami</button><button type="button" data-t="riassunto">Riassunto</button><button type="button" data-t="correggi">Correttore</button><button type="button" data-t="esercizi">Esercizi</button></div>
+      <div class="stP" data-t="interroga">
+        <p class="lead">Jarvis ti fa 5 domande come un professore, ti corregge e alla fine ti dà un voto da 1 a 6.</p>
+        <label for="iqSubj">Materia</label>
+        <input id="iqSubj" type="text" data-nosave list="subjList" autocomplete="off" placeholder="es. Storia">
+        <label for="iqTopic">Argomento</label>
+        <input id="iqTopic" type="text" data-nosave autocomplete="off" placeholder="es. la Rivoluzione francese">
+        <div class="row"><button class="btn" type="button" id="iqGo">Interrogami</button></div>
+        <div id="gradeBox"></div>
+        <p class="note">A voce: «interrogami di storia sulla Rivoluzione francese». Per smettere: «basta».</p>
+      </div>
+      <div class="stP" data-t="spiega" hidden>
+        <p class="lead">Jarvis ti spiega un argomento difficile con parole semplici e un esempio di tutti i giorni.</p>
+        <label for="spIn">Cosa vuoi capire?</label>
+        <textarea id="spIn" class="short" data-nosave placeholder="es. Come funziona la fotosintesi"></textarea>
+        <div class="row"><button class="btn" type="button" id="spGo">Spiegamelo facile</button></div>
+      </div>
+      <div class="stP" data-t="riassunto" hidden>
+        <p class="lead">Incolla un testo: Jarvis ti scrive l'idea principale e i punti importanti.</p>
+        <label for="rsIn">Testo da riassumere</label>
+        <textarea id="rsIn" data-nosave placeholder="Incolla qui il testo…"></textarea>
+        <div class="row"><button class="btn" type="button" id="rsGo">Riassumi</button></div>
+      </div>
+      <div class="stP" data-t="correggi" hidden>
+        <p class="lead">In italiano o in inglese: Jarvis ti dà il testo corretto e ti spiega ogni errore.</p>
+        <label for="coIn">Testo da correggere</label>
+        <textarea id="coIn" data-nosave placeholder="Scrivi o incolla qui il testo…"></textarea>
+        <div class="row"><button class="btn" type="button" id="coGo">Correggi</button></div>
+      </div>
+      <div class="stP" data-t="esercizi" hidden>
+        <p class="lead">Jarvis non ti dà subito il risultato: ti guida un passaggio alla volta, così lo capisci davvero.</p>
+        <label for="exIn">L'esercizio</label>
+        <textarea id="exIn" class="short" data-nosave placeholder="es. Risolvi: 3x + 5 = 20"></textarea>
+        <div class="row"><button class="btn" type="button" id="exGo">Aiutami passo passo</button></div>
+        <p class="note">A voce: «aiutami con un esercizio». Per smettere: «basta».</p>
+      </div>
+    </section>
+
+    <section class="pg" data-pg="flash">
+      <label for="fcTopic">Crea un mazzo con Jarvis</label>
+      <div class="nlAdd"><input id="fcTopic" type="text" data-nosave autocomplete="off" placeholder="es. Capitali d'Europa"><button class="btn" type="button" id="fcMake">Crea</button></div>
+      <p class="note">Jarvis prepara 10 carte con domanda e risposta. Tocchi la carta per girarla e dici se la sapevi. A voce: «fammi delle flashcard sui verbi irregolari».</p>
+      <div id="fcList"></div>
+    </section>
+
+    <section class="pg" data-pg="compiti">
+      <div class="opts c2 seg" id="cvTabs"><button type="button" data-t="hw" class="on" aria-pressed="true">Compiti</button><button type="button" data-t="tests">Verifiche</button></div>
+      <div class="cvP" data-t="hw">
+        <div id="hwList"></div>
+        <h3>Nuovo compito</h3>
+        <div class="two3"><input id="hwSubj" type="text" data-nosave list="subjList" autocomplete="off" placeholder="Materia" aria-label="Materia"><input id="hwDue" type="date" data-nosave aria-label="Per quando"></div>
+        <div class="nlAdd"><input id="hwText" type="text" data-nosave autocomplete="off" placeholder="Cosa devi fare" aria-label="Cosa devi fare"><button class="btn" type="button" id="hwAdd">Aggiungi</button></div>
+        <p class="note">Scegli la materia e Jarvis mette la data della prossima lezione. A voce: «segna i compiti di matematica: esercizi 3 e 4 a pagina 52», «ho finito i compiti di storia», «che compiti ho per domani?»</p>
+      </div>
+      <div class="cvP" data-t="tests" hidden>
+        <div id="tsList"></div>
+        <h3>Nuova verifica</h3>
+        <div class="two3"><input id="tsSubj" type="text" data-nosave list="subjList" autocomplete="off" placeholder="Materia" aria-label="Materia"><input id="tsDate" type="date" data-nosave aria-label="Giorno della verifica"></div>
+        <div class="nlAdd"><input id="tsTopic" type="text" data-nosave autocomplete="off" placeholder="Argomento (se lo sai)" aria-label="Argomento"><button class="btn" type="button" id="tsAdd">Aggiungi</button></div>
+        <p class="note">Jarvis te la ricorda quando lo accendi nei giorni prima. Con «Ripassa» ti interroga proprio su quell'argomento.</p>
+      </div>
+    </section>
+
+    <section class="pg" data-pg="cal">
+      <div class="calHead"><button type="button" id="calPrev" aria-label="Mese prima">‹</button><b id="calMon"></b><button type="button" id="calNext" aria-label="Mese dopo">›</button></div>
+      <div class="calGrid" id="calGrid"></div>
+      <div class="calLeg"><span><i class="d-v"></i>verifiche</span><span><i class="d-c"></i>compiti</span><span><i class="d-e"></i>eventi</span><span><i class="d-p"></i>promemoria</span><span><i class="d-s"></i>scuola</span><button type="button" id="calToday">Oggi</button></div>
+      <div id="calDay"></div>
+    </section>
+
+    <section class="pg" data-pg="sveglia">
+      <div id="alList"></div>
+      <h3>Nuova sveglia</h3>
+      <div class="two3"><input id="alTime" type="time" data-nosave value="07:00" aria-label="Ora"><select id="alDays" data-nosave aria-label="Quando"><option value="work">Lun–Ven</option><option value="all">Ogni giorno</option><option value="we">Weekend</option><option value="once">Una volta</option></select></div>
+      <div class="row"><button class="btn" type="button" id="alAdd">Aggiungi la sveglia</button></div>
+      <h3>Orologio da comodino</h3>
+      <p class="note">Schermo nero con l'ora grande e poca luce. Tiene il telefono acceso per tutta la notte, così la sveglia può suonare: mettilo in carica.</p>
+      <div class="row"><button class="btn ghost" type="button" id="nightGo">Accendi l'orologio da comodino</button></div>
+      <p class="note warn">La sveglia suona solo se Jarvis è aperto e lo schermo resta acceso, per esempio con l'orologio da comodino. Per le cose importanti tieni anche la sveglia dell'iPhone.</p>
+    </section>
+
+    <section class="pg" data-pg="crono">
+      <div class="tNow"><b id="crT">00:00,0</b><span id="crL">Pronto</span></div>
+      <div class="row"><button class="btn" type="button" id="crGo">Avvia</button><button class="btn ghost" type="button" id="crLap">Giro</button><button class="btn ghost" type="button" id="crRst">Azzera</button></div>
+      <div id="crLaps"></div>
+      <p class="note">Il cronometro continua anche se chiudi il menu. A voce: «fai partire il cronometro», «giro», «ferma il cronometro», «azzera il cronometro».</p>
+    </section>
+
+    <section class="pg" data-pg="conto">
+      <div id="evList"></div>
+      <h3>Nuovo conto alla rovescia</h3>
+      <div class="two3"><input id="evName" type="text" data-nosave autocomplete="off" placeholder="es. Vacanze" aria-label="Nome"><input id="evDate" type="date" data-nosave aria-label="Giorno"></div>
+      <div class="row"><button class="btn" type="button" id="evAdd">Aggiungi</button></div>
+      <p class="note">Il più vicino lo vedi anche sulla schermata di avvio. A voce: «quanto manca alle vacanze?», «fai il conto alla rovescia per la gita del 15 marzo».</p>
+    </section>
+
+    <section class="pg" data-pg="prom">
+      <div id="rmList"></div>
+      <h3>Nuovo promemoria</h3>
+      <input id="rmText" type="text" data-nosave autocomplete="off" placeholder="Cosa devo ricordarti?" aria-label="Cosa devo ricordarti">
+      <div class="two3"><input id="rmAt" type="datetime-local" data-nosave aria-label="Quando"><button class="btn" type="button" id="rmAdd">Aggiungi</button></div>
+      <p class="note" id="rmOut"></p>
+      <p class="note">A voce: «ricordami alle 18 di chiamare la nonna». Jarvis te lo dice a quell'ora se è aperto; se è chiuso, te lo dice appena lo accendi.</p>
+    </section>
+
+    <datalist id="subjList"></datalist>
+
     </div>
   </form>
 </dialog>
+
+<div id="fcBox" class="ovl" hidden role="dialog" aria-label="Flashcard">
+  <div class="fcTop"><b id="fcName"></b><span id="fcPos"></span><button type="button" id="fcClose" aria-label="Chiudi">✕</button></div>
+  <div class="fcBar"><i id="fcProg"></i></div>
+  <button class="fcCard" id="fcCard" type="button"><span class="fcF"><small>Domanda</small><b id="fcQ"></b><em>Tocca per girare</em></span><span class="fcB"><small>Risposta</small><b id="fcA"></b></span></button>
+  <div class="fcBtns" id="fcBtns"><button class="btn ghost" type="button" id="fcKo">Non la sapevo</button><button class="btn" type="button" id="fcOk">La sapevo</button></div>
+  <div class="fcEnd" id="fcEnd" hidden><b id="fcScore"></b><span id="fcMsg"></span><div class="row"><button class="btn ghost" type="button" id="fcAgain">Ripassa le sbagliate</button><button class="btn" type="button" id="fcDone">Fine</button></div></div>
+</div>
+<div id="alarmBox" class="ovl" hidden role="alertdialog" aria-label="Sveglia"><div class="alT" id="alT">07:00</div><div class="alL" id="alL">Sveglia</div><div class="alBtns"><button class="btn" type="button" id="alStop">Spegni la sveglia</button><button class="btn ghost" type="button" id="alSnz">Altri 5 minuti</button></div></div>
+<div id="nightBox" class="ovl" hidden aria-label="Orologio da comodino"><div class="nT" id="nT">00:00</div><div class="nD" id="nD"></div><div class="nA" id="nA"></div><div class="nH">Tocca due volte per uscire</div></div>
 
 <script>
 {
@@ -814,6 +1051,7 @@ function addJarvis(voice, text, trad, p){
     };
     m.appendChild(c);
   }
+  plusCards(m, p);
   put(m); scrollEnd();
   return m;
 }
@@ -1210,7 +1448,7 @@ async function groqChat(text, onText, mode){
   let err = null; const bad = new Set();
   for(const model of list.slice(0, 3)) for(const key of gkeys()){
     if(bad.has(key) || !gfree(key, model)) continue;
-    const body = {model, messages:msgs, stream:true, temperature:.8, max_tokens:1024};
+    const body = {model, messages:msgs, stream:true, temperature:.8, max_tokens:2048};
     if(/gpt-oss/i.test(model)) body.reasoning_effort = 'low';
     if(/qwen3/i.test(model)) body.reasoning_effort = 'none';
     let r;
@@ -1422,6 +1660,8 @@ Note:
 ${nt}
 Timer: ${timer ? 'attivo, ' + timerLabel().toLowerCase() + ', mancano ' + mmss(timer.end - Date.now()) : 'nessun timer attivo'}
 
+${plusCtx()}
+${modeTxt()}
 COME USI LA MEMORIA
 - Quando ti dice qualcosa che vale la pena ricordare (il nome, chi è, il lavoro, persone importanti, gusti, abitudini, progetti, obiettivi, impegni) o ti chiede di ricordare qualcosa, salvalo con una riga [RICORDA] per ogni fatto: una frase breve e chiara che si capisca anche da sola, con le date scritte per intero.
 - Il nome salvalo così: [RICORDA] Nome: ...
@@ -1449,12 +1689,13 @@ ${mode === 'ask' ? `INFORMAZIONI AGGIORNATE
 [NOTA] Per salvare una nota che ti detta o ti chiede di segnare: il testo della nota. Per cancellarne una: [TOGLINOTA] seguito dal testo della nota.
 [TRADUZIONE] Solo quando ti chiede di tradurre una frase o come si dice qualcosa in un'altra lingua: il nome della lingua in italiano, una barra verticale e la traduzione, per esempio [TRADUZIONE] francese | Où est la gare ? In [VOCE] di' la traduzione in modo naturale; la frase la mostro io in un riquadro da ascoltare.
 Quando ti chiede cosa c'è in una lista o nelle note, rispondi in [VOCE] in breve e scrivi l'elenco completo in [TESTO]. Usa [RICORDA] solo per fatti su chi ti parla, non per liste, note o promemoria.
+${PLUS_FMT}
 Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
 }
-const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI|TIMER|LISTA|TOGLINOTA|TOGLI|SVUOTA|NOTA|TRADUZIONE';
+const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI|TIMER|LISTA|TOGLINOTA|TOGLI|SVUOTA|NOTA|TRADUZIONE|COMPITO|FATTO|VERIFICA|EVENTO|PROMEMORIA|SVEGLIA|MAZZO|CARTA|VOTO|FINE';
 function parse(raw){
   raw = String(raw || '');
-  const o = {heard:'', voice:'', trad:'', text:'', remember:[], forget:[], listAdd:[], listDel:[], listClear:[], noteAdd:[], noteDel:[]};
+  const o = {heard:'', voice:'', trad:'', text:'', remember:[], forget:[], listAdd:[], listDel:[], listClear:[], noteAdd:[], noteDel:[], x:{}};
   const lines = v => v.split('\n').map(x => x.replace(/^[-•*\s]+/, '').trim()).filter(Boolean);
   const MANY = {RICORDA:'remember', DIMENTICA:'forget', LISTA:'listAdd', TOGLI:'listDel', SVUOTA:'listClear', NOTA:'noteAdd', TOGLINOTA:'noteDel'};
   const re = new RegExp('\\[(' + TAGS + ')\\]([\\s\\S]*?)(?=\\[(?:' + TAGS + ')\\]|$)', 'gi');
@@ -1463,6 +1704,7 @@ function parse(raw){
     any = true;
     const t = m[1].toUpperCase(), v = m[2].replace(/^\**\s*|\s*\**\s*$/g, '').trim();
     if(t === 'SPEGNI'){ o.off = true; continue; }
+    if(t === 'FINE'){ o.x.FINE = [1]; continue; }
     if(!v) continue;
     if(t === 'SENTITO') o.heard = v;
     else if(t === 'VOCE') o.voice = v;
@@ -1472,6 +1714,7 @@ function parse(raw){
     else if(t === 'TIMER') o.timer = lines(v)[0] || '';
     else if(t === 'TRADUZIONE'){ const k = v.indexOf('|'); o.tr = k > 0 ? {lang:v.slice(0, k).trim(), text:v.slice(k + 1).trim()} : {lang:'', text:v}; }
     else if(MANY[t]) o[MANY[t]].push(...lines(v));
+    else (o.x[t] = o.x[t] || []).push(...lines(v));
   }
   if(!any) o.voice = raw.trim();
   return o;
@@ -1556,7 +1799,7 @@ const pending = [];  /* messaggi scritti mentre Jarvis era occupato: aspettano i
 function nextPending(){
   if(busy || !pending.length) return;
   const x = pending.shift();
-  turn([{text:x.t}], x.t, x.b);
+  turn([{text:x.h || x.t}], x.t, x.b);
 }
 const secs = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
 /* ---------- «scuola»: Jarvis legge il programma della settimana ---------- */
@@ -1639,7 +1882,7 @@ async function turn(parts, typed, bubble, voiced){
   };
   try{
     const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
-    const sc = schoolCmd(parts) || localCmd(parts); offer = null;
+    const sc = schoolCmd(parts) || plusCmd(parts) || localCmd(parts); offer = null;
     const canSearch = !sc && !!S.search && keys().length > 0;
     let raw, searched = false;
     if(sc && !sc.ask){ raw = sc.raw; lastRun = {model:sc.local ? 'comando' : 'programma', tries:1}; }       /* risposta pronta, senza chiedere al cervello */
@@ -1669,7 +1912,7 @@ async function turn(parts, typed, bubble, voiced){
     hist = hist.slice(-60); store.set('jarvis.history', hist);
     if(shown) live.remove();
     const jm = addJarvis(p.voice, p.text, p.trad, p);
-    applyMemory(p); applyLists(p); applyTimer(p);
+    applyMemory(p); applyLists(p); applyTimer(p); applyPlus(p);
     countTurn(!typed || voiced, run.model, !!p.tr);
     busy = false; setTimeout(nextPending, 0);
     /* riga dei tempi: serve a capire dove si perde tempo */
@@ -2051,6 +2294,9 @@ const GUIDE = [
   ['Note e liste', [['aggiungi il latte alla lista della spesa'], ["cosa c'è nella lista della spesa?"], ['segna una nota: portare il libro di storia']]],
   ['Traduttore', [['come si dice «buongiorno» in francese?'], ['traduci in inglese: dove si trova la biblioteca?']]],
   ['Memoria', [['ricordati che il mio colore preferito è il blu'], ['cosa ti ricordi di me?']]],
+  ['Studio', [['interrogami di storia sulla Rivoluzione francese', '5 domande e un voto da 1 a 6'], ['fammi delle flashcard sulle capitali europee'], ['spiegami in modo facile la fotosintesi'], ['aiutami con un esercizio: 3x + 5 = 20', 'passo passo, senza darti subito il risultato'], ['basta', "chiude l'interrogazione o l'esercizio"]]],
+  ['Compiti e verifiche', [['segna i compiti di matematica: esercizi 3 e 4 a pagina 52'], ['che compiti ho per domani?'], ['ho finito i compiti di storia'], ['venerdì ho la verifica di francese sui verbi']]],
+  ['Tempo', [['metti la sveglia alle 7 dal lunedì al venerdì'], ['orologio da comodino', 'schermo nero con l\'ora, per la notte'], ['fai partire il cronometro'], ['ferma il cronometro'], ['ricordami alle 18 di chiamare la nonna'], ['quanto manca alle vacanze?'], ['apri il calendario']]],
   ['Jarvis', [['silenzio', 'risponde solo per scritto'], ['parla', 'torna a rispondere a voce'], ['spegniti']]]
 ];
 for(const [h, xs] of GUIDE){
@@ -2062,6 +2308,663 @@ for(const [h, xs] of GUIDE){
     b.onclick = () => { $('settings').close(); const q = $('q'); q.value = t; q.focus(); };
     $('gList').appendChild(b);
   }
+}
+
+/* ======================= 3.3 · Scuola, studio e tempo ======================= */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const pymd = s => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null; };
+const ddiff = s => { const d = pymd(s); if(!d) return NaN; const t = new Date(); t.setHours(12, 0, 0, 0); return Math.round((d - t) / 864e5); };
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return dkey(d); };
+function whenIt(s){
+  const n = ddiff(s), d = pymd(s); if(!d) return '';
+  return n === 0 ? 'oggi' : n === 1 ? 'domani' : n === 2 ? 'dopodomani' : n === -1 ? 'ieri' : n > 2 && n < 7 ? GIORNI[d.getDay()] : d.toLocaleDateString('it-CH', {weekday:'short', day:'numeric', month:'short'}).replace(/\./g, '');
+}
+function whenEn(s){
+  const n = ddiff(s), d = pymd(s); if(!d) return '';
+  return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 1 && n < 7 ? 'on ' + DAYS[d.getDay()] : 'on ' + d.toLocaleDateString('en-GB', {day:'numeric', month:'long'});
+}
+const daysLeft = s => { const n = ddiff(s); return n === 0 ? 'oggi!' : n === 1 ? 'domani' : 'tra ' + n + ' giorni'; };
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clip = (x, n) => { x = String(x || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
+function subjects(){
+  const seen = new Map();
+  Object.values(weekDays()).flat().forEach(l => {
+    const s = l.replace(/\d{1,2}[:.]\d{2}/g, ' ').replace(/[()–—-]/g, ' ').replace(/^[\s:.,;]+|[\s:.,;]+$/g, '').replace(/\s+/g, ' ').trim();
+    if(!s || !/\p{L}/u.test(s) || /libero|pausa|pranzo|ricreazione/i.test(s) || s.length > 40) return;
+    const k = deacc(s); if(!seen.has(k)) seen.set(k, cap(s));
+  });
+  return [...seen.values()];
+}
+function nextLesson(subj){
+  const wk = weekDays(), k = deacc(subj).trim(); if(!k) return addDays(1);
+  for(let i = 1; i <= 14; i++){ const d = new Date(); d.setDate(d.getDate() + i); if((wk[d.getDay()] || []).some(l => deacc(l).includes(k))) return dkey(d); }
+  return addDays(1);
+}
+
+let hw = store.get('jarvis.hw', []), tests = store.get('jarvis.tests', []), events = store.get('jarvis.events', []);
+let rems = store.get('jarvis.rem', []), alarms = store.get('jarvis.alarms', []), decks = store.get('jarvis.decks', []), grades = store.get('jarvis.grades', []);
+let smode = store.get('jarvis.smode', null), crono = store.get('jarvis.crono', null);
+let nightOn = false, alarmOn = null, alarmLoop = 0, newDeck = '', remT = 0, fc = null, calM = null, calSel = null;
+const PSTORE = {hw:() => hw, tests:() => tests, events:() => events, rem:() => rems, alarms:() => alarms, decks:() => decks, grades:() => grades, smode:() => smode, crono:() => crono};
+const saveP = (...ks) => ks.forEach(k => store.set('jarvis.' + k, PSTORE[k]()));
+if(smode && Date.now() - (smode.at || 0) > 6 * 36e5) smode = null;          /* un'interrogazione lasciata aperta da ore si chiude */
+hw = hw.filter(h => !(h.done && ddiff(h.due) < -7));
+tests = tests.filter(t => !(ddiff(t.date) < -1));
+events = events.filter(e => !(ddiff(e.date) < -1));
+rems = rems.filter(r => !r.done || Date.now() - r.at < 2 * 864e5);
+saveP('hw', 'tests', 'events', 'rem', 'smode');
+
+/* ---- cosa sa Jarvis di compiti, verifiche, sveglie… ---- */
+function plusCtx(){
+  const L = [], nx = [];
+  for(let i = 0; i < 8; i++){ const d = new Date(); d.setDate(d.getDate() + i); nx.push((i === 0 ? 'oggi ' : i === 1 ? 'domani ' : '') + GIORNI[d.getDay()] + ' ' + d.getDate() + ' = ' + dkey(d)); }
+  L.push('DATE DEI PROSSIMI GIORNI (per scrivere le date): ' + nx.join('; ') + '.');
+  const open = hw.filter(h => !h.done).sort((a, b) => a.due.localeCompare(b.due));
+  L.push('COMPITI DA FARE: ' + (open.length ? '\n' + open.map(h => `- ${h.subj}: ${h.text} (per ${whenIt(h.due)}, ${h.due})`).join('\n') : 'nessuno'));
+  const up = tests.filter(t => ddiff(t.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+  L.push('VERIFICHE IN ARRIVO: ' + (up.length ? '\n' + up.map(t => `- ${t.subj}${t.topic ? ': ' + t.topic : ''} (${whenIt(t.date)}, ${t.date})`).join('\n') : 'nessuna'));
+  const ev = events.filter(e => ddiff(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+  if(ev.length) L.push('CONTI ALLA ROVESCIA:\n' + ev.map(e => `- ${e.name}: ${e.date} (${daysLeft(e.date)})`).join('\n'));
+  const rr = rems.filter(r => !r.done).sort((a, b) => a.at - b.at);
+  if(rr.length) L.push('PROMEMORIA IMPOSTATI:\n' + rr.map(r => `- ${dkey(new Date(r.at))} ${hhmm(r.at)}: ${r.text}`).join('\n'));
+  const al = alarms.filter(a => a.on);
+  if(al.length) L.push('SVEGLIE ATTIVE: ' + al.map(a => a.t + ' (' + dayLbl(a.days) + ')').join(', '));
+  if(crono) L.push('Cronometro: ' + (crono.run ? 'in corso, ' : 'in pausa, ') + fmtC(cronoMs()));
+  if(decks.length) L.push('MAZZI DI FLASHCARD: ' + decks.slice(0, 8).map(d => d.name + ' (' + d.cards.length + ' carte)').join(', '));
+  return L.join('\n');
+}
+function modeTxt(){
+  if(!smode) return '';
+  if(smode.k === 'interroga') return `
+MODALITÀ INTERROGAZIONE (attiva adesso)
+- Stai interrogando chi ti parla su: ${smode.subj}${smode.topic ? ' — ' + smode.topic : ''}. Sei un professore gentile ma serio.
+- Fai UNA domanda alla volta e aspetta la risposta. Quando arriva, di' se è giusta, correggi o completa in breve, poi fai la domanda successiva.
+- In tutto fai 5 domande, di difficoltà crescente. Dopo la quinta risposta dai il voto con [VOTO] e chiudi con [FINE].
+- Il voto è nella scala svizzera da 1 a 6 (6 è il massimo, 4 la sufficienza; i mezzi voti vanno bene).
+- Se chiede di smettere, chiudi con [FINE] senza voto.
+`;
+  if(smode.k === 'esercizi') return `
+MODALITÀ ESERCIZIO PASSO PASSO (attiva adesso)
+- Aiuti chi ti parla a risolvere un esercizio un passaggio alla volta. Non dare subito il risultato finale.
+- A ogni turno spiega UN passaggio o fai UNA domanda che lo faccia ragionare, poi aspetta la risposta. Se sbaglia, aiutalo a capire perché.
+- Scrivi i calcoli e i passaggi in [TESTO], in italiano, in ordine.
+- Quando l'esercizio è risolto e l'ha capito, fai i complimenti e chiudi con [FINE].
+`;
+  return '';
+}
+const PLUS_FMT = `[COMPITO] Per segnare un compito: materia | cosa fare | data di consegna (AAAA-MM-GG). Se non dice la data, usa il prossimo giorno in cui ha quella materia nel programma, altrimenti domani. Per esempio [COMPITO] matematica | esercizi 3 e 4 a pagina 52 | 2026-12-22
+[FATTO] Quando dice di aver finito un compito: il testo del compito, copiato dall'elenco.
+[VERIFICA] Per segnare una verifica: materia | argomento | data (AAAA-MM-GG).
+[EVENTO] Per un conto alla rovescia (vacanze, gite, feste…): nome | data (AAAA-MM-GG).
+[PROMEMORIA] Quando chiede di ricordargli qualcosa a un'ora o in un giorno precisi («ricordami alle 18 di…», «domani alle 7 ricordami…»): data e ora (AAAA-MM-GG HH:MM) | cosa ricordare. È un avviso, non un ricordo: non usare [RICORDA].
+[SVEGLIA] Per una sveglia: l'ora (HH:MM) | quando (una volta, ogni giorno, lun-ven, weekend). Per toglierla: [SVEGLIA] togli | HH:MM
+[MAZZO] e [CARTA] Quando ti chiede delle flashcard: prima [MAZZO] con il nome breve del mazzo, poi una riga [CARTA] domanda | risposta per ogni carta (risposte brevi, in italiano). In [VOCE] di' solo che il mazzo è pronto.
+[VOTO] Solo alla fine di un'interrogazione: il voto | un commento breve in italiano.
+[FINE] Per chiudere un'interrogazione o un esercizio passo passo: questa riga, vuota.
+Per compiti, verifiche, promemoria e sveglie conferma in [VOCE] in poche parole cosa hai segnato.`;
+
+/* ---- quello che Jarvis ha deciso di segnare ---- */
+function findHw(v){
+  const nv = norm(v), open = hw.filter(h => !h.done);
+  return open.find(h => norm(h.text) === nv || norm(h.subj + ' ' + h.text) === nv) || open.find(h => nv.length > 3 && (norm(h.text).includes(nv) || nv.includes(norm(h.text)) || nv.includes(norm(h.subj))));
+}
+function parseDays(w){
+  const v = deacc(w || '');
+  if(/ogni giorno|tutti i giorni|sempre|every ?day|daily/.test(v)) return [0, 1, 2, 3, 4, 5, 6];
+  if(/lun\w* ?(?:-|a|al) ?ven|feriali|settimana lavorativa|scuola|weekdays/.test(v)) return [1, 2, 3, 4, 5];
+  if(/weekend|fine settimana|sab\w* e dom/.test(v)) return [0, 6];
+  const ds = GIORNI.map((g, i) => v.includes(deacc(g).slice(0, 3)) ? i : -1).filter(i => i >= 0);
+  return ds.length && !/una volta|once/.test(v) ? ds : [];
+}
+const dayLbl = ds => !ds || !ds.length ? 'una volta' : ds.length === 7 ? 'ogni giorno' : ds.join() === '1,2,3,4,5' ? 'lun–ven' : ds.join() === '0,6' ? 'weekend' : ds.map(d => GIORNI[d].slice(0, 3)).join(' ');
+function applyPlus(p){
+  const x = p.x || {}, sp = v => v.split('|').map(s => s.trim());
+  let ch = false;
+  for(const v of x.COMPITO || []){
+    const [s, t, d] = sp(v); if(!s && !t) continue;
+    const due = pymd(d) ? d.slice(0, 10) : nextLesson(s || '');
+    hw.push({id:uid(), subj:cap(s || 'Compito'), text:t || s, due, done:false});
+    addMem('Compito segnato: ' + cap(s) + (t ? ' · ' + t : '') + ' · per ' + whenIt(due)); ch = true;
+  }
+  for(const v of x.FATTO || []){ const h = findHw(v); if(h){ h.done = true; h.doneAt = Date.now(); addMem('Compito fatto: ' + h.subj + ' · ' + h.text); bump('hwDone'); ch = true; } }
+  if(ch) saveP('hw');
+  for(const v of x.VERIFICA || []){
+    const [s, t, d] = sp(v); if(!s) continue;
+    const date = pymd(d) ? d.slice(0, 10) : nextLesson(s);
+    tests.push({id:uid(), subj:cap(s), topic:t || '', date}); saveP('tests');
+    addMem('Verifica segnata: ' + cap(s) + (t ? ' · ' + t : '') + ' · ' + whenIt(date));
+  }
+  for(const v of x.EVENTO || []){
+    const [nm, d] = sp(v); if(!nm || !pymd(d)) continue;
+    events.push({id:uid(), name:cap(nm), date:d.slice(0, 10)}); saveP('events');
+    addMem('Conto alla rovescia: ' + cap(nm) + ' · ' + daysLeft(d.slice(0, 10)));
+  }
+  for(const v of x.PROMEMORIA || []){
+    const [dt, ...t] = sp(v), m = /(\d{4}-\d\d-\d\d)[ T]+(\d{1,2})[:.](\d\d)/.exec(dt), txt = t.join(' | ');
+    if(!m || !txt) continue;
+    const at = pymd(m[1]); at.setHours(+m[2], +m[3], 0, 0);
+    if(at.getTime() < Date.now() - 60e3) continue;
+    rems.push({id:uid(), at:at.getTime(), text:txt, done:false}); saveP('rem');
+    addMem('Promemoria: ' + txt + ' · ' + whenIt(m[1]) + ' alle ' + hhmm(at));
+  }
+  for(const v of x.SVEGLIA || []){
+    const [a, b] = sp(v), del = /togli|stop|cancella|elimina|remove|off/i.test(a), tm = /(\d{1,2})[:.](\d\d)/.exec(del ? b || a : a);
+    if(!tm) continue;
+    const t = tm[1].padStart(2, '0') + ':' + tm[2];
+    if(del){ const n = alarms.length; alarms = alarms.filter(z => z.t !== t); if(alarms.length < n){ saveP('alarms'); addMem('Sveglia tolta: ' + t); } continue; }
+    const days = parseDays(b);
+    const same = alarms.find(z => z.t === t);
+    if(same){ same.days = days; same.on = true; } else alarms.push({id:uid(), t, days, on:true, last:''});
+    saveP('alarms'); addMem('Sveglia: ' + t + ' · ' + dayLbl(days));
+  }
+  if((x.CARTA || []).length){
+    const cards = x.CARTA.map(v => { const k = v.indexOf('|'); return k > 0 ? {q:v.slice(0, k).trim(), a:v.slice(k + 1).trim()} : null; }).filter(c => c && c.q && c.a);
+    if(cards.length){
+      const name = clip((x.MAZZO || [])[0] || newDeck || 'Flashcard', 40);
+      decks.unshift({id:uid(), name:cap(name), cards, at:Date.now()}); decks = decks.slice(0, 40); saveP('decks');
+    }
+    newDeck = '';
+  }
+  for(const v of x.VOTO || []){
+    const [g, ...c] = sp(v), n = parseFloat(String(g).replace(',', '.'));
+    if(n >= 1 && n <= 6){ grades.unshift({v:n, c:c.join(' '), subj:smode ? smode.subj : '', topic:smode ? smode.topic : '', at:Date.now()}); grades = grades.slice(0, 30); saveP('grades'); bump('grades'); }
+  }
+  if(x.FINE) endMode();
+  else if(smode){ smode.at = Date.now(); saveP('smode'); }
+  plusRefresh();
+}
+/* riquadri dentro la risposta di Jarvis: voto e mazzo di flashcard */
+function plusCards(m, p){
+  const x = (p && p.x) || {};
+  for(const v of x.VOTO || []){
+    const [g, ...c] = v.split('|').map(s => s.trim()); if(!(parseFloat(String(g).replace(',', '.')) >= 1)) continue;
+    const box = el('div', 'voto'); box.appendChild(el('b', null, g.replace('.', ',')));
+    const tx = el('span'); tx.appendChild(el('small', null, 'Voto')); tx.appendChild(document.createTextNode(c.join(' ') || '')); box.appendChild(tx); m.appendChild(box);
+  }
+  if((x.CARTA || []).length){
+    const name = clip((x.MAZZO || [])[0] || 'Flashcard', 40), n = x.CARTA.length;
+    const box = el('div', 'trc'); box.appendChild(el('div', 'lg', 'Flashcard · ' + n + ' carte')); box.appendChild(el('div', 'ph', cap(name)));
+    const bt = el('div', 'bt'), b = el('button', null, '▶ Ripassa'); b.type = 'button';
+    b.onclick = () => { const d = decks.find(z => deacc(z.name) === deacc(cap(name))) || decks[0]; if(d) fcOpen(d); };
+    bt.appendChild(b); box.appendChild(bt); m.appendChild(box);
+  }
+}
+
+/* ---- modalità di studio: interrogazione ed esercizio passo passo ---- */
+function startMode(k, subj, topic){ smode = {k, subj:cap(subj || ''), topic:topic || '', at:Date.now()}; saveP('smode'); showMode(); }
+function endMode(){ smode = null; saveP('smode'); showMode(); }
+function showMode(){
+  const c = $('modeChip'); c.classList.toggle('on', !!smode);
+  if(smode){ $('mcT').textContent = smode.k === 'interroga' ? 'Interrogazione' : 'Esercizio'; $('mcL').textContent = smode.k === 'interroga' ? clip(smode.subj, 22) : 'passo passo'; }
+}
+$('mcX').onclick = () => { const k = smode && smode.k; endMode(); addNote(k === 'interroga' ? 'Interrogazione chiusa.' : 'Esercizio chiuso.'); };
+/* manda a Jarvis una richiesta preparata, mostrando in chat solo una frase breve */
+function askJ(hidden, label){
+  try{ if($('settings').open) $('settings').close(); }catch(e){}
+  unlock();
+  if(state === 'listening') stopListening(true, true);
+  if(busy || pending.length){ clearEmpty(); const b = el('div', 'm u wait', label); log.appendChild(b); scrollEnd(); pending.push({t:label, b, h:hidden}); return; }
+  turn([{text:hidden}], label);
+}
+function interroga(subj, topic){
+  subj = (subj || '').trim(); topic = (topic || '').trim(); if(!subj && !topic) return;
+  startMode('interroga', subj || topic, subj ? topic : '');
+  askJ(`(Interrogazione) Interrogami su ${subj || topic}${subj && topic ? ': ' + topic : ''}. Presentala in una frase e fai la prima domanda.`, 'Interrogami: ' + [cap(subj), topic].filter(Boolean).join(' · '));
+}
+const STUDY = {
+  spiega:x => [`Spiegami in modo facile, come a uno studente, con un esempio della vita di tutti i giorni: ${x}\n(In [VOCE] dai l'idea principale in due o tre frasi. In [TESTO] scrivi la spiegazione completa in italiano: paragrafi brevi, parole semplici, almeno un esempio concreto e alla fine un riassunto di una riga.)`, 'Spiegami facile: ' + clip(x, 60)],
+  riassunto:x => [`Riassumi questo testo.\n(In [TESTO], in italiano: prima una frase con l'idea principale, poi da 4 a 8 punti brevi che cominciano con un trattino. In [VOCE] di' in una frase di cosa parla.)\n\nTESTO:\n${x}`, 'Riassumi: «' + clip(x, 50) + '»'],
+  correggi:x => [`Correggi questo testo.\n(In [TESTO]: prima il testo corretto per intero; poi una riga vuota, la parola ERRORI e l'elenco degli errori, uno per riga, nella forma «sbagliato → giusto: spiegazione brevissima». Non cambiare lo stile se non è sbagliato. Se non ci sono errori, dillo. In [VOCE] di' quanti errori hai trovato.)\n\nTESTO:\n${x}`, 'Correggi: «' + clip(x, 50) + '»'],
+  esercizi:x => { startMode('esercizi'); return [`Ecco l'esercizio da risolvere passo passo:\n${x}`, 'Esercizio: «' + clip(x, 50) + '»']; }
+};
+function makeDeck(topic){
+  topic = (topic || '').trim(); if(!topic) return;
+  newDeck = topic;
+  askJ(`Crea 10 flashcard su: ${topic}.\n(Prima [MAZZO] ${topic}, poi dieci righe [CARTA] domanda | risposta. Domande chiare, risposte brevi, in italiano, senza ripetizioni. In [VOCE] di' solo che il mazzo è pronto.)`, 'Flashcard: ' + clip(topic, 50));
+}
+
+/* ---- flashcard: il mazzo da ripassare ---- */
+function fcOpen(deck, only){
+  try{ if($('settings').open) $('settings').close(); }catch(e){}
+  const idx = only && only.length ? only : deck.cards.map((_, i) => i);
+  fc = {deck, order:shuffle(idx), i:0, ok:0, ko:[]};
+  $('fcName').textContent = deck.name; $('fcEnd').hidden = true; $('fcBox').hidden = false;
+  fcShow(); sfx('tap');
+}
+function fcShow(){
+  const c = fc.deck.cards[fc.order[fc.i]], card = $('fcCard');
+  card.classList.add('noAnim'); card.classList.remove('flip'); void card.offsetWidth; card.classList.remove('noAnim');
+  $('fcQ').textContent = c.q; $('fcA').textContent = c.a;
+  $('fcPos').textContent = (fc.i + 1) + ' / ' + fc.order.length;
+  $('fcProg').style.width = (fc.i / fc.order.length * 100) + '%';
+  $('fcBtns').classList.remove('on'); card.hidden = false;
+}
+function fcMark(ok){
+  if(!fc) return;
+  const k = fc.order[fc.i], c = fc.deck.cards[k];
+  if(ok){ fc.ok++; c.ok = (c.ok || 0) + 1; } else { fc.ko.push(k); c.ko = (c.ko || 0) + 1; }
+  sfx(ok ? 'good' : 'tap');
+  if(++fc.i >= fc.order.length) fcEnd(); else fcShow();
+}
+function fcEnd(){
+  const n = fc.order.length;
+  fc.deck.last = {at:Date.now(), ok:fc.ok, n}; saveP('decks'); bump('cards', n);
+  $('fcProg').style.width = '100%'; $('fcCard').hidden = true; $('fcBtns').classList.remove('on');
+  $('fcScore').textContent = fc.ok + ' / ' + n;
+  $('fcMsg').textContent = fc.ok === n ? 'Perfetto: le sapevi tutte!' : fc.ok >= n * .7 ? 'Ottimo lavoro.' : fc.ok >= n * .4 ? 'Bene. Ripassa quelle che non sapevi.' : 'Ripassale ancora una volta: andrà meglio.';
+  $('fcAgain').hidden = !fc.ko.length; $('fcEnd').hidden = false;
+  if(fc.ok === n) spark('on');
+}
+$('fcCard').onclick = () => { $('fcCard').classList.toggle('flip'); $('fcBtns').classList.add('on'); sfx('tap'); };
+$('fcOk').onclick = () => fcMark(true);
+$('fcKo').onclick = () => fcMark(false);
+$('fcAgain').onclick = () => fcOpen(fc.deck, fc.ko);
+$('fcDone').onclick = $('fcClose').onclick = () => { $('fcBox').hidden = true; fc = null; };
+
+/* ---- cronometro ---- */
+const cronoMs = () => crono ? crono.acc + (crono.run ? Date.now() - crono.t0 : 0) : 0;
+function fmtC(ms, tenths){
+  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = s % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(ss).padStart(2, '0') + (tenths ? ',' + Math.floor(ms % 1000 / 100) : '');
+}
+const sayC = (ms, en) => { const s = Math.round(ms / 1000), m = Math.floor(s / 60), ss = s % 60; return en ? (m ? m + ' minute' + (m === 1 ? '' : 's') + (ss ? ' and ' : '') : '') + (ss || !m ? ss + ' second' + (ss === 1 ? '' : 's') : '') : (m ? m + (m === 1 ? ' minuto' : ' minuti') + (ss ? ' e ' : '') : '') + (ss || !m ? ss + (ss === 1 ? ' secondo' : ' secondi') : ''); };
+function cronoStart(){ if(crono && crono.run) return; crono = crono || {acc:0, laps:[]}; crono.run = true; crono.t0 = Date.now(); saveP('crono'); showCrono(); }
+function cronoPause(){ if(!crono || !crono.run) return; crono.acc += Date.now() - crono.t0; crono.run = false; saveP('crono'); showCrono(); }
+function cronoLap(){ if(!crono) return; crono.laps.push(cronoMs()); saveP('crono'); showCrono(); }
+function cronoReset(){ crono = null; saveP('crono'); showCrono(); }
+function showCrono(){
+  const c = $('cronoChip'); c.classList.toggle('on', !!crono); c.classList.toggle('paused', !!crono && !crono.run);
+  if(crono){ $('ccT').textContent = fmtC(cronoMs()); $('ccP').textContent = crono.run ? '❚❚' : '▶'; $('ccP').setAttribute('aria-label', crono.run ? 'Pausa' : 'Riprendi'); }
+  if(page === 'crono' && $('settings').open) renderCrono();
+}
+$('ccP').onclick = () => { if(crono && crono.run) cronoPause(); else cronoStart(); };
+$('ccX').onclick = cronoReset;
+function renderCrono(){
+  $('crT').textContent = fmtC(cronoMs(), 1);
+  $('crL').textContent = !crono ? 'Pronto' : crono.run ? 'In corso' : 'In pausa';
+  $('crGo').textContent = crono && crono.run ? 'Pausa' : crono ? 'Riprendi' : 'Avvia';
+  $('crLap').disabled = !(crono && crono.run); $('crRst').disabled = !crono;
+  const box = $('crLaps'); box.textContent = '';
+  const laps = crono ? crono.laps : [];
+  if(laps.length){
+    const card = el('div', 'pl'); card.appendChild(el('h4', null, 'Giri'));
+    laps.map((t, i) => [i, t, t - (laps[i - 1] || 0)]).reverse().forEach(([i, t, d]) => { const r = el('div', 'pr'); r.appendChild(el('span', 'tx', 'Giro ' + (i + 1))); r.appendChild(el('span', 'num', '+' + fmtC(d, 1))); r.appendChild(el('span', 'num dim', fmtC(t, 1))); card.appendChild(r); });
+    box.appendChild(card);
+  }
+}
+$('crGo').onclick = () => { if(crono && crono.run) cronoPause(); else cronoStart(); sfx('tap'); };
+$('crLap').onclick = () => { cronoLap(); sfx('tap'); };
+$('crRst').onclick = () => { cronoReset(); sfx('tap'); };
+
+/* ---- sveglia e orologio da comodino ---- */
+function nextAlarm(){
+  let best = null;
+  const now = new Date();
+  for(const a of alarms){
+    if(!a.on) continue;
+    if(a.snooze && a.snooze > Date.now()){ const t = a.snooze; if(!best || t < best.ts) best = {a, ts:t}; continue; }
+    const [h, m] = a.t.split(':').map(Number);
+    for(let i = 0; i < 8; i++){
+      const d = new Date(now); d.setDate(d.getDate() + i); d.setHours(h, m, 0, 0);
+      if(d <= now) continue;
+      if(a.days.length && !a.days.includes(d.getDay())) continue;
+      if(!best || d.getTime() < best.ts) best = {a, ts:d.getTime()};
+      break;
+    }
+  }
+  if(!best) return null;
+  return {a:best.a, t:hhmm(best.ts), ts:best.ts, when:whenIt(dkey(new Date(best.ts)))};
+}
+const keepOff = () => { if(!timer && !nightOn && !alarmOn) lockOff(); };
+function fireAlarm(a){
+  alarmOn = a; if(nightOn) nightOff(true);
+  try{ if($('settings').open) $('settings').close(); }catch(e){}
+  if(fc) $('fcBox').hidden = true;
+  $('alT').textContent = hhmm(Date.now()); $('alL').textContent = 'Sveglia · ' + dayLbl(a.days);
+  $('alarmBox').hidden = false; lockOn();
+  setAudioSession('playback'); sfx('alarm');
+  clearInterval(alarmLoop); let n = 0;
+  alarmLoop = setInterval(() => { if(++n > 75) return snoozeAlarm(); sfx('alarm'); }, 2400);   /* suona per circa 3 minuti, poi rimanda */
+}
+function stopAlarm(wake){
+  clearInterval(alarmLoop); alarmLoop = 0; $('alarmBox').hidden = true; alarmOn = null; keepOff();
+  if(wake){ if(document.body.dataset.boot === 'standby') boot(); else if(document.body.dataset.boot === 'on' && !busy && S.greet) bootGreeting(); }
+}
+function snoozeAlarm(){
+  const a = alarmOn; stopAlarm(false);
+  if(a){ a.on = true; a.snooze = Date.now() + 5 * 60e3; saveP('alarms'); }
+  nightStart();
+}
+$('alStop').onclick = () => stopAlarm(true);
+$('alSnz').onclick = snoozeAlarm;
+let nightTap = 0;
+function nightStart(){ unlock(); nightOn = true; try{ if($('settings').open) $('settings').close(); }catch(e){} $('nightBox').hidden = false; paintNight(); lockOn(); }
+function nightOff(keep){ nightOn = false; $('nightBox').hidden = true; if(!keep) keepOff(); }
+function paintNight(){
+  const d = new Date(), na = nextAlarm();
+  $('nT').textContent = hhmm(d);
+  $('nD').textContent = cap(d.toLocaleDateString('it-CH', {weekday:'long', day:'numeric', month:'long'}));
+  $('nA').textContent = na ? '⏰ Sveglia ' + na.when + ' alle ' + na.t : 'Nessuna sveglia attiva';
+}
+$('nightBox').onclick = () => {
+  const now = Date.now();
+  if(now - nightTap < 500){ nightOff(); return; }
+  nightTap = now; const b = $('nightBox'); b.classList.add('hint'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('hint'), 2200);
+};
+function renderAlarms(){
+  const box = $('alList'); box.textContent = '';
+  if(!alarms.length){ box.appendChild(el('p', 'pEmpty', 'Nessuna sveglia.')); return; }
+  const card = el('div', 'pl');
+  alarms.slice().sort((a, b) => a.t.localeCompare(b.t)).forEach(a => {
+    const r = el('div', 'pr' + (a.on ? '' : ' off'));
+    r.appendChild(el('span', 'big', a.t));
+    const tx = el('span', 'tx', dayLbl(a.days)); if(a.snooze && a.snooze > Date.now()) tx.appendChild(el('small', null, 'rimandata alle ' + hhmm(a.snooze))); r.appendChild(tx);
+    const sw = el('input'); sw.type = 'checkbox'; sw.className = 'sw'; sw.checked = !!a.on; sw.setAttribute('data-nosave', ''); sw.setAttribute('aria-label', 'Sveglia delle ' + a.t + ' attiva');
+    sw.onchange = () => { a.on = sw.checked; a.snooze = 0; saveP('alarms'); renderAlarms(); renderHome(); };
+    r.appendChild(sw);
+    const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Togli la sveglia delle ' + a.t);
+    x.onclick = () => { alarms = alarms.filter(z => z !== a); saveP('alarms'); renderAlarms(); renderHome(); };
+    r.appendChild(x); card.appendChild(r);
+  });
+  box.appendChild(card);
+  const na = nextAlarm(); if(na) box.appendChild(el('p', 'note', 'La prossima suona ' + na.when + ' alle ' + na.t + '.'));
+}
+$('alAdd').onclick = () => {
+  const t = $('alTime').value; if(!/^\d\d:\d\d$/.test(t)) return;
+  const days = {once:[], work:[1, 2, 3, 4, 5], all:[0, 1, 2, 3, 4, 5, 6], we:[0, 6]}[$('alDays').value] || [];
+  const same = alarms.find(a => a.t === t);
+  if(same){ same.days = days; same.on = true; same.snooze = 0; } else alarms.push({id:uid(), t, days, on:true, last:''});
+  saveP('alarms'); renderAlarms(); renderHome(); sfx('good'); unlock();
+};
+$('nightGo').onclick = nightStart;
+
+/* ---- conto alla rovescia ---- */
+const nextEvent = () => events.filter(e => ddiff(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date))[0];
+function renderEvents(){
+  const box = $('evList'); box.textContent = '';
+  const ev = events.slice().sort((a, b) => a.date.localeCompare(b.date));
+  if(!ev.length){ box.appendChild(el('p', 'pEmpty', 'Nessun conto alla rovescia.')); return; }
+  const g = el('div', 'evGrid');
+  ev.forEach(e => {
+    const n = ddiff(e.date), c = el('div', 'evC' + (n <= 0 ? ' now' : ''));
+    c.appendChild(el('b', null, n <= 0 ? '🎉' : String(n)));
+    c.appendChild(el('small', null, n <= 0 ? 'è oggi!' : n === 1 ? 'giorno' : 'giorni'));
+    c.appendChild(el('span', null, e.name));
+    c.appendChild(el('em', null, pymd(e.date).toLocaleDateString('it-CH', {weekday:'short', day:'numeric', month:'short'}).replace(/\./g, '')));
+    const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Togli ' + e.name);
+    x.onclick = () => { events = events.filter(z => z !== e); saveP('events'); renderEvents(); renderHome(); bootInfo(); };
+    c.appendChild(x); g.appendChild(c);
+  });
+  box.appendChild(g);
+}
+$('evAdd').onclick = () => {
+  const nm = $('evName').value.trim(), d = $('evDate').value;
+  if(!nm || !pymd(d)) return;
+  events.push({id:uid(), name:cap(nm), date:d}); saveP('events');
+  $('evName').value = ''; renderEvents(); renderHome(); bootInfo(); sfx('good');
+};
+
+/* ---- promemoria a un'ora precisa ---- */
+function fireRem(r){
+  r.done = true; saveP('rem'); remT = Date.now();
+  const n = who(), sir = n ? ', ' + n : '';
+  sfx('notify');
+  announce(`A reminder${sir}: ${r.text}.`, `Promemoria${sir}: ${r.text}.`);
+  if(page === 'prom' && $('settings').open) renderRems();
+  bootInfo();
+}
+function renderRems(){
+  const box = $('rmList'); box.textContent = '';
+  const up = rems.filter(r => !r.done).sort((a, b) => a.at - b.at);
+  if(!up.length){ box.appendChild(el('p', 'pEmpty', 'Nessun promemoria in arrivo.')); return; }
+  const card = el('div', 'pl');
+  up.forEach(r => {
+    const row = el('div', 'pr'), tx = el('span', 'tx', r.text);
+    tx.appendChild(el('small', null, cap(whenIt(dkey(new Date(r.at)))) + ' alle ' + hhmm(r.at))); row.appendChild(tx);
+    const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Togli il promemoria');
+    x.onclick = () => { rems = rems.filter(z => z !== r); saveP('rem'); renderRems(); renderHome(); };
+    row.appendChild(x); card.appendChild(row);
+  });
+  box.appendChild(card);
+}
+$('rmAdd').onclick = () => {
+  const t = $('rmText').value.trim(), v = $('rmAt').value;
+  const at = v ? new Date(v).getTime() : NaN;
+  if(!t || !(at > Date.now())){ $('rmOut').textContent = !t ? 'Scrivi cosa devo ricordarti.' : 'Scegli un giorno e un\'ora che devono ancora arrivare.'; return; }
+  rems.push({id:uid(), at, text:t, done:false}); saveP('rem');
+  $('rmText').value = ''; $('rmOut').textContent = ''; renderRems(); renderHome(); sfx('good');
+};
+
+/* ---- compiti e verifiche ---- */
+function fillSubj(){ const dl = $('subjList'); dl.textContent = ''; subjects().forEach(s => { const o = el('option'); o.value = s; dl.appendChild(o); }); }
+function renderCompiti(){
+  fillSubj();
+  if(!$('hwDue').value) $('hwDue').value = addDays(1);
+  if(!$('tsDate').value) $('tsDate').value = addDays(7);
+  const box = $('hwList'); box.textContent = '';
+  const list = hw.slice().sort((a, b) => (a.done - b.done) || a.due.localeCompare(b.due));
+  if(!list.length) box.appendChild(el('p', 'pEmpty', 'Nessun compito. Bravo, o è ora di segnarli?'));
+  else {
+    const card = el('div', 'pl');
+    list.forEach(h => {
+      const r = el('div', 'pr' + (h.done ? ' done' : ''));
+      const ck = el('button', 'ck', h.done ? '✓' : ''); ck.type = 'button'; ck.setAttribute('aria-label', h.done ? 'Segna da fare' : 'Segna come fatto');
+      ck.onclick = () => { h.done = !h.done; h.doneAt = Date.now(); if(h.done){ bump('hwDone'); sfx('good'); } saveP('hw'); renderCompiti(); renderHome(); bootInfo(); };
+      r.appendChild(ck);
+      const tx = el('span', 'tx'); tx.appendChild(el('b', null, h.subj)); tx.appendChild(document.createTextNode(' ' + h.text));
+      const n = ddiff(h.due); tx.appendChild(el('small', !h.done && n < 0 ? 'late' : !h.done && n <= 1 ? 'soon' : null, (n < 0 && !h.done ? 'in ritardo · era per ' : 'per ') + whenIt(h.due)));
+      r.appendChild(tx);
+      const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Togli il compito');
+      x.onclick = () => { hw = hw.filter(z => z !== h); saveP('hw'); renderCompiti(); renderHome(); bootInfo(); };
+      r.appendChild(x); card.appendChild(r);
+    });
+    box.appendChild(card);
+  }
+  const tb = $('tsList'); tb.textContent = '';
+  const tl = tests.slice().sort((a, b) => a.date.localeCompare(b.date));
+  if(!tl.length) tb.appendChild(el('p', 'pEmpty', 'Nessuna verifica segnata.'));
+  else {
+    const card = el('div', 'pl');
+    tl.forEach(t => {
+      const r = el('div', 'pr'), n = ddiff(t.date);
+      r.appendChild(el('span', 'big sm', n < 0 ? '✓' : n === 0 ? 'oggi' : String(n) + 'g'));
+      const tx = el('span', 'tx'); tx.appendChild(el('b', null, t.subj)); if(t.topic) tx.appendChild(document.createTextNode(' ' + t.topic));
+      tx.appendChild(el('small', n >= 0 && n <= 2 ? 'soon' : null, cap(whenIt(t.date)))); r.appendChild(tx);
+      if(n >= 0){ const rp = el('button', 'go', 'Ripassa'); rp.type = 'button'; rp.onclick = () => interroga(t.subj, t.topic); r.appendChild(rp); }
+      const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Togli la verifica');
+      x.onclick = () => { tests = tests.filter(z => z !== t); saveP('tests'); renderCompiti(); renderHome(); bootInfo(); };
+      r.appendChild(x); card.appendChild(r);
+    });
+    tb.appendChild(card);
+  }
+}
+$('hwSubj').addEventListener('change', () => { if($('hwSubj').value.trim()) $('hwDue').value = nextLesson($('hwSubj').value); });
+$('hwAdd').onclick = () => {
+  const s = $('hwSubj').value.trim(), t = $('hwText').value.trim(), d = $('hwDue').value;
+  if(!t && !s) return;
+  hw.push({id:uid(), subj:cap(s || 'Compito'), text:t || s, due:pymd(d) ? d : addDays(1), done:false}); saveP('hw');
+  $('hwText').value = ''; renderCompiti(); renderHome(); bootInfo(); sfx('good');
+};
+$('tsAdd').onclick = () => {
+  const s = $('tsSubj').value.trim(), t = $('tsTopic').value.trim(), d = $('tsDate').value;
+  if(!s || !pymd(d)) return;
+  tests.push({id:uid(), subj:cap(s), topic:t, date:d}); saveP('tests');
+  $('tsTopic').value = ''; $('tsSubj').value = ''; renderCompiti(); renderHome(); bootInfo(); sfx('good');
+};
+function segTabs(id, cls){
+  const tabs = $(id);
+  tabs.querySelectorAll('button').forEach(b => b.onclick = () => {
+    tabs.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll(cls).forEach(p => p.hidden = p.dataset.t !== b.dataset.t);
+    sfx('tap');
+  });
+}
+segTabs('cvTabs', '.cvP'); segTabs('stTabs', '.stP');
+
+/* ---- studio ---- */
+function renderStudio(){
+  fillSubj();
+  const g = $('gradeBox'); g.textContent = '';
+  if(grades.length){
+    const card = el('div', 'pl'); card.appendChild(el('h4', null, 'Ultimi voti'));
+    grades.slice(0, 5).forEach(x => { const r = el('div', 'pr'); r.appendChild(el('span', 'big sm', String(x.v).replace('.', ','))); const tx = el('span', 'tx', [x.subj, x.topic].filter(Boolean).join(' · ') || 'Interrogazione'); tx.appendChild(el('small', null, new Date(x.at).toLocaleDateString('it-CH', {day:'numeric', month:'short'}).replace('.', '') + (x.c ? ' · ' + clip(x.c, 70) : ''))); r.appendChild(tx); card.appendChild(r); });
+    g.appendChild(card);
+  }
+}
+$('iqGo').onclick = () => interroga($('iqSubj').value, $('iqTopic').value);
+[['spGo', 'spIn', 'spiega'], ['rsGo', 'rsIn', 'riassunto'], ['coGo', 'coIn', 'correggi'], ['exGo', 'exIn', 'esercizi']].forEach(([b, i, k]) => $(b).onclick = () => {
+  const v = $(i).value.trim(); if(!v) return;
+  const [h, l] = STUDY[k](v); $(i).value = ''; askJ(h, l);
+});
+function renderFlash(){
+  const box = $('fcList'); box.textContent = '';
+  if(!decks.length){ box.appendChild(el('p', 'pEmpty', 'Ancora nessun mazzo.')); return; }
+  const card = el('div', 'pl');
+  decks.forEach(d => {
+    const r = el('div', 'pr'), tx = el('span', 'tx'); tx.appendChild(el('b', null, d.name));
+    tx.appendChild(el('small', null, d.cards.length + ' carte' + (d.last ? ' · ultimo ripasso ' + d.last.ok + '/' + d.last.n : ''))); r.appendChild(tx);
+    const go = el('button', 'go', 'Ripassa'); go.type = 'button'; go.onclick = () => fcOpen(d); r.appendChild(go);
+    const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Togli il mazzo ' + d.name);
+    x.onclick = () => { if(!confirm('Tolgo il mazzo «' + d.name + '»?')) return; decks = decks.filter(z => z !== d); saveP('decks'); renderFlash(); renderHome(); };
+    r.appendChild(x); card.appendChild(r);
+  });
+  box.appendChild(card);
+}
+$('fcMake').onclick = () => { const t = $('fcTopic').value.trim(); if(!t) return; $('fcTopic').value = ''; makeDeck(t); };
+
+/* ---- calendario del mese ---- */
+const DOT_ORDER = ['d-v', 'd-c', 'd-e', 'd-p', 'd-b', 'd-s'];
+function calItems(d){
+  const k = dkey(d), out = [], wk = weekDays();
+  if(isBday(d)) out.push({c:'d-b', t:'Il tuo compleanno 🎂'});
+  tests.filter(t => t.date === k).forEach(t => out.push({c:'d-v', t:'Verifica di ' + t.subj + (t.topic ? ': ' + t.topic : '')}));
+  hw.filter(h => h.due === k).forEach(h => out.push({c:'d-c', t:'Compito di ' + h.subj + ': ' + h.text + (h.done ? ' ✓' : '')}));
+  events.filter(e => e.date === k).forEach(e => out.push({c:'d-e', t:e.name}));
+  rems.filter(r => dkey(new Date(r.at)) === k).forEach(r => out.push({c:'d-p', t:hhmm(r.at) + ' · ' + r.text}));
+  (wk[d.getDay()] || []).forEach(l => out.push({c:'d-s', t:l}));
+  return out;
+}
+function renderCal(){
+  const now = new Date(), today = dkey(now);
+  if(!calM) calM = new Date(now.getFullYear(), now.getMonth(), 1);
+  if(!calSel) calSel = today;
+  $('calMon').textContent = calM.toLocaleDateString('it-CH', {month:'long', year:'numeric'});
+  const g = $('calGrid'); g.textContent = '';
+  ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].forEach(w => g.appendChild(el('div', 'wd', w)));
+  const first = new Date(calM); first.setDate(1 - (calM.getDay() + 6) % 7);
+  for(let i = 0; i < 42; i++){
+    const d = new Date(first); d.setDate(first.getDate() + i);
+    if(i % 7 === 0 && i >= 28 && d.getMonth() !== calM.getMonth()) break;
+    const k = dkey(d), b = el('button', [d.getMonth() !== calM.getMonth() ? 'out' : '', k === today ? 'today' : '', k === calSel ? 'sel' : ''].filter(Boolean).join(' ') || null);
+    b.type = 'button'; b.appendChild(el('span', null, String(d.getDate())));
+    const dots = el('span', 'dots'), cs = new Set(calItems(d).map(x => x.c));
+    DOT_ORDER.filter(c => cs.has(c)).slice(0, 4).forEach(c => dots.appendChild(el('i', c)));
+    b.appendChild(dots);
+    b.onclick = () => { calSel = k; renderCal(); sfx('tap'); };
+    g.appendChild(b);
+  }
+  const box = $('calDay'); box.textContent = '';
+  const sd = pymd(calSel), items = calItems(sd);
+  const card = el('div', 'pl'); card.appendChild(el('h4', null, cap(sd.toLocaleDateString('it-CH', {weekday:'long', day:'numeric', month:'long'}))));
+  if(!items.length) card.appendChild(el('div', 'pr', 'Niente in programma.'));
+  items.forEach(x => { const r = el('div', 'pr'); r.appendChild(el('i', 'dot ' + x.c)); r.appendChild(el('span', 'tx', x.t)); card.appendChild(r); });
+  box.appendChild(card);
+}
+$('calPrev').onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth() - 1, 1); renderCal(); };
+$('calNext').onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth() + 1, 1); renderCal(); };
+$('calToday').onclick = () => { calM = null; calSel = null; renderCal(); };
+
+/* ---- comandi a voce di questo gruppo ---- */
+function plusCmd(parts){
+  if(parts.length !== 1 || typeof parts[0].text !== 'string') return null;
+  const orig = parts[0].text.trim();
+  const q = deacc(orig).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/^(?:(?:ehi|hey|ok|okay) )?jarvis /, '').replace(/^(?:per favore|please) /, '').replace(/ (?:jarvis|sir|per favore|please|grazie)$/, '');
+  const n = who(), sir = n ? ', ' + n : '';
+  const R = (v, it) => ({raw:sayR(v, it), local:true});
+  let m;
+  if(alarmOn && /^(?:ferma|stop|spegni|basta|sono svegli[oa]|ok|okay|va bene)\b/.test(q)){ stopAlarm(false); return R(`Good morning${sir}.`, `Buongiorno${sir}.`); }
+  if(smode && /^(?:basta|fine|stop|esci|smetti|smettiamo|ho finito|abbiamo finito|termina|chiudi|basta cosi)(?: (?:con )?(?:l |la |le |gli |questa |questo )?(?:interrogazione|esercizio|esercizi|modalita))?$/.test(q)){
+    const k = smode.k; endMode();
+    return k === 'interroga' ? R(`Very well${sir}. The interrogation is over.`, `Va bene${sir}. L'interrogazione è finita.`) : R(`Very well${sir}. We'll stop the exercise here.`, `Va bene${sir}. Ci fermiamo qui con l'esercizio.`);
+  }
+  if(/^(?:interrogami|interroga mi|fammi (?:una |un |l )?interrogazione|voglio (?:essere interrogat[oa]|un interrogazione))\b/.test(q)){
+    const rest = orig.replace(/^.*?(?:interrogami|interroga mi|interrogazione|interrogat[oa])[\s,:]*/i, '').replace(/^(?:di|in|su|sulla|sul|sullo|sugli|sulle|per)\s+/i, '').replace(/[.?!]+$/, '').trim();
+    if(!rest) return null;
+    const sp = rest.split(/\s+(?:su|sulla|sul|sullo|sugli|sulle|riguardo|:)\s+/i), subj = sp[0], topic = sp.slice(1).join(' ');
+    startMode('interroga', subj, topic);
+    return {ask:`(Interrogazione) Interrogami su ${subj}${topic ? ': ' + topic : ''}. Presentala in una frase e fai la prima domanda.`, raw:sayR(`Very well${sir}. Let's begin.`, `Va bene${sir}. Cominciamo.`)};
+  }
+  if(/^(?:aiutami (?:con|a fare|a risolvere|a capire) (?:un |l |questo |quest )?esercizi|esercizio passo passo|risolviamo (?:un|l|questo) esercizio|facciamo (?:un|l) esercizio insieme)/.test(q)){
+    const rest = orig.replace(/^.*?esercizi[oa]?\b[\s,:]*/i, '').trim();
+    startMode('esercizi');
+    return {ask:rest.length > 8 ? `Ecco l'esercizio da risolvere passo passo:\n${rest}` : `(Esercizio passo passo) Chiedimi di dettarti o scriverti l'esercizio.`, raw:sayR(`Of course${sir}. Tell me the exercise.`, `Certo${sir}. Dimmi l'esercizio.`)};
+  }
+  if(/^(?:(?:fai partire|avvia|accendi|parti con|inizia|comincia|start)(?: (?:il|un|the|a))? (?:cronometro|stopwatch)|cronometro(?: (?:via|start|parti|avvia))?|start (?:the )?stopwatch)$/.test(q)){
+    if(crono && crono.run) return R(`The stopwatch is already running${sir}: ${sayC(cronoMs(), true)}.`, `Il cronometro sta già andando${sir}: ${sayC(cronoMs(), false)}.`);
+    const re = !!crono; cronoStart();
+    return re ? R(`Stopwatch resumed${sir}.`, `Cronometro ripartito${sir}.`) : R(`Stopwatch started${sir}.`, `Cronometro partito${sir}.`);
+  }
+  if(/^(?:(?:ferma|stoppa|metti in pausa|pausa|stop|blocca)(?: (?:il|al|the))? (?:cronometro|stopwatch)|stop (?:the )?stopwatch)$/.test(q)){
+    if(!crono) return R(`The stopwatch isn't running${sir}.`, `Il cronometro non è partito${sir}.`);
+    cronoPause(); return R(`Stopped at ${sayC(cronoMs(), true)}${sir}.`, `Fermato a ${sayC(cronoMs(), false)}${sir}.`);
+  }
+  if(/^(?:giro|segna (?:il |un )?giro|lap)$/.test(q) && crono && crono.run){ cronoLap(); return R(`Lap ${crono.laps.length}: ${sayC(cronoMs(), true)}.`, `Giro ${crono.laps.length}: ${sayC(cronoMs(), false)}.`); }
+  if(/^(?:azzera|resetta|cancella|togli|reset)(?: (?:il|the))? (?:cronometro|stopwatch)$/.test(q)){ cronoReset(); return R(`Stopwatch reset${sir}.`, `Cronometro azzerato${sir}.`); }
+  if(/^(?:quanto segna|a quanto (?:e|sta)|che tempo (?:segna|fa)) (?:il )?cronometro$/.test(q)){
+    if(!crono) return R(`The stopwatch isn't running${sir}.`, `Il cronometro non è partito${sir}.`);
+    return R(`${cap(sayC(cronoMs(), true))}${sir}.`, `${cap(sayC(cronoMs(), false))}${sir}.`);
+  }
+  if(/^(?:(?:attiva|apri|metti|avvia|accendi)(?: (?:la|l|il))? )?(?:modalita (?:notte |comodino)|orologio (?:da |del )?comodino|comodino)$/.test(q)){
+    nightStart(); return R(`Bedside clock on${sir}. Double-tap to leave it.`, `Orologio da comodino acceso${sir}. Tocca due volte per uscire.`);
+  }
+  m = q.match(/^(?:apri|mostrami|fammi vedere|vai (?:a|al|alla|ai|alle|nel|nella|nelle)|open|show me)(?: (?:il|la|lo|i|gli|le|l|mio|mia|miei|mie|the|my))* (calendario|compiti|verifiche|sveglia|sveglie|cronometro|flashcard|flash card|promemoria|conto alla rovescia|conti alla rovescia|countdown|studio)$/);
+  if(m){
+    const pg = {calendario:'cal', compiti:'compiti', verifiche:'compiti', sveglia:'sveglia', sveglie:'sveglia', cronometro:'crono', flashcard:'flash', 'flash card':'flash', promemoria:'prom', 'conto alla rovescia':'conto', 'conti alla rovescia':'conto', countdown:'conto', studio:'studio'}[m[1]];
+    setTimeout(() => openSettings(false, pg), 600);
+    if(m[1] === 'verifiche') setTimeout(() => document.querySelector('#cvTabs [data-t=tests]').click(), 700);
+    return R(`Here you are${sir}.`, `Ecco${sir}.`);
+  }
+  return null;
+}
+
+/* ---- sottotitoli del menu, schermata di avvio, saluto ---- */
+function plusSubs(){
+  const open = hw.filter(h => !h.done).length, up = tests.filter(t => ddiff(t.date) >= 0).length, na = nextAlarm(), ev = nextEvent(), nr = rems.filter(r => !r.done).length;
+  return {
+    compiti:open ? open + ' da fare' : up ? up + (up === 1 ? ' verifica' : ' verifiche') : 'tutto fatto',
+    studio:smode ? 'in corso' : 'ti interroga',
+    flash:decks.length ? decks.length + (decks.length === 1 ? ' mazzo' : ' mazzi') : 'nessun mazzo',
+    cal:cap(new Date().toLocaleDateString('it-CH', {month:'long'})),
+    sveglia:na ? na.t + ' ' + na.when : 'nessuna',
+    crono:crono ? fmtC(cronoMs()) + (crono.run ? '' : ' in pausa') : 'pronto',
+    conto:ev ? (ddiff(ev.date) <= 0 ? 'oggi!' : ddiff(ev.date) === 1 ? 'domani' : 'tra ' + ddiff(ev.date) + ' giorni') : 'nessuno',
+    prom:nr ? nr + ' in arrivo' : 'nessuno'
+  };
+}
+function plusBootCard(card){
+  const add = (h, t) => { card.appendChild(el('small', null, h)); card.appendChild(el('div', null, t)); };
+  const due = rems.filter(r => !r.done && r.at <= Date.now());
+  if(due.length) add('Promemoria', clip(due.map(r => r.text).join(' · '), 80));
+  const parts = [];
+  const hwT = hw.filter(h => !h.done && ddiff(h.due) >= 0 && ddiff(h.due) <= 1);
+  if(hwT.length) parts.push(hwT.length + (hwT.length === 1 ? ' compito per ' : ' compiti per ') + (hwT.every(h => ddiff(h.due) === 0) ? 'oggi' : 'domani'));
+  const t = tests.filter(z => { const n = ddiff(z.date); return n >= 0 && n <= 6; }).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if(t) parts.push('verifica di ' + t.subj + ' ' + whenIt(t.date));
+  if(parts.length) add('Da non dimenticare', cap(parts.join(' · ')));
+  const ev = nextEvent(); if(ev) add('Conto alla rovescia', clip(ev.name, 40) + ': ' + daysLeft(ev.date));
+}
+function greetExtra(){
+  const t = tests.filter(z => { const n = ddiff(z.date); return n >= 0 && n <= 2; }).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if(t) return [`Don't forget your ${t.subj} test ${whenEn(t.date)}.`, `Non dimenticare la verifica di ${t.subj} ${whenIt(t.date)}.`];
+  const ev = events.find(e => ddiff(e.date) === 0); if(ev) return [`Today's the day: ${ev.name}!`, `Oggi è il giorno: ${ev.name}!`];
+  return null;
+}
+const plusBusy = () => (crono && crono.run) || nightOn || !!alarmOn || !!smode;
+const PLUSR = {compiti:renderCompiti, studio:renderStudio, flash:renderFlash, cal:renderCal, sveglia:renderAlarms, crono:renderCrono, conto:renderEvents, prom:renderRems};
+function plusRefresh(){
+  if($('settings').open && PLUSR[page]) PLUSR[page]();
+  if(document.body.dataset.boot !== 'on') bootInfo();
 }
 
 /* ---------- Pannello impostazioni ---------- */
@@ -2140,7 +3043,7 @@ function renderUsage(){
 ['sGroq', 'sGroq2', 'sG1', 'sG2', 'sModel'].forEach(id => $(id).addEventListener('input', renderUsage));
 setInterval(() => { if($('settings').open) renderUsage(); }, 15000);
 /* ---------- Menu a schede ---------- */
-const PG = {home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Scuola', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
+const PG = {home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Programma di scuola', compiti:'Compiti e verifiche', studio:'Studio', flash:'Flashcard', cal:'Calendario', sveglia:'Sveglia', crono:'Cronometro', conto:'Conto alla rovescia', prom:'Promemoria', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
 function go(pg, back){
   page = PG[pg] ? pg : 'home';
   document.querySelectorAll('#settings .pg').forEach(x => { const on = x.dataset.pg === page; x.classList.toggle('on', on); x.classList.toggle('back', on && !!back); });
@@ -2150,6 +3053,7 @@ function go(pg, back){
   $('mBody').scrollTop = 0;
   const r = {home:renderHome, profilo:renderHome, chiavi:renderUsage, timer:renderTimerPage, note:renderLists, stats:renderStats, backup:renderBackup, trad:paintTr}[page];
   if(r) r();
+  if(PLUSR[page]) PLUSR[page]();
   paintOpts();
 }
 function renderHome(){
@@ -2173,6 +3077,7 @@ function renderHome(){
     backup:lb ? 'del ' + new Date(lb).toLocaleDateString('it-CH', {day:'numeric', month:'short'}).replace('.', '') : 'mai fatta',
     guida:'esempi'
   };
+  Object.assign(sub, plusSubs());
   document.querySelectorAll('#settings [data-sub]').forEach(x => x.textContent = sub[x.dataset.sub] || '');
 }
 function paintOpts(){
@@ -2294,10 +3199,10 @@ $('testBtn').onclick = async () => {
 
 /* ---------- Suoni di Jarvis (creati al momento, nessun file) ---------- */
 function sfx(kind){
-  if((!S.sounds && kind !== 'alarm' && kind !== 'mic') || !ctx) return;
+  if((!S.sounds && kind !== 'alarm' && kind !== 'mic' && kind !== 'notify') || !ctx) return;
   if(kind === 'mic'){ kind = 'mic-' + (S.micSnd || 'morbido'); if(kind === 'mic-nessuno') return; }
   try{
-    if(kind === 'alarm'){ setAudioSession('playback'); if(ctx.state !== 'running') ctx.resume().catch(() => {}); }
+    if(kind === 'alarm' || kind === 'notify'){ setAudioSession('playback'); if(ctx.state !== 'running') ctx.resume().catch(() => {}); }
     const t = ctx.currentTime + (ctx.state === 'running' ? 0 : .15);
     const tone = (f0, f1, at, dur, vol, type) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
@@ -2323,6 +3228,8 @@ function sfx(kind){
     else if(kind === 'mic-morbido'){ tone(620, 980, 0, .16, .085); tone(1240, 1960, .02, .14, .025); }
     else if(kind === 'mic-jarvis'){ air(0, .2, 900, 4200, .045); tone(1318, 1318, .04, .09, .05); tone(1976, 1976, .12, .13, .045, 'triangle'); }
     else if(kind === 'mic-classico'){ tone(988, 988, 0, .07, .06); tone(1480, 1480, .085, .1, .06); }
+    else if(kind === 'good'){ tone(1046, 1046, 0, .09, .05); tone(1568, 1568, .08, .16, .05); }
+    else if(kind === 'notify'){ tone(880, 880, 0, .14, .09); tone(1318, 1318, .16, .16, .09); tone(1760, 1760, .34, .3, .08); }
     else if(kind === 'alarm'){ for(let i = 0; i < 3; i++){ tone(1568, 1568, i * .6, .17, .16); tone(2093, 2093, i * .6 + .19, .24, .16); } }
   }catch(e){}
 }
@@ -2399,11 +3306,13 @@ function bootInfo(){
     card.appendChild(el('small', null, (off === 0 ? 'Oggi' : off === 1 ? 'Domani, ' + GIORNI[d] : GIORNI[d]) + ' · ' + L.length + (L.length === 1 ? ' lezione' : ' lezioni')));
     card.appendChild(el('div', null, 'Si comincia: ' + L[0].replace(/\s+/g, ' ').slice(0, 60)));
   }
+  plusBootCard(card);
   const nl = Object.keys(lists), nn = notes.length;
   if(nl.length || nn){
     card.appendChild(el('small', null, 'Note e liste'));
     card.appendChild(el('div', null, [nn ? nn + (nn === 1 ? ' nota' : ' note') : '', ...nl.slice(0, 2).map(k => k + ' (' + lists[k].length + ')')].filter(Boolean).join(' · ')));
   }
+  while(card.children.length > 6) card.lastChild.remove();
   card.hidden = !card.children.length;
 }
 showClock(); showWx(); bootInfo();
@@ -2574,6 +3483,8 @@ async function bootGreeting(){
       sp.add(ws);
     }
   }
+  const ex = greetExtra();
+  if(ex){ const v = en ? ex[0] : ex[1]; sp.add(v); ws = (ws ? ws + ' ' : '') + v; wsIt = (wsIt ? wsIt + ' ' : '') + ex[1]; }
   /* non recita il programma: chiede soltanto se lo vuoi sapere */
   const sc = S.bootAsk ? schoolCmd([{text:'scuola'}]) : null;
   let q = '', qIt = '';
@@ -2600,9 +3511,34 @@ let lastAct = Date.now();
 setInterval(() => {
   const m = +S.autoOff;
   if(!m || document.body.dataset.boot !== 'on') return;
-  if(busy || pending.length || timer || (state !== 'idle' && state !== 'error') || $('settings').open){ lastAct = Date.now(); return; }
+  if(busy || pending.length || timer || plusBusy() || (state !== 'idle' && state !== 'error') || $('settings').open){ lastAct = Date.now(); return; }
   if(Date.now() - lastAct > m * 60000) shutdown();
 }, 10000);
+
+/* ---------- 3.3: chip, sveglie e promemoria ---------- */
+showMode(); showCrono();
+let plusTk = 0;
+setInterval(() => {
+  if(crono && crono.run){
+    if(page === 'crono' && $('settings').open) $('crT').textContent = fmtC(cronoMs(), 1);
+    if(plusTk % 5 === 0) $('ccT').textContent = fmtC(cronoMs());
+  }
+  if(++plusTk % 10) return;
+  const now = new Date(), hm = hhmm(now), dk = dkey(now);
+  if(nightOn){ paintNight(); if(!wakeL) lockOn(); }
+  if(!alarmOn) for(const a of alarms){
+    if(!a.on) continue;
+    const hit = (a.snooze && Date.now() >= a.snooze) || (!a.snooze && hm === a.t && (!a.days.length || a.days.includes(now.getDay())) && a.last !== dk + ' ' + hm);
+    if(!hit) continue;
+    a.last = dk + ' ' + hm; a.snooze = 0; if(!a.days.length) a.on = false;
+    saveP('alarms'); fireAlarm(a); break;
+  }
+  const due = rems.find(r => !r.done && r.at <= Date.now());
+  if(due){
+    if(document.body.dataset.boot === 'on'){ if(!busy && state !== 'listening' && Date.now() - remT > 4000) fireRem(due); }
+    else if(!due.rang){ due.rang = true; saveP('rem'); sfx('notify'); bootInfo(); }
+  }
+}, 100);
 }
 </script>
 </body>
