@@ -245,13 +245,52 @@ body.muted #muteBtn{display:grid}
 .useSub{font-size:12px;color:var(--dim);margin-top:7px}
 /* ---- schermata di avvio: nero pieno, un piccolo Jarvis come pulsante ---- */
 #boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(circle at 50% 50%,rgba(var(--k23),.16),transparent 42%),rgb(var(--k8));transition:opacity .7s ease}
+  background:radial-gradient(circle at 50% 50%,rgba(var(--k23),.16),transparent 42%),rgb(var(--k8));transition:opacity .85s ease}
+body.building #stage{transition-duration:2.1s}
+body.revealing .name{transition-duration:1s,1.4s,1.4s}
+body.revealing .hud,body.revealing #menuBtn{transition-duration:1s,1.3s,1.3s;transition-delay:.45s}
+body.revealing .barRow{transition-duration:1s,1.3s,1.3s;transition-delay:.85s}
+body.revealing #chat{transition-duration:1.1s,1.3s,1.3s;transition-delay:1.2s}
+body.revealing #greet,body.revealing .tools,body.revealing #pwrBtn{transition-duration:1s;transition-delay:1.5s}
+.bProg{align-self:stretch;height:3px;margin:0 0 6px;border-radius:2px;background:rgba(var(--k1),.15);overflow:hidden}
+.bProg i{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 8px var(--c);transition:width .4s ease}
 #boot.gone{opacity:0;pointer-events:none}
-.bootIn{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#boot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background:var(--hexbg) center/24.25px 42px;
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 0,transparent 58%);mask:radial-gradient(circle at 50% 50%,#000 0,transparent 58%)}
+.bootIn{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.bFrame i{position:absolute;width:30px;height:30px;border:0 solid rgba(var(--k1),.6);filter:drop-shadow(0 0 4px rgba(var(--k1),.6));pointer-events:none}
+.bFrame i:nth-child(1){top:calc(12px + env(safe-area-inset-top,0px));left:12px;border-top-width:2px;border-left-width:2px;border-top-left-radius:6px}
+.bFrame i:nth-child(2){top:calc(12px + env(safe-area-inset-top,0px));right:12px;border-top-width:2px;border-right-width:2px;border-top-right-radius:6px}
+.bFrame i:nth-child(3){bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:6px}
+.bFrame i:nth-child(4){bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:6px}
+.bScan{position:absolute;left:8%;right:8%;top:0;height:2px;pointer-events:none;border-radius:2px;opacity:.55;
+  background:linear-gradient(90deg,transparent,rgba(var(--k10),.9) 30%,rgb(var(--k12)) 50%,rgba(var(--k10),.9) 70%,transparent);
+  box-shadow:0 0 12px rgba(var(--k1),.8),0 -18px 30px rgba(var(--k1),.08);animation:bScan 8s ease-in-out infinite}
+@keyframes bScan{0%{transform:translateY(12vh);opacity:0}12%{opacity:.55}88%{opacity:.55}100%{transform:translateY(88vh);opacity:0}}
+.bootTop{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));left:28px;right:28px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.bh{font-size:10.5px;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:rgb(var(--k27));text-shadow:0 0 6px rgba(var(--k1),.7)}
+.bh .big{font-size:clamp(22px,6.4vw,30px);font-weight:500;letter-spacing:.06em;color:rgb(var(--k12));text-shadow:0 0 6px rgba(var(--k2),.8),0 0 16px rgba(var(--k1),.7)}
+.bh.l{padding-left:9px;border-left:2px solid rgba(var(--k1),.7);text-align:left}
+.bh.r{padding-right:9px;border-right:2px solid rgba(var(--k1),.7);text-align:right;max-width:52%}
+.bootHi{font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:rgb(var(--k27));min-height:1.2em}
+.bootLow{display:grid;width:min(86vw,360px);min-height:150px;margin-top:4px}
+.bootLow>*{grid-area:1/1}
+#bootInfo{display:flex;flex-direction:column;gap:10px;transition:opacity .45s ease,transform .45s ease}
+body[data-boot=starting] #bootInfo{opacity:0;transform:translateY(8px);pointer-events:none}
+.bChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bChips div{padding:8px 4px 7px;border:1px solid rgba(var(--k1),.28);border-radius:10px;background:rgba(var(--k21),.35);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--k24))}
+.bChips b{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:none;color:rgb(var(--k12));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bChips b::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.bChips .warn b::before{background:#ffb24d;box-shadow:0 0 6px #ffb24d}
+.bCard{padding:10px 14px;border:1px solid rgba(var(--k1),.28);border-left:3px solid var(--c);border-radius:10px;background:rgba(var(--k21),.35);text-align:left;font-size:13.5px;line-height:1.45;color:rgb(var(--k12))}
+.bCard small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.bCard div+small{margin-top:8px}
+#bootLog{justify-self:center}
+@media(max-height:720px){.bootIn{gap:8px}.bootTop{top:calc(20px + env(safe-area-inset-top,0px))}.bootLow{min-height:132px}.bCard{font-size:12.5px;padding:8px 12px}}
 .bootTitle{font-size:clamp(28px,8vw,42px);font-weight:600;letter-spacing:.14em;color:rgb(var(--k12));
   text-shadow:0 0 4px rgba(var(--k2),.9),0 0 14px rgba(var(--k1),.95),0 0 34px rgba(var(--k1),.6)}
 .bootSub{color:rgb(var(--k24));font-size:12px;letter-spacing:.32em;text-transform:uppercase}
-#bootBtn{width:min(60vw,240px);aspect-ratio:1;margin:18px 0 6px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--c);
+#bootBtn{width:min(58vw,236px,29vh);aspect-ratio:1;margin:12px 0 4px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--c);
   filter:drop-shadow(0 0 6px rgba(var(--k1),.65));transition:transform .25s ease,filter .6s ease}
 #bootBtn:active{transform:scale(.97)}
 #bootBtn svg{width:100%;height:100%;display:block;overflow:visible}
@@ -285,7 +324,7 @@ body.building .wrap{transition:none}
 #coreG,#haloC,.sweep{transition:opacity .7s ease}
 body.coreOff #coreG,body.coreOff #haloC,body.coreOff .sweep{opacity:0}
 .streak{transform-origin:50% 50%}
-body.lineIn .streak{animation:streakIn .75s cubic-bezier(.2,.7,.2,1) both}
+body.lineIn .streak{animation:streakIn 1.15s cubic-bezier(.2,.7,.2,1) both}
 @keyframes streakIn{0%{transform:scaleX(0);opacity:0}25%{opacity:1}100%{transform:scaleX(1);opacity:1}}
 .hl{display:flex;align-items:center;gap:12px}
 .hudRow{position:relative;z-index:2;width:min(92vw,560px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:calc(8px - clamp(10px,2.4vh,28px));pointer-events:none}
@@ -457,12 +496,20 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
 </div>
 
 <div id="boot" role="dialog" aria-modal="true" aria-label="Avvio di Jarvis">
+  <div class="bFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="bScan" aria-hidden="true"></div>
+  <div class="bootTop" aria-hidden="true">
+    <div class="bh l"><div class="big" id="bTime">--:--</div><div id="bDate"></div></div>
+    <div class="bh r" id="bWxBox"><div class="big" id="bTemp"></div><div id="bWx"></div></div>
+  </div>
   <div class="bootIn">
+    <div class="bootHi" id="bootHi"></div>
     <div class="bootTitle">J.A.R.V.I.S.</div>
     <div class="bootSub" id="bootSub">Sistema in standby</div>
     <button id="bootBtn" type="button" aria-label="Avvia Jarvis">
       <svg viewBox="-100 -100 200 200" aria-hidden="true">
-        <defs><radialGradient id="bcore" cx="50%" cy="42%" r="60%"><stop offset="0" style="stop-color:rgb(var(--k35))"/><stop offset=".55" style="stop-color:rgb(var(--k36))"/><stop offset="1" style="stop-color:rgb(var(--k37))"/></radialGradient></defs>
+        <defs><path id="bArc" d="M-110 0A110 110 0 1 1 110 0A110 110 0 1 1 -110 0"/><radialGradient id="bcore" cx="50%" cy="42%" r="60%"><stop offset="0" style="stop-color:rgb(var(--k35))"/><stop offset=".55" style="stop-color:rgb(var(--k36))"/><stop offset="1" style="stop-color:rgb(var(--k37))"/></radialGradient></defs>
+        <g class="b b0"><text font-size="6.2" letter-spacing="2.6" style="fill:rgb(var(--k27))" opacity=".75"><textPath href="#bArc">NUCLEO · MEMORIA · VOCE · CERVELLO · RETE · SISTEMA PERSONALE · NUCLEO · MEMORIA · VOCE ·</textPath></text><circle r="104" fill="none" stroke="currentColor" stroke-width=".5" opacity=".3" pathLength="360" stroke-dasharray="1 5"/></g>
         <g class="b b1" fill="none" stroke="currentColor"><circle r="95" stroke-width="3.5" pathLength="360" stroke-dasharray=".3 2.7" opacity=".5"/><circle r="98.5" stroke-width=".6" opacity=".35"/></g>
         <g class="b b2" fill="none" stroke="currentColor"><circle r="84" stroke-width="14" pathLength="360" stroke-dasharray="50 12 8 40 70 18 4 158" opacity=".14"/><circle r="84" stroke-width="7" pathLength="360" stroke-dasharray="50 12 8 40 70 18 4 158" opacity=".95"/></g>
         <g class="b b3" fill="none" stroke="currentColor"><circle r="72" stroke-width="6" pathLength="360" stroke-dasharray=".4 1.6" opacity=".55"/></g>
@@ -477,7 +524,13 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       </svg>
     </button>
     <div class="bootHint" id="bootHint">Tocca per avviare</div>
-    <div id="bootLog" aria-live="polite"></div>
+    <div class="bootLow">
+      <div id="bootInfo">
+        <div class="bChips" id="bChips"></div>
+        <div class="bCard" id="bCard" hidden></div>
+      </div>
+      <div id="bootLog" aria-live="polite"></div>
+    </div>
   </div>
 </div>
 
@@ -510,7 +563,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
         <button class="tile" type="button" data-go="guida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20M9.8 8.3a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5M12 14.6h.01"/></svg><span>Cosa posso dire</span><small data-sub="guida"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.1</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.2</p>
     </section>
 
     <section class="pg" data-pg="profilo">
@@ -561,7 +614,10 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <label class="chk" for="sCont"><input id="sCont" type="checkbox"> Conversazione continua: dopo la risposta, Jarvis torna ad ascoltarti</label>
       <label class="chk" for="sLive"><input id="sLive" type="checkbox"> Scrivi le mie parole mentre parlo (riconoscimento vocale dell'iPhone)</label>
       <p class="note" style="margin:0 0 6px 32px">Attenzione: con questa spunta l'iPhone fa un piccolo suono ogni volta che il microfono si apre e si chiude, e una pagina web non può toglierlo. Senza spunta Jarvis ti ascolta in silenzio: le tue parole compaiono quando hai finito di parlare.</p>
-      <label class="chk" for="sSounds"><input id="sSounds" type="checkbox"> Suoni di Jarvis</label>
+      <label class="chk" for="sSounds"><input id="sSounds" type="checkbox"> Suoni di Jarvis (accensione, spegnimento)</label>
+      <label>Suono quando si apre il microfono</label>
+      <div class="opts c4" data-set="micSnd"><button type="button" data-val="nessuno">Nessuno</button><button type="button" data-val="morbido">Morbido</button><button type="button" data-val="jarvis">Jarvis</button><button type="button" data-val="classico">Classico</button></div>
+      <p class="note">Tocca un suono per sentirlo. Lo senti ogni volta che Jarvis comincia ad ascoltarti.</p>
       <label for="sAuto">Spegnimento automatico quando non lo usi</label>
       <select id="sAuto"><option value="0">Mai</option><option value="2">Dopo 2 minuti</option><option value="5">Dopo 5 minuti</option><option value="10">Dopo 10 minuti</option><option value="30">Dopo 30 minuti</option></select>
     </section>
@@ -685,7 +741,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:false, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese'};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:false, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese', micSnd:'morbido'};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -785,7 +841,7 @@ const animK = () => ({vivaci:1.8, leggere:0})[S.anim] ?? 1;
 const SWEEP_V = {idle:60, listening:120, thinking:277, speaking:72, error:40};
 let sweepA = 0, sweepV = 60, bcPh = 0, bcV = 2.24;
 const sweepEl = document.querySelector('.wrap .sweep'), bootEl = $('boot'), bcEl = document.querySelector('#bootBtn .bc');
-const bootRings = [['b1', 7.83, 72], ['b2', 20, 257], ['b3', -13.85, -164], ['b4', -32.7, -400]].map(([c, slow, fast]) => ({el:document.querySelector('#bootBtn .' + c), slow, fast, v:slow, a:Math.random() * 360}));
+const bootRings = [['b0', -4.5, -30], ['b1', 7.83, 72], ['b2', 20, 257], ['b3', -13.85, -164], ['b4', -32.7, -400]].map(([c, slow, fast]) => ({el:document.querySelector('#bootBtn .' + c), slow, fast, v:slow, a:Math.random() * 360}));
 let ctx = null, outAn = null, micAn = null, browserVoice = false;
 const fbuf = new Uint8Array(128);
 
@@ -1005,9 +1061,11 @@ async function listen(){
     proc = ctx.createScriptProcessor(4096, 1, 1);
     sink = ctx.createGain(); sink.gain.value = 0;
     pcm = []; pcmRate = ctx.sampleRate;
-    proc.onaudioprocess = e => { if(recording) pcm.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+    proc.onaudioprocess = e => { if(recording && performance.now() >= vad.t0) pcm.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
     micSrc.connect(proc); proc.connect(sink); sink.connect(ctx.destination);
-    vad = {t0:performance.now(), floor:0, n:0, spoke:false, lastVoice:0, cancel:false, manual:false};
+    const snd = (S.micSnd || 'morbido') !== 'nessuno';
+    if(snd) sfx('mic');
+    vad = {t0:performance.now() + (snd ? 300 : 0), floor:0, n:0, spoke:false, lastVoice:0, cancel:false, manual:false};
     recording = true;
     setState('listening');
   }catch(e){ recording = false; releaseMic(); setAudioSession('playback'); fail(e); }
@@ -1019,6 +1077,7 @@ function vadTick(now){
   let s = 0; for(let i = 0; i < tbuf.length; i++) s += tbuf[i] * tbuf[i];
   const rms = Math.sqrt(s / tbuf.length);
   const el = now - vad.t0;
+  if(el < 0) return 0;
   if(el < 300){ vad.floor = (vad.floor * vad.n + rms) / (++vad.n); return Math.min(1, rms * 8); }
   const th = Math.min(.06, Math.max(.012, vad.floor * 2.5));
   if(rms > th){ vad.spoke = true; vad.lastVoice = now; }
@@ -2157,7 +2216,9 @@ $('menuBtn').onclick = () => openSettings(false);
 document.querySelectorAll('#settings [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 $('mBack').onclick = () => go('home', true);
 document.querySelectorAll('#settings .opts[data-set] button').forEach(b => b.onclick = () => {
-  const k = b.closest('.opts').dataset.set; if(S[k] === b.dataset.val) return;
+  const k = b.closest('.opts').dataset.set;
+  if(k === 'micSnd'){ S.micSnd = b.dataset.val; store.set('jarvis.settings', S); paintOpts(); unlock().then(() => sfx('mic')); return; }
+  if(S[k] === b.dataset.val) return;
   S[k] = b.dataset.val; store.set('jarvis.settings', S);
   jarvisLook(S); paintOpts(); renderHome(); sfx('tap'); requestAnimationFrame(centerGlow);
 });
@@ -2233,7 +2294,8 @@ $('testBtn').onclick = async () => {
 
 /* ---------- Suoni di Jarvis (creati al momento, nessun file) ---------- */
 function sfx(kind){
-  if((!S.sounds && kind !== 'alarm') || !ctx) return;
+  if((!S.sounds && kind !== 'alarm' && kind !== 'mic') || !ctx) return;
+  if(kind === 'mic'){ kind = 'mic-' + (S.micSnd || 'morbido'); if(kind === 'mic-nessuno') return; }
   try{
     if(kind === 'alarm'){ setAudioSession('playback'); if(ctx.state !== 'running') ctx.resume().catch(() => {}); }
     const t = ctx.currentTime + (ctx.state === 'running' ? 0 : .15);
@@ -2258,6 +2320,9 @@ function sfx(kind){
     else if(kind === 'listen'){ tone(988, 988, 0, .07, .06); tone(1480, 1480, .085, .1, .06); }
     else if(kind === 'done'){ tone(1318, 880, 0, .13, .05); }
     else if(kind === 'tap'){ tone(2200, 1800, 0, .05, .03, 'triangle'); }
+    else if(kind === 'mic-morbido'){ tone(620, 980, 0, .16, .085); tone(1240, 1960, .02, .14, .025); }
+    else if(kind === 'mic-jarvis'){ air(0, .2, 900, 4200, .045); tone(1318, 1318, .04, .09, .05); tone(1976, 1976, .12, .13, .045, 'triangle'); }
+    else if(kind === 'mic-classico'){ tone(988, 988, 0, .07, .06); tone(1480, 1480, .085, .1, .06); }
     else if(kind === 'alarm'){ for(let i = 0; i < 3; i++){ tone(1568, 1568, i * .6, .17, .16); tone(2093, 2093, i * .6 + .19, .24, .16); } }
   }catch(e){}
 }
@@ -2273,14 +2338,16 @@ function wxText(){
 }
 function showClock(){
   const d = new Date();
-  $('hudTime').textContent = d.toLocaleTimeString('it-CH', {hour:'2-digit', minute:'2-digit'});
-  $('hudDate').textContent = d.toLocaleDateString('it-CH', {weekday:'short', day:'numeric', month:'short'}).replace(/\./g, '');
+  $('hudTime').textContent = $('bTime').textContent = d.toLocaleTimeString('it-CH', {hour:'2-digit', minute:'2-digit'});
+  $('hudDate').textContent = $('bDate').textContent = d.toLocaleDateString('it-CH', {weekday:'short', day:'numeric', month:'short'}).replace(/\./g, '');
 }
 function showWx(){
   const w = wxFresh();
   $('hudTemp').textContent = w ? w.t + '°' : '';
   $('hudWx').textContent = w ? WMO(w.code) + (w.place ? ' · ' + w.place : '') : '';
   $('hudTemp').parentNode.style.display = w ? '' : 'none';
+  $('bTemp').textContent = w ? w.t + '°' : ''; $('bWx').textContent = w ? WMO(w.code) + (w.place ? ' · ' + w.place : '') : '';
+  $('bWxBox').style.display = w ? '' : 'none';
 }
 async function getPlace(){
   const city = (S.city || '').trim(), c = store.get('jarvis.place', null);
@@ -2315,7 +2382,32 @@ async function loadWeather(force){
   }catch(e){}
   wxBusy = false; showWx();
 }
-showClock(); showWx();
+/* schermata di avvio: saluto, stato dei sistemi, prossimo giorno di scuola, note */
+function bootInfo(){
+  const hi = {morning:'Buongiorno', afternoon:'Buon pomeriggio', evening:'Buonasera'}[dayPart()], n = who();
+  $('bootHi').textContent = (isBday() ? 'Buon compleanno' : hi) + (n ? ', ' + n : '');
+  const brain = gkeys().length ? 'Groq' + (keys().length ? ' + Gemini' : '') : keys().length ? 'Gemini' : 'da collegare';
+  const chips = [['Cervello', brain, !!(gkeys().length || keys().length)], ['Voce', S.mute ? 'silenziosa' : S.fish ? 'Fish Audio' : 'telefono', true], ['Memoria', mem.length + (mem.length === 1 ? ' ricordo' : ' ricordi'), true]];
+  const box = $('bChips'); box.textContent = '';
+  for(const [k, v, ok] of chips){ const d = el('div', ok ? null : 'warn', k); d.appendChild(el('b', null, v)); box.appendChild(d); }
+  const card = $('bCard'); card.textContent = '';
+  const wk = weekDays(), now = new Date(), today = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+  let d = -1;
+  for(let i = 0; i <= 7; i++){ const x = (today + i) % 7; if(wk[x] && wk[x].length && (i || mins < dayEnd(wk[x]))){ d = x; break; } }
+  if(d >= 0){
+    const off = (d - today + 7) % 7, L = wk[d];
+    card.appendChild(el('small', null, (off === 0 ? 'Oggi' : off === 1 ? 'Domani, ' + GIORNI[d] : GIORNI[d]) + ' · ' + L.length + (L.length === 1 ? ' lezione' : ' lezioni')));
+    card.appendChild(el('div', null, 'Si comincia: ' + L[0].replace(/\s+/g, ' ').slice(0, 60)));
+  }
+  const nl = Object.keys(lists), nn = notes.length;
+  if(nl.length || nn){
+    card.appendChild(el('small', null, 'Note e liste'));
+    card.appendChild(el('div', null, [nn ? nn + (nn === 1 ? ' nota' : ' note') : '', ...nl.slice(0, 2).map(k => k + ' (' + lists[k].length + ')')].filter(Boolean).join(' · ')));
+  }
+  card.hidden = !card.children.length;
+}
+showClock(); showWx(); bootInfo();
+if(S.city || store.get('jarvis.place', null)) loadWeather();
 setInterval(showClock, 10000);
 setInterval(() => { if(document.body.dataset.boot === 'on') loadWeather(); }, 10 * 60e3);
 
@@ -2388,6 +2480,7 @@ function animate(ms, fn){
 }
 function spark(kind){ const e = $('spark'); e.className = ''; void e.offsetWidth; e.className = kind; }
 function showStandby(){
+  bootInfo();
   bootBox.style.display = ''; bootBox.classList.add('gone');
   $('bootLog').textContent = ''; $('bootSub').textContent = 'Sistema in standby';
   requestAnimationFrame(() => requestAnimationFrame(() => bootBox.classList.remove('gone')));
@@ -2427,11 +2520,12 @@ async function boot(){
     'Cervello: ' + ([gkeys().length ? 'Groq' : '', keys().length ? 'Gemini' : ''].filter(Boolean).join(' + ') || 'manca la chiave'),
     'Tutti i sistemi sono operativi'
   ];
-  for(let i = 0; i < steps.length; i++){ await delay(i ? 240 : 180); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); }
+  const prog = el('p', 'bProg'), pi = el('i'); prog.appendChild(pi); out.appendChild(prog);
+  for(let i = 0; i < steps.length; i++){ await delay(i ? 430 : 380); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); pi.style.width = ((i + 1) / steps.length * 100) + '%'; }
   $('bootSub').textContent = 'Online';
-  await delay(350);
+  await delay(700);
   bootBox.classList.add('gone');                       /* resta solo il nero */
-  await delay(650);
+  await delay(850);
   bootBox.style.display = 'none';
   /* 1) la linea di Jarvis passa in mezzo */
   const rings = $('ringsAll'); buildArc(0); rings.setAttribute('mask', 'url(#buildMask)');
@@ -2439,15 +2533,17 @@ async function boot(){
   document.body.classList.remove('pd2');
   document.body.classList.add('lineIn'); spark('on'); sfx('on');
   target = 6; mult = 6;
-  await delay(500);
+  await delay(900);
   /* 2) dalla linea si crea il cerchio, mentre il blu si allarga */
   document.body.classList.remove('pd3');
-  await animate(1400, k => buildArc(90 * k));
+  await animate(2100, k => buildArc(90 * k));
   rings.removeAttribute('mask');
   document.body.classList.remove('coreOff');           /* si accende il nucleo */
-  await delay(500);
-  /* 3) poi il resto */
+  await delay(700);
+  /* 3) poi il resto, un pezzo alla volta */
+  document.body.classList.add('revealing');
   document.body.classList.remove('pd1', 'building', 'lineIn');
+  setTimeout(() => document.body.classList.remove('revealing'), 3200);
   document.body.dataset.boot = 'on'; setState('idle'); updPwr(); greet();
   powering = false; lastAct = Date.now();
   if(!keys().length && !gkeys().length){ openSettings(true); return; }
