@@ -233,7 +233,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 1.6</p>
+    <p class="note">Versione 1.7</p>
   </form>
 </dialog>
 
@@ -702,7 +702,7 @@ async function readSSE(r, onText, info){
   buf.split('\n').forEach(take);
   return out;
 }
-function sysPrompt(){
+function sysPrompt(mode){
   const now = new Date().toLocaleString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
   const list = mem.length ? mem.map(m => '- ' + m).join('\n') : '(vuota: non sai ancora nulla di chi ti parla)';
   const en = S.lang === 'en';
@@ -724,15 +724,22 @@ COME USI LA MEMORIA
 - Non salvare cose banali, passeggere o già presenti nell'elenco.
 - Quando ti chiede di ricordare o dimenticare qualcosa, confermalo brevemente a voce.
 
-FORMATO DELLA RISPOSTA (obbligatorio: usa questi marcatori esattamente così e in quest'ordine, cominciando sempre da [VOCE])
+${mode === 'ask' ? `INFORMAZIONI AGGIORNATE
+- In questa risposta non puoi consultare internet. Se per rispondere bene ti servono informazioni aggiornate o che cambiano nel tempo e che non conosci con certezza (meteo, notizie, risultati sportivi, orari, prezzi, eventi recenti, negozi e locali aperti), non rispondere: scrivi solo [CERCA] seguito da ciò che cercheresti su Google, e nient'altro. Riceverai subito i risultati.
+- Per tutto il resto (conversazione, consigli, testi, spiegazioni, ciò che sai già, data e ora di oggi) rispondi subito, senza [CERCA].
+
+` : mode === 'search' ? `INFORMAZIONI AGGIORNATE
+- Usa la ricerca Google per rispondere con informazioni aggiornate e precise.
+
+` : ''}FORMATO DELLA RISPOSTA (obbligatorio: usa questi marcatori esattamente così e in quest'ordine, cominciando sempre da [VOCE]${mode === 'ask' ? ', tranne quando scrivi solo [CERCA]' : ''})
 [VOCE] Ciò che dirai ad alta voce${en ? ', sempre in inglese' : ''}: al massimo due o tre frasi brevi e naturali, come in una conversazione. Niente elenchi, emoji, simboli, link o formattazione.${en && S.trad ? "\n[ITALIANO] La traduzione italiana fedele e naturale di ciò che hai scritto in [VOCE]." : ''}
 [TESTO] Solo se serve un contenuto da leggere o copiare (testi, email, elenchi, piani): scrivilo qui per intero, ben ordinato, senza simboli di formattazione come asterischi o cancelletti. In quel caso, in [VOCE] di' in breve che l'hai preparato sullo schermo. Se non serve, ometti [TESTO].${en ? ' Scrivi [TESTO] nella lingua che ti viene chiesta; se non viene specificata, in italiano.' : ''}
 [SENTITO] Solo se ricevi un messaggio vocale: trascrivi fedelmente ciò che ti è stato detto. Se il messaggio è scritto, ometti questa riga.
 [RICORDA] Solo quando c'è qualcosa da memorizzare, una riga per fatto, sempre in italiano.
 [DIMENTICA] Solo quando c'è un ricordo da togliere.
-Se l'audio è vuoto o non si capisce o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
+Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
 }
-const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA';
+const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA';
 function parse(raw){
   raw = String(raw || '');
   const o = {heard:'', voice:'', trad:'', text:'', remember:[], forget:[]};
@@ -746,6 +753,7 @@ function parse(raw){
     else if(t === 'VOCE') o.voice = v;
     else if(t === 'ITALIANO') o.trad = v;
     else if(t === 'TESTO') o.text = v;
+    else if(t === 'CERCA') o.search = v;
     else (t === 'RICORDA' ? o.remember : o.forget).push(...v.split('\n').map(x => x.replace(/^[-•*\s]+/, '').trim()).filter(Boolean));
   }
   if(!any) o.voice = raw.trim();
@@ -768,19 +776,19 @@ function applyMemory(p){
   if(ch){ store.set('jarvis.memory', mem); greet(); }
 }
 let lastRun = {};
-async function gemini(parts, onText){
+async function gemini(parts, onText, mode){
   const ks = keys();
   if(!ks.length){ openSettings(); throw new Error('Manca la chiave Gemini: inseriscila nelle impostazioni.'); }
   const models = await modelList();
   const base = {
-    system_instruction:{parts:[{text:sysPrompt()}]},
+    system_instruction:{parts:[{text:sysPrompt(mode)}]},
     contents:[...hist.slice(-24).map(h => ({role:h.role, parts:[{text:h.text}]})), {role:'user', parts}]
   };
   let first = null, other = null, tried = 0;
   const bad = new Set();
   for(const model of models){
     const seq = thinkSeq(model); let ti = 0;
-    let srch = !!S.search && !(noSearch[model] > Date.now()), dropped = false;
+    let srch = mode === 'search' && !(noSearch[model] > Date.now()), dropped = false;
     for(let ki = 0; ki < ks.length; ki++){
       const idx = (activeKey + ki) % ks.length, k = ks[idx];
       if(bad.has(k) || isSpent(k, model)) continue;
@@ -820,7 +828,7 @@ async function gemini(parts, onText){
 
 /* ---------- Un turno di conversazione ---------- */
 let busy = false;
-const ANYTAG = /\[(?:SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA)\]/i;
+const ANYTAG = /\[(?:SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA)\]/i;
 function voicePart(raw){
   const m = raw.match(/\[VOCE\]/i); if(!m) return null;
   const after = raw.slice(m.index + m[0].length), k = after.indexOf('[');
@@ -856,8 +864,18 @@ async function turn(parts, typed, bubble){
     if(k > 0) queued += k;
   };
   try{
-    const raw = await gemini(parts, r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); });
+    const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
+    let raw = await gemini(parts, onT, S.search ? 'ask' : null), searched = false;
+    if(S.search && !voicePart(raw) && /\[CERCA\]/i.test(raw)){
+      /* serve un'informazione aggiornata: Jarvis avvisa e cerca su Google */
+      searched = true;
+      if(!sp.stopped) sp.add(S.lang === 'en' ? 'One moment, let me check.' : 'Un attimo, controllo.');
+      if(state === 'thinking') setState('thinking', 'Cerco su Google…');
+      queued = 0;
+      raw = await gemini(parts, onT, 'search');
+    }
     const tAll = performance.now(), run = lastRun;
+    if(searched) run.searched = true;
     if(!sp.stopped) feed(raw, true);
     sp.end();
     const p = parse(raw);
