@@ -74,7 +74,7 @@ body[data-state=error] #status{color:var(--err);text-shadow:none;font-size:15px}
 .doc{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#03131d;font-size:15px;line-height:1.55}
 .copy{margin-top:8px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--c);cursor:pointer;font-size:14px}
 .copy:hover{background:var(--soft)}
-.e{align-self:center;color:var(--err);font-size:14px;text-align:center;max-width:90%}
+.e{align-self:center;color:var(--err);font-size:14px;text-align:center;max-width:90%;white-space:pre-line}
 .n{align-self:center;color:var(--dim);font-size:14px;text-align:center;max-width:90%}
 .n.k{color:var(--c)}
 .empty{margin:auto;text-align:center;color:var(--dim);max-width:420px}
@@ -228,7 +228,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 1.3</p>
+    <p class="note">Versione 1.4</p>
   </form>
 </dialog>
 
@@ -378,6 +378,7 @@ function play(blob){
     const end = () => { if(done) return; done = true; stopPlayback = null; au.pause(); URL.revokeObjectURL(url); res(); };
     stopPlayback = end;
     au.onended = end; au.onerror = end;
+    setAudioSession('playback');
     au.src = url; browserVoice = false; setState('speaking');
     au.play().catch(e => { addNote('Il browser ha bloccato l\'audio: tocca il cerchio una volta e riprova.', true); end(); });
   });
@@ -428,40 +429,41 @@ async function speak(text){
 }
 
 /* ---------- Microfono ---------- */
-let stream = null, rec = null, chunks = [], micSrc = null, vad = null, releaseT = null;
+/* La voce viene presa direttamente dal microfono come audio grezzo (PCM) e trasformata in WAV:
+   niente MediaRecorder e niente decodifica, che su iPhone a volte falliva ("Decoding failed"). */
+let stream = null, micSrc = null, proc = null, sink = null, pcm = [], pcmRate = 48000, recording = false, vad = null;
+function setAudioSession(t){ try{ if(navigator.audioSession) navigator.audioSession.type = t; }catch(e){} }
 async function getMic(){
-  clearTimeout(releaseT);
   if(stream && stream.active) return stream;
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Questo browser non permette di usare il microfono qui. Apri Jarvis con Chrome.');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Questo browser non permette di usare il microfono qui.');
   try{ stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}}); }
-  catch(e){ throw new Error('Non posso usare il microfono: consenti l\'accesso nella barra degli indirizzi e riprova.'); }
+  catch(e){ throw new Error('Non posso usare il microfono: consenti l\'accesso al microfono e riprova.'); }
   return stream;
 }
-function releaseMicLater(){
-  clearTimeout(releaseT);
-  releaseT = setTimeout(() => { if(state !== 'listening' && stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }, 45000);
-}
+function releaseMic(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 async function listen(){
   stopSpeaking();
   try{
     await unlock();
+    setAudioSession('play-and-record');
     const st = await getMic();
+    if(ctx.state !== 'running') await ctx.resume();
     micSrc = ctx.createMediaStreamSource(st);
     micAn = ctx.createAnalyser(); micAn.fftSize = 1024; micAn.smoothingTimeConstant = .5;
     micSrc.connect(micAn);
-    const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
-    rec = new MediaRecorder(st, mime ? {mimeType:mime} : undefined);
-    chunks = [];
-    rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
-    rec.onstop = onRecStop;
+    proc = ctx.createScriptProcessor(4096, 1, 1);
+    sink = ctx.createGain(); sink.gain.value = 0;
+    pcm = []; pcmRate = ctx.sampleRate;
+    proc.onaudioprocess = e => { if(recording) pcm.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+    micSrc.connect(proc); proc.connect(sink); sink.connect(ctx.destination);
     vad = {t0:performance.now(), floor:0, n:0, spoke:false, lastVoice:0, cancel:false, manual:false};
-    rec.start(250);
+    recording = true;
     setState('listening');
-  }catch(e){ fail(e); }
+  }catch(e){ recording = false; releaseMic(); setAudioSession('playback'); fail(e); }
 }
 const tbuf = new Float32Array(1024);
 function vadTick(now){
-  if(!vad || !rec || rec.state !== 'recording') return 0;
+  if(!vad || !recording || !micAn) return 0;
   micAn.getFloatTimeDomainData(tbuf);
   let s = 0; for(let i = 0; i < tbuf.length; i++) s += tbuf[i] * tbuf[i];
   const rms = Math.sqrt(s / tbuf.length);
@@ -475,36 +477,41 @@ function vadTick(now){
   return Math.min(1, rms * 8);
 }
 function stopListening(manual, cancel){
-  if(!rec || rec.state !== 'recording') return;
+  if(!recording) return;
+  recording = false;
   vad.manual = !!manual; vad.cancel = !!cancel; vad.dur = performance.now() - vad.t0;
-  rec.stop();
+  finishRecording();
 }
-async function onRecStop(){
-  try{ micSrc && micSrc.disconnect(); }catch(e){}
-  micAn = null; releaseMicLater();
-  const v = vad;
+async function finishRecording(){
+  try{ micSrc && micSrc.disconnect(); proc && proc.disconnect(); sink && sink.disconnect(); }catch(e){}
+  if(proc) proc.onaudioprocess = null;
+  micAn = null; releaseMic(); setAudioSession('playback');
+  const v = vad, chunksPcm = pcm; pcm = [];
   if(v.cancel){ setState('idle'); return; }
   if(!v.spoke && !(v.manual && v.dur > 700)){ setState('idle', 'Non ho sentito nulla. Tocca per parlare.'); return; }
   setState('thinking');
   try{
-    const blob = new Blob(chunks, {type:(rec && rec.mimeType) || 'audio/webm'});
-    const wav = await toWav16k(blob);
+    const wav = pcmToWav16k(chunksPcm, pcmRate);
+    if(!wav) throw new Error('Non ho ricevuto audio dal microfono. Riprova.');
     const data = await toB64(wav);
     await turn([{inline_data:{mime_type:'audio/wav', data}}, {text:'(Messaggio vocale)'}], null);
   }catch(e){ fail(e); }
 }
-async function toWav16k(blob){
-  const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
-  const sr = 16000, len = Math.max(1, Math.ceil(audio.duration * sr));
-  const off = new OfflineAudioContext(1, len, sr);
-  const src = off.createBufferSource(); src.buffer = audio; src.connect(off.destination); src.start();
-  const d = (await off.startRendering()).getChannelData(0);
-  const ab = new ArrayBuffer(44 + d.length * 2), v = new DataView(ab);
-  const w = (o, s) => { for(let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-  w(0,'RIFF'); v.setUint32(4, 36 + d.length * 2, true); w(8,'WAVE'); w(12,'fmt ');
+function pcmToWav16k(chunks, rate){
+  let n = 0; for(const c of chunks) n += c.length;
+  if(n < rate * .3) return null;
+  const src = new Float32Array(n); let o = 0; for(const c of chunks){ src.set(c, o); o += c.length; }
+  const sr = 16000, ratio = rate / sr, len = Math.floor(n / ratio), d = new Float32Array(len);
+  for(let i = 0; i < len; i++){
+    const a = Math.floor(i * ratio), b = Math.max(a + 1, Math.min(n, Math.floor((i + 1) * ratio)));
+    let sum = 0; for(let j = a; j < b; j++) sum += src[j]; d[i] = sum / (b - a);
+  }
+  const ab = new ArrayBuffer(44 + len * 2), v = new DataView(ab);
+  const w = (p, t) => { for(let i = 0; i < t.length; i++) v.setUint8(p + i, t.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + len * 2, true); w(8,'WAVE'); w(12,'fmt ');
   v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
-  w(36,'data'); v.setUint32(40, d.length * 2, true);
-  for(let i = 0; i < d.length; i++){ const s = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+  w(36,'data'); v.setUint32(40, len * 2, true);
+  for(let i = 0; i < len; i++){ const x = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
   return new Blob([ab], {type:'audio/wav'});
 }
 function toB64(b){
@@ -529,19 +536,23 @@ async function listModels(key){
   return (JSON.parse(t).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
 }
 function rankModels(names){
-  return names.map(n => {
-    const m = n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?(-preview(?:-[\d-]+)?)?$/);
-    return m ? {n, s:parseFloat(m[1]) * 10 + (m[3] ? 0 : 6) - (m[2] ? 100 : 0)} : null;
+  const set = new Set(names);
+  const out = names.map(n => {
+    const m = n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?(-preview(?:-[\d-]+)?|-(\d{3}))?$/);
+    if(!m || (m[4] && set.has(n.replace(/-\d{3}$/, '')))) return null;
+    return {n, s:parseFloat(m[1]) * 10 + (m[3] && !m[4] ? 0 : 6) - (m[2] ? 100 : 0)};
   }).filter(Boolean).sort((a, b) => b.s - a.s).map(x => x.n);
+  for(const a of ['gemini-flash-latest', 'gemini-flash-lite-latest']) if(set.has(a)) out.push(a);
+  return out;
 }
 async function modelList(){
   if(S.model && S.model !== 'auto') return [S.model];
-  const c = store.get('jarvis.models', null);
+  const c = store.get('jarvis.models2', null);
   if(c && c.list && c.list.length && Date.now() - c.t < 864e5) return c.list;
   let list = null;
   for(const k of keys()){ try{ list = rankModels(await listModels(k)); if(list.length) break; }catch(e){} }
   if(!list || !list.length) return ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
-  store.set('jarvis.models', {list, t:Date.now()});
+  store.set('jarvis.models2', {list, t:Date.now()});
   return list;
 }
 /* Google conta le richieste gratuite per chiave e per modello: ci ricordiamo quali sono esauriti e fino a quando */
@@ -555,10 +566,10 @@ function quotaInfo(body){
   const qf = det.find(d => /QuotaFailure/.test(d['@type'] || '')), ri = det.find(d => /RetryInfo/.test(d['@type'] || ''));
   const v = (qf && qf.violations && qf.violations[0]) || {}, id = v.quotaId || '', msg = e.message || '';
   const lim = v.quotaValue != null ? String(v.quotaValue) : ((msg.match(/limit:\s*(\d+)/) || [])[1] || '');
-  return {daily:/PerDay/i.test(id) || lim === '0', minute:/PerMinute/i.test(id), limit:lim, retry:ri ? parseFloat(ri.retryDelay) || 0 : 0, search:/search|ground/i.test(msg)};
+  return {daily:/PerDay/i.test(id) || lim === '0', minute:/PerMinute/i.test(id), limit:lim, retry:ri ? parseFloat(ri.retryDelay) || 0 : 0, search:/search|ground/i.test(msg), msg};
 }
 function markSpent(k, m, q){
-  spent[spentKey(k, m)] = q.daily ? nextReset() : Date.now() + Math.max(10, q.retry || 60) * 1000;
+  spent[spentKey(k, m)] = q.daily ? nextReset() : Date.now() + Math.max(10, q.retry || 30) * 1000;
   store.set('jarvis.spent', spent);
 }
 function quotaText(q){
@@ -566,15 +577,23 @@ function quotaText(q){
   if(q.limit === '0') return q.model + ' non è incluso nel piano gratuito';
   return q.model + ': ' + (q.daily ? 'limite giornaliero' : q.minute ? 'limite al minuto' : 'limite') + (q.limit ? ' di ' + q.limit + ' richieste' : '') + ' raggiunto';
 }
-function waitMsg(ks, models, q){
+function googleLine(q){
+  if(!q || !q.msg) return '';
+  const lines = q.msg.split('\n').map(l => l.replace(/^\*\s*/, '').trim()).filter(Boolean);
+  const l = lines.find(x => /quota exceeded for metric|overloaded|exhausted|unavailable/i.test(x)) || lines[0] || '';
+  return l.replace(/\s*For more information.*$/i, '').slice(0, 220);
+}
+function waitMsg(ks, models, q, tried){
   let soon = Infinity;
   for(const k of ks) for(const m of models){ const t = spent[spentKey(k, m)]; if(t && t > Date.now()) soon = Math.min(soon, t); }
   const det = q ? ' (' + quotaText(q) + ')' : '';
-  if(soon === Infinity) return 'Gemini ha rifiutato la richiesta per troppe richieste' + det + '.';
+  const g = googleLine(q), extra = (g ? '\nMessaggio di Google: ' + g : '') + (tried ? '\nTentativi: ' + tried + ' su ' + models.length + ' modelli.' : '');
+  if(soon === Infinity) return 'Gemini ha rifiutato la richiesta' + det + '.' + extra;
   const sec = Math.ceil((soon - Date.now()) / 1000);
-  if(sec > 3600) return 'Le chiavi Gemini hanno finito le richieste gratuite di oggi su tutti i modelli' + det + '. Si ricaricano alle ' + new Date(soon).toLocaleTimeString('it-CH', {hour:'2-digit', minute:'2-digit'}) + '.';
-  return 'Troppe richieste in poco tempo' + det + '. Riprova tra ' + sec + ' secondi.';
+  if(sec > 3600) return 'Le chiavi Gemini hanno finito le richieste gratuite di oggi su tutti i modelli' + det + '. Si ricaricano alle ' + new Date(soon).toLocaleTimeString('it-CH', {hour:'2-digit', minute:'2-digit'}) + '.' + extra;
+  return 'Troppe richieste in poco tempo' + det + '. Riprova tra ' + sec + ' secondi.' + extra;
 }
+let noSearch = store.get('jarvis.nosearch', {});
 const thinkFor = m => /2\.5-flash/.test(m) ? {thinkingBudget:0} : /gemini-3/.test(m) ? {thinkingLevel:'low'} : null;
 function sysPrompt(){
   const now = new Date().toLocaleString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
@@ -649,43 +668,46 @@ async function gemini(parts){
     system_instruction:{parts:[{text:sysPrompt()}]},
     contents:[...hist.slice(-24).map(h => ({role:h.role, parts:[{text:h.text}]})), {role:'user', parts}]
   };
-  let useSearch = !!S.search, quota = null, other = null;
+  let first = null, other = null, tried = 0;
   const bad = new Set();
   for(const model of models){
     let think = thinkFor(model);
+    let srch = !!S.search && !(noSearch[model] > Date.now()), dropped = false;
     for(let ki = 0; ki < ks.length; ki++){
       const idx = (activeKey + ki) % ks.length, k = ks[idx];
       if(bad.has(k) || isSpent(k, model)) continue;
       const body = Object.assign({}, base, {generationConfig:Object.assign({temperature:.8, maxOutputTokens:4096}, think ? {thinkingConfig:think} : {})});
-      if(useSearch) body.tools = [{google_search:{}}];
+      if(srch) body.tools = [{google_search:{}}];
       let r, t;
+      tried++;
       try{
         r = await fetch(API + 'models/' + model + ':generateContent', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':k}, body:JSON.stringify(body)});
         t = await r.text();
       }catch(e){ other = new Error('Non riesco a raggiungere Gemini: controlla la connessione.'); continue; }
       if(r.ok){
         activeKey = idx;
+        if(dropped){ noSearch[model] = nextReset(); store.set('jarvis.nosearch', noSearch); }
         const j = JSON.parse(t), c = (j.candidates || [])[0];
         const out = ((c && c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
         if(!out) throw new Error('Non sono riuscito a formulare una risposta. Prova a dirlo in un altro modo.');
         return out;
       }
-      if(r.status === 400 && useSearch && /search|tool|ground/i.test(t)){ useSearch = false; ki--; continue; }
+      if(r.status === 400 && srch && /search|tool|ground/i.test(t)){ srch = false; dropped = true; ki--; continue; }
       if(r.status === 400 && think && /thinking/i.test(t)){ think = null; ki--; continue; }
       if(r.status === 429){
         const q = quotaInfo(t);
-        if(useSearch && q.search){ useSearch = false; ki--; continue; }
+        if(srch){ srch = false; dropped = true; ki--; continue; }  /* forse è finita la ricerca Google, non il modello: riprovo senza */
         markSpent(k, model, q);
-        if(!quota) quota = Object.assign({model}, q);
+        if(!first) first = Object.assign({model}, q);
         continue;
       }
-      if(r.status === 404){ const c = store.get('jarvis.models', null); if(c && c.list){ c.list = c.list.filter(x => x !== model); store.set('jarvis.models', c); } break; }
+      if(r.status === 404){ const c = store.get('jarvis.models2', null); if(c && c.list){ c.list = c.list.filter(x => x !== model); store.set('jarvis.models2', c); } break; }
       if(r.status >= 500){ other = new Error(gemMsg(r.status, t)); continue; }
       bad.add(k); other = new Error(gemMsg(r.status, t));
     }
   }
-  if(other && !quota && !models.some(m => ks.some(k => isSpent(k, m)))) throw other;
-  throw new Error(waitMsg(ks, models, quota) + (other ? ' ' + other.message : ''));
+  if(other && !first) throw other;
+  throw new Error(waitMsg(ks, models, first, tried) + (other ? '\n' + other.message : ''));
 }
 
 /* ---------- Un turno di conversazione ---------- */
@@ -757,7 +779,7 @@ function fillForm(){
 function readForm(){
   const n = {};
   for(const [k, id] of Object.entries(F)){ const e = $(id); n[k] = e.type === 'checkbox' ? e.checked : (k === 'speed' ? +e.value : e.value.trim()); }
-  if(n.model !== S.model) store.set('jarvis.models', null);
+  if(n.model !== S.model) store.set('jarvis.models2', null);
   S = Object.assign({}, S, n); store.set('jarvis.settings', S);
   mem = $('sMem').value.split('\n').map(x => x.trim()).filter(Boolean); store.set('jarvis.memory', mem);
   greet();
@@ -798,7 +820,7 @@ async function probe(k, models){
 }
 $('testBtn').onclick = async () => {
   readForm(); const out = $('testOut'); const lines = []; out.textContent = 'Verifico… può volerci qualche secondo.';
-  spent = {}; store.set('jarvis.spent', spent); store.set('jarvis.models', null);
+  spent = {}; store.set('jarvis.spent', spent); store.set('jarvis.models2', null);
   const sel = $('sModel'); let all = [];
   for(const [i, k] of [S.g1, S.g2].map(x => (x || '').trim()).entries()){
     if(!k){ lines.push('Chiave Gemini ' + (i + 1) + ': vuota'); continue; }
@@ -812,7 +834,7 @@ $('testBtn').onclick = async () => {
   }
   if(all.length){
     all.filter(n => /^gemini-[\d.]+-(flash|pro)/.test(n) && !/tts|image|audio|live|embed/.test(n)).sort().reverse().forEach(n => ensureOption(sel, n));
-    store.set('jarvis.models', {list:rankModels(all), t:Date.now()});
+    store.set('jarvis.models2', {list:rankModels(all), t:Date.now()});
   }
   if(S.fish){
     if(!S.voice) lines.push('Fish Audio: manca l\'ID della voce');
