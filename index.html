@@ -228,7 +228,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <button class="btn" type="button" id="saveBtn">Salva</button>
     </div>
     <div id="testOut"></div>
-    <p class="note">Versione 1.2</p>
+    <p class="note">Versione 1.3</p>
   </form>
 </dialog>
 
@@ -528,23 +528,54 @@ async function listModels(key){
   if(!r.ok) throw new Error(gemMsg(r.status, t));
   return (JSON.parse(t).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
 }
-function bestFlash(names){
-  const c = names.map(n => {
-    const m = n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-preview(?:-[\d-]+)?)?$/);
-    return m ? {n, score:parseFloat(m[1]) * 10 + (m[2] ? 0 : 6)} : null;
-  }).filter(Boolean).sort((a, b) => b.score - a.score);
-  return c.length ? c[0].n : null;
+function rankModels(names){
+  return names.map(n => {
+    const m = n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?(-preview(?:-[\d-]+)?)?$/);
+    return m ? {n, s:parseFloat(m[1]) * 10 + (m[3] ? 0 : 6) - (m[2] ? 100 : 0)} : null;
+  }).filter(Boolean).sort((a, b) => b.s - a.s).map(x => x.n);
 }
-async function pickModel(force){
-  if(S.model && S.model !== 'auto') return S.model;
-  const cached = store.get('jarvis.autoModel', null);
-  if(!force && cached && Date.now() - cached.t < 864e5) return cached.n;
-  let n = null;
-  for(const k of keys()){ try{ n = bestFlash(await listModels(k)); if(n) break; }catch(e){} }
-  n = n || 'gemini-2.5-flash';
-  store.set('jarvis.autoModel', {n, t:Date.now()});
-  return n;
+async function modelList(){
+  if(S.model && S.model !== 'auto') return [S.model];
+  const c = store.get('jarvis.models', null);
+  if(c && c.list && c.list.length && Date.now() - c.t < 864e5) return c.list;
+  let list = null;
+  for(const k of keys()){ try{ list = rankModels(await listModels(k)); if(list.length) break; }catch(e){} }
+  if(!list || !list.length) return ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  store.set('jarvis.models', {list, t:Date.now()});
+  return list;
 }
+/* Google conta le richieste gratuite per chiave e per modello: ci ricordiamo quali sono esauriti e fino a quando */
+let spent = store.get('jarvis.spent', {});
+const spentKey = (k, m) => k.slice(-8) + '|' + m;
+function isSpent(k, m){ const t = spent[spentKey(k, m)]; return !!t && t > Date.now(); }
+function nextReset(){ const d = new Date(), r = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 8)); if(r <= d) r.setUTCDate(r.getUTCDate() + 1); return r.getTime(); }
+function quotaInfo(body){
+  let e = {}; try{ e = JSON.parse(body).error || {}; }catch(x){}
+  const det = e.details || [];
+  const qf = det.find(d => /QuotaFailure/.test(d['@type'] || '')), ri = det.find(d => /RetryInfo/.test(d['@type'] || ''));
+  const v = (qf && qf.violations && qf.violations[0]) || {}, id = v.quotaId || '', msg = e.message || '';
+  const lim = v.quotaValue != null ? String(v.quotaValue) : ((msg.match(/limit:\s*(\d+)/) || [])[1] || '');
+  return {daily:/PerDay/i.test(id) || lim === '0', minute:/PerMinute/i.test(id), limit:lim, retry:ri ? parseFloat(ri.retryDelay) || 0 : 0, search:/search|ground/i.test(msg)};
+}
+function markSpent(k, m, q){
+  spent[spentKey(k, m)] = q.daily ? nextReset() : Date.now() + Math.max(10, q.retry || 60) * 1000;
+  store.set('jarvis.spent', spent);
+}
+function quotaText(q){
+  if(!q) return '';
+  if(q.limit === '0') return q.model + ' non è incluso nel piano gratuito';
+  return q.model + ': ' + (q.daily ? 'limite giornaliero' : q.minute ? 'limite al minuto' : 'limite') + (q.limit ? ' di ' + q.limit + ' richieste' : '') + ' raggiunto';
+}
+function waitMsg(ks, models, q){
+  let soon = Infinity;
+  for(const k of ks) for(const m of models){ const t = spent[spentKey(k, m)]; if(t && t > Date.now()) soon = Math.min(soon, t); }
+  const det = q ? ' (' + quotaText(q) + ')' : '';
+  if(soon === Infinity) return 'Gemini ha rifiutato la richiesta per troppe richieste' + det + '.';
+  const sec = Math.ceil((soon - Date.now()) / 1000);
+  if(sec > 3600) return 'Le chiavi Gemini hanno finito le richieste gratuite di oggi su tutti i modelli' + det + '. Si ricaricano alle ' + new Date(soon).toLocaleTimeString('it-CH', {hour:'2-digit', minute:'2-digit'}) + '.';
+  return 'Troppe richieste in poco tempo' + det + '. Riprova tra ' + sec + ' secondi.';
+}
+const thinkFor = m => /2\.5-flash/.test(m) ? {thinkingBudget:0} : /gemini-3/.test(m) ? {thinkingLevel:'low'} : null;
 function sysPrompt(){
   const now = new Date().toLocaleString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
   const list = mem.length ? mem.map(m => '- ' + m).join('\n') : '(vuota: non sai ancora nulla di chi ti parla)';
@@ -613,37 +644,48 @@ function applyMemory(p){
 async function gemini(parts){
   const ks = keys();
   if(!ks.length){ openSettings(); throw new Error('Manca la chiave Gemini: inseriscila nelle impostazioni.'); }
-  let model = await pickModel();
-  const body = {
+  const models = await modelList();
+  const base = {
     system_instruction:{parts:[{text:sysPrompt()}]},
-    contents:[...hist.slice(-24).map(h => ({role:h.role, parts:[{text:h.text}]})), {role:'user', parts}],
-    generationConfig:{temperature:.8, maxOutputTokens:4096}
+    contents:[...hist.slice(-24).map(h => ({role:h.role, parts:[{text:h.text}]})), {role:'user', parts}]
   };
-  if(S.search) body.tools = [{google_search:{}}];
-  if(/2\.5-flash/.test(model)) body.generationConfig.thinkingConfig = {thinkingBudget:0};
-  else if(/gemini-3/.test(model)) body.generationConfig.thinkingConfig = {thinkingLevel:'low'};
-  let err = null, retriedModel = false;
-  for(let i = 0; i < ks.length; i++){
-    const idx = (activeKey + i) % ks.length;
-    let r, t;
-    try{
-      r = await fetch(API + 'models/' + model + ':generateContent', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':ks[idx]}, body:JSON.stringify(body)});
-      t = await r.text();
-    }catch(e){ err = new Error('Non riesco a raggiungere Gemini: controlla la connessione.'); continue; }
-    if(r.ok){
-      activeKey = idx;
-      const j = JSON.parse(t), c = (j.candidates || [])[0];
-      const out = ((c && c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
-      if(!out) throw new Error('Non sono riuscito a formulare una risposta. Prova a dirlo in un altro modo.');
-      return out;
+  let useSearch = !!S.search, quota = null, other = null;
+  const bad = new Set();
+  for(const model of models){
+    let think = thinkFor(model);
+    for(let ki = 0; ki < ks.length; ki++){
+      const idx = (activeKey + ki) % ks.length, k = ks[idx];
+      if(bad.has(k) || isSpent(k, model)) continue;
+      const body = Object.assign({}, base, {generationConfig:Object.assign({temperature:.8, maxOutputTokens:4096}, think ? {thinkingConfig:think} : {})});
+      if(useSearch) body.tools = [{google_search:{}}];
+      let r, t;
+      try{
+        r = await fetch(API + 'models/' + model + ':generateContent', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':k}, body:JSON.stringify(body)});
+        t = await r.text();
+      }catch(e){ other = new Error('Non riesco a raggiungere Gemini: controlla la connessione.'); continue; }
+      if(r.ok){
+        activeKey = idx;
+        const j = JSON.parse(t), c = (j.candidates || [])[0];
+        const out = ((c && c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+        if(!out) throw new Error('Non sono riuscito a formulare una risposta. Prova a dirlo in un altro modo.');
+        return out;
+      }
+      if(r.status === 400 && useSearch && /search|tool|ground/i.test(t)){ useSearch = false; ki--; continue; }
+      if(r.status === 400 && think && /thinking/i.test(t)){ think = null; ki--; continue; }
+      if(r.status === 429){
+        const q = quotaInfo(t);
+        if(useSearch && q.search){ useSearch = false; ki--; continue; }
+        markSpent(k, model, q);
+        if(!quota) quota = Object.assign({model}, q);
+        continue;
+      }
+      if(r.status === 404){ const c = store.get('jarvis.models', null); if(c && c.list){ c.list = c.list.filter(x => x !== model); store.set('jarvis.models', c); } break; }
+      if(r.status >= 500){ other = new Error(gemMsg(r.status, t)); continue; }
+      bad.add(k); other = new Error(gemMsg(r.status, t));
     }
-    if(r.status === 400 && body.tools && /search|tool|ground/i.test(t)){ delete body.tools; i--; continue; }
-    if(r.status === 400 && body.generationConfig.thinkingConfig && /thinking/i.test(t)){ delete body.generationConfig.thinkingConfig; i--; continue; }
-    if(r.status === 404 && S.model === 'auto' && !retriedModel){ retriedModel = true; model = await pickModel(true); i--; continue; }
-    err = new Error(gemMsg(r.status, t));
-    if(![429, 403, 500, 503].includes(r.status)) break;
   }
-  throw err || new Error('Gemini non risponde.');
+  if(other && !quota && !models.some(m => ks.some(k => isSpent(k, m)))) throw other;
+  throw new Error(waitMsg(ks, models, quota) + (other ? ' ' + other.message : ''));
 }
 
 /* ---------- Un turno di conversazione ---------- */
@@ -715,7 +757,7 @@ function fillForm(){
 function readForm(){
   const n = {};
   for(const [k, id] of Object.entries(F)){ const e = $(id); n[k] = e.type === 'checkbox' ? e.checked : (k === 'speed' ? +e.value : e.value.trim()); }
-  if(n.model !== S.model) store.set('jarvis.autoModel', null);
+  if(n.model !== S.model) store.set('jarvis.models', null);
   S = Object.assign({}, S, n); store.set('jarvis.settings', S);
   mem = $('sMem').value.split('\n').map(x => x.trim()).filter(Boolean); store.set('jarvis.memory', mem);
   greet();
@@ -737,18 +779,40 @@ $('voiceBtn').onclick = async () => {
   try{ const b = await fishTTS(S.lang === 'en' ? `Good day${myName() ? ', ' + myName() : ''}. Jarvis at your service. All systems are online.` : `Buongiorno${myName() ? ' ' + myName() : ''}. Sono Jarvis, tutti i sistemi sono operativi.`); out.textContent = 'Ascolta.'; await play(b); setState('idle'); out.textContent = 'Voce funzionante.'; }
   catch(e){ out.textContent = e.message; setState('idle'); }
 };
+async function probe(k, models){
+  const notes = [];
+  for(const m of models.slice(0, 6)){
+    const think = thinkFor(m);
+    let r, t;
+    try{
+      r = await fetch(API + 'models/' + m + ':generateContent', {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':k},
+        body:JSON.stringify({contents:[{role:'user', parts:[{text:'Rispondi solo: ok'}]}], generationConfig:Object.assign({maxOutputTokens:64}, think ? {thinkingConfig:think} : {})})});
+      t = await r.text();
+    }catch(e){ return 'Gemini non raggiungibile: controlla la connessione'; }
+    if(r.ok) return 'risponde con ' + m + (notes.length ? ' (' + notes.join('; ') + ')' : '');
+    if(r.status === 429){ const q = quotaInfo(t); markSpent(k, m, q); notes.push(quotaText(Object.assign({model:m}, q))); continue; }
+    if(r.status === 404 || (r.status === 400 && /thinking|not supported/i.test(t))){ continue; }
+    return gemMsg(r.status, t);
+  }
+  return 'nessun modello disponibile adesso' + (notes.length ? ' (' + notes.join('; ') + ')' : '');
+}
 $('testBtn').onclick = async () => {
-  readForm(); const out = $('testOut'); const lines = []; out.textContent = 'Verifico…';
+  readForm(); const out = $('testOut'); const lines = []; out.textContent = 'Verifico… può volerci qualche secondo.';
+  spent = {}; store.set('jarvis.spent', spent); store.set('jarvis.models', null);
   const sel = $('sModel'); let all = [];
-  for(const [i, k] of [S.g1, S.g2].entries()){
+  for(const [i, k] of [S.g1, S.g2].map(x => (x || '').trim()).entries()){
     if(!k){ lines.push('Chiave Gemini ' + (i + 1) + ': vuota'); continue; }
-    try{ const m = await listModels(k); all = all.length ? all : m; lines.push('Chiave Gemini ' + (i + 1) + ': funziona'); }
-    catch(e){ lines.push('Chiave Gemini ' + (i + 1) + ': ' + e.message); }
+    let res;
+    try{
+      const m = await listModels(k); if(!all.length) all = m;
+      res = await probe(k, S.model && S.model !== 'auto' ? [S.model] : rankModels(m));
+    }catch(e){ res = e.message; }
+    lines.push('Chiave Gemini ' + (i + 1) + ': ' + res);
     out.textContent = lines.join('\n');
   }
   if(all.length){
     all.filter(n => /^gemini-[\d.]+-(flash|pro)/.test(n) && !/tts|image|audio|live|embed/.test(n)).sort().reverse().forEach(n => ensureOption(sel, n));
-    const best = bestFlash(all); if(best){ store.set('jarvis.autoModel', {n:best, t:Date.now()}); lines.push('Modello automatico: ' + best); }
+    store.set('jarvis.models', {list:rankModels(all), t:Date.now()});
   }
   if(S.fish){
     if(!S.voice) lines.push('Fish Audio: manca l\'ID della voce');
