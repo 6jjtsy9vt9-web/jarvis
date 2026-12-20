@@ -55,14 +55,10 @@ body.pd3 #stage{background-size:0% 0%}
 .sweep{position:absolute;inset:3.5%;border-radius:50%;pointer-events:none;opacity:.85;
   background:conic-gradient(from 0deg,transparent 0deg,transparent 290deg,rgba(var(--k1),.14) 350deg,rgba(var(--k10),.5) 359.5deg,transparent 360deg);
   -webkit-mask:radial-gradient(circle,transparent 51%,rgb(var(--k8)) 52%,rgb(var(--k8)) 98%,transparent 99%);mask:radial-gradient(circle,transparent 51%,rgb(var(--k8)) 52%,rgb(var(--k8)) 98%,transparent 99%);
-  animation:sweep 6s linear infinite}
+  will-change:transform}
 @keyframes sweep{to{transform:rotate(360deg)}}
 .bg-nero #stage{background:none}
 .anim-lo .sweep{display:none}
-.anim-hi .sweep{animation-duration:3.2s}
-.anim-hi body[data-state=thinking] .sweep{animation-duration:.8s}
-body[data-state=thinking] .sweep{animation-duration:1.3s}
-body[data-state=listening] .sweep{animation-duration:3s}
 .wrap{position:relative;width:calc(min(74vw,36vh,500px) * var(--sz));aspect-ratio:1}
 @media(min-width:900px){.wrap{width:calc(min(40vw,58vh,540px) * var(--sz))}}
 .streak{position:absolute;top:50%;left:-60vw;right:-60vw;height:2px;margin-top:-1px;pointer-events:none;
@@ -259,19 +255,8 @@ body.muted #muteBtn{display:grid}
   filter:drop-shadow(0 0 6px rgba(var(--k1),.65));transition:transform .25s ease,filter .6s ease}
 #bootBtn:active{transform:scale(.97)}
 #bootBtn svg{width:100%;height:100%;display:block;overflow:visible}
-#bootBtn .b{transform-box:fill-box;transform-origin:center;animation:sweep linear infinite}
-#bootBtn .b1{animation-duration:46s}
-#bootBtn .b2{animation-duration:18s}
-#bootBtn .b3{animation-duration:26s;animation-direction:reverse}
-#bootBtn .b4{animation-duration:11s;animation-direction:reverse}
-#bootBtn .bc{animation:breathe 2.8s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+#bootBtn .b{transform-box:fill-box;transform-origin:center}
 body[data-boot=starting] #bootBtn{filter:drop-shadow(0 0 14px rgba(var(--k1),.95)) drop-shadow(0 0 40px rgba(var(--k1),.5))}
-body[data-boot=starting] #bootBtn .b1{animation-duration:5s}
-body[data-boot=starting] #bootBtn .b2{animation-duration:1.4s}
-body[data-boot=starting] #bootBtn .b3{animation-duration:2.2s}
-body[data-boot=starting] #bootBtn .b4{animation-duration:.9s}
-body[data-boot=starting] #bootBtn .bc{animation-duration:.5s}
 .bootHint{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgb(var(--k13));transition:opacity .4s}
 body[data-boot=starting] .bootHint{opacity:0}
 #bootLog{min-height:132px;font-size:13px;letter-spacing:.1em;color:rgb(var(--k13));display:flex;flex-direction:column;gap:5px;align-items:flex-start}
@@ -525,7 +510,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
         <button class="tile" type="button" data-go="guida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20M9.8 8.3a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5M12 14.6h.01"/></svg><span>Cosa posso dire</span><small data-sub="guida"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.0</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.1</p>
     </section>
 
     <section class="pg" data-pg="profilo">
@@ -575,7 +560,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <h3>Conversazione</h3>
       <label class="chk" for="sCont"><input id="sCont" type="checkbox"> Conversazione continua: dopo la risposta, Jarvis torna ad ascoltarti</label>
       <label class="chk" for="sLive"><input id="sLive" type="checkbox"> Scrivi le mie parole mentre parlo (riconoscimento vocale dell'iPhone)</label>
-      <p class="note" style="margin:0 0 6px 32px">Se senti un piccolo suono ogni volta che il microfono si apre o si chiude, viene dall'iPhone: togli questa spunta e Jarvis ti ascolterà in silenzio, senza mostrare le parole mentre parli.</p>
+      <p class="note" style="margin:0 0 6px 32px">Attenzione: con questa spunta l'iPhone fa un piccolo suono ogni volta che il microfono si apre e si chiude, e una pagina web non può toglierlo. Senza spunta Jarvis ti ascolta in silenzio: le tue parole compaiono quando hai finito di parlare.</p>
       <label class="chk" for="sSounds"><input id="sSounds" type="checkbox"> Suoni di Jarvis</label>
       <label for="sAuto">Spegnimento automatico quando non lo usi</label>
       <select id="sAuto"><option value="0">Mai</option><option value="2">Dopo 2 minuti</option><option value="5">Dopo 5 minuti</option><option value="10">Dopo 10 minuti</option><option value="30">Dopo 30 minuti</option></select>
@@ -700,7 +685,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:true, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese'};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:false, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese'};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -718,6 +703,8 @@ if(store.get('jarvis.v', 1) < 3){
   if(S.fishModel === 's2.1-pro') S.fishModel = 's2-pro';
   store.set('jarvis.settings', S); store.set('jarvis.v', 3);
 }
+/* 3.1: il riconoscimento vocale dell'iPhone fa un suono a ogni apertura del microfono: spento per tutti */
+if(store.get('jarvis.v', 1) < 4){ S.live = false; store.set('jarvis.settings', S); store.set('jarvis.v', 4); }
 
 /* ---------- Interfaccia ---------- */
 const log = $('log'), statusEl = $('status');
@@ -794,6 +781,11 @@ for(let i = 0; i < NB; i++) wave.appendChild(document.createElement('i'));
 const bars = [...wave.children];
 let mult = 1, target = 1, last = performance.now(), level = 0, lastBars = 0;
 const animK = () => ({vivaci:1.8, leggere:0})[S.anim] ?? 1;
+/* velocità in gradi al secondo: cambiano piano, così niente salti quando Jarvis passa da uno stato all'altro */
+const SWEEP_V = {idle:60, listening:120, thinking:277, speaking:72, error:40};
+let sweepA = 0, sweepV = 60, bcPh = 0, bcV = 2.24;
+const sweepEl = document.querySelector('.wrap .sweep'), bootEl = $('boot'), bcEl = document.querySelector('#bootBtn .bc');
+const bootRings = [['b1', 7.83, 72], ['b2', 20, 257], ['b3', -13.85, -164], ['b4', -32.7, -400]].map(([c, slow, fast]) => ({el:document.querySelector('#bootBtn .' + c), slow, fast, v:slow, a:Math.random() * 360}));
 let ctx = null, outAn = null, micAn = null, browserVoice = false;
 const fbuf = new Uint8Array(128);
 
@@ -801,6 +793,13 @@ function frame(now){
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   mult += (target - mult) * Math.min(1, dt * 2.5);
   const ak = reduce ? 0 : animK();
+  if(!reduce && bootEl.style.display !== 'none'){
+    const st = document.body.dataset.boot === 'starting', k = Math.min(1, dt * 3);
+    for(const b of bootRings){ b.v += ((st ? b.fast : b.slow) - b.v) * k; b.a = (b.a + b.v * dt) % 360; b.el.style.transform = 'rotate(' + b.a.toFixed(2) + 'deg)'; }
+    bcV += ((st ? 12.6 : 2.24) - bcV) * k; bcPh += bcV * dt; bcEl.style.opacity = (.875 - .125 * Math.cos(bcPh)).toFixed(3);
+  }
+  sweepV += ((SWEEP_V[state] || 60) * (ak > 1 ? 1.85 : 1) - sweepV) * Math.min(1, dt * 2.5);
+  if(ak){ sweepA = (sweepA + sweepV * dt) % 360; sweepEl.style.transform = 'rotate(' + sweepA.toFixed(2) + 'deg)'; }
   if(ak) for(const r of rings){ r.a = (r.a + r.s * mult * dt * ak) % 360; r.el.setAttribute('transform', 'rotate(' + r.a.toFixed(2) + ')'); }
   if(!ak && state === 'idle' && now - lastBars < 120){ requestAnimationFrame(frame); return; }   /* leggere: meno lavoro, meno batteria */
   lastBars = now;
