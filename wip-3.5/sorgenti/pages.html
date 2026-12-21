@@ -1,0 +1,120 @@
+    <section class="pg" data-pg="giochi">
+      <div class="gmRow">
+        <div class="gmBox">
+          <button type="button" class="coin" id="coin" aria-label="Lancia la moneta"><span class="cF">T</span><span class="cB">C</span></button>
+          <div class="gmOut" id="coinOut" aria-live="polite"></div>
+          <button class="btn" type="button" id="coinBtn">Lancia la moneta</button>
+        </div>
+        <div class="gmBox">
+          <div class="diceBox" id="diceBox"><span class="die">⚄</span></div>
+          <div class="gmOut" id="diceSum" aria-live="polite"></div>
+          <div class="opts seg" id="diceN"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
+          <button class="btn" type="button" id="diceBtn">Tira i dadi</button>
+        </div>
+      </div>
+      <h3>Curiosità del giorno</h3>
+      <div class="dayC"><p id="gmFact"></p><div class="bt"><button type="button" id="gmFactSay">▶ Dimmela</button><button type="button" id="gmMore">Un'altra</button></div></div>
+      <h3>Frase del giorno</h3>
+      <div class="dayC"><p id="gmQuote"></p><small id="gmQuoteBy"></small><div class="bt"><button type="button" id="gmQuoteSay">▶ Dimmela</button></div></div>
+      <p class="note">A voce: «testa o croce», «tira due dadi», «curiosità del giorno», «frase del giorno».</p>
+    </section>
+
+    <section class="pg" data-pg="suoni">
+      <h3>Suoni per studiare</h3>
+      <p class="note" style="margin-top:4px">Un sottofondo che copre i rumori e aiuta a concentrarsi. Quando Jarvis parla o ti ascolta, si abbassa da solo.</p>
+      <div class="sdGrid" id="sdGrid"></div>
+      <label for="sdVol">Volume</label>
+      <input id="sdVol" type="range" min="5" max="100" step="5" data-nosave style="padding:0;border:0;background:none;accent-color:var(--c)">
+      <label for="sdMin">Si spegne da solo</label>
+      <select id="sdMin" data-nosave><option value="0">Mai</option><option value="15">Dopo 15 minuti</option><option value="25">Dopo 25 minuti</option><option value="45">Dopo 45 minuti</option><option value="60">Dopo un'ora</option></select>
+      <p class="note">Su iPhone i suoni continuano solo con Jarvis aperto e lo schermo acceso.</p>
+      <h3>Metronomo</h3>
+      <div class="mtBox">
+        <div class="mtDots" id="mtDots"></div>
+        <div class="mtVal" id="mtVal">100 battiti al minuto</div>
+        <div class="mtRow"><button type="button" id="mtMinus" aria-label="Più lento">−5</button><input id="mtBpm" type="range" min="40" max="208" step="1" data-nosave aria-label="Battiti al minuto" style="padding:0;border:0;background:none;accent-color:var(--c)"><button type="button" id="mtPlus" aria-label="Più veloce">+5</button></div>
+        <div class="opts seg" id="mtBpb"><button type="button" data-v="2">2/4</button><button type="button" data-v="3">3/4</button><button type="button" data-v="4">4/4</button><button type="button" data-v="6">6/8</button></div>
+        <div class="three" style="grid-template-columns:2fr 1fr"><button class="btn" type="button" id="mtGo">▶ Avvia</button><button class="btn" type="button" id="mtTap">Tocca il ritmo</button></div>
+      </div>
+      <p class="note">A voce: «metti la pioggia», «metronomo a 90», «ferma il metronomo».</p>
+      <h3>Stile dei suoni di Jarvis</h3>
+      <div class="opts c4" data-set="sfxStyle"><button type="button" data-val="classico">Classico</button><button type="button" data-val="cristallo">Cristallo</button><button type="button" data-val="morbido">Morbido</button><button type="button" data-val="retro">Retrò</button></div>
+      <label>Prova gli effetti</label>
+      <div class="sug" id="sfxTry"><button type="button" data-k="on">Accensione</button><button type="button" data-k="good">Fatto</button><button type="button" data-k="notify">Avviso</button><button type="button" data-k="coin">Moneta</button><button type="button" data-k="dice">Dadi</button><button type="button" data-k="water">Acqua</button><button type="button" data-k="magic">Magia</button><button type="button" data-k="whoosh">Giro</button><button type="button" data-k="off">Spegnimento</button></div>
+    </section>
+
+    <section class="pg" data-pg="lavagna">
+      <div class="bdTools">
+        <div class="bdColors" id="bdColors"><button type="button" data-c="#19c3ff" aria-label="Azzurro"></button><button type="button" data-c="#ffffff" aria-label="Bianco"></button><button type="button" data-c="#ff4d6d" aria-label="Rosso"></button><button type="button" data-c="#ffd166" aria-label="Giallo"></button><button type="button" data-c="#06d6a0" aria-label="Verde"></button><button type="button" data-c="#b388ff" aria-label="Viola"></button></div>
+        <div class="bdSizes" id="bdSizes"><button type="button" data-s="3" aria-label="Tratto fine"><i style="width:4px;height:4px"></i></button><button type="button" data-s="6" aria-label="Tratto medio"><i style="width:8px;height:8px"></i></button><button type="button" data-s="14" aria-label="Tratto grosso"><i style="width:14px;height:14px"></i></button></div>
+      </div>
+      <canvas id="bdCanvas" class="bdCanvas" aria-label="Lavagna: disegna con il dito"></canvas>
+      <div class="bdBar"><button type="button" id="bdErase">🧽 Gomma</button><button type="button" id="bdUndo">↶ Indietro</button><button type="button" id="bdClear">🗑 Cancella</button><button type="button" id="bdSave">⬆︎ Salva</button></div>
+      <p class="note">Il disegno resta qui anche se chiudi Jarvis. Con «Salva» lo mandi alle Foto o a un amico.</p>
+    </section>
+
+    <section class="pg" data-pg="idee">
+      <p class="lead">Non sai cosa fare, cosa regalare o cosa disegnare? Jarvis ti dà qualche idea.</p>
+      <label for="idIn">Dettagli (facoltativo)</label>
+      <input id="idIn" type="text" data-nosave autocomplete="off" placeholder="es. per mia sorella di 10 anni, piove, siamo in 4…">
+      <div class="idGrid" id="idGrid"></div>
+    </section>
+
+    <section class="pg" data-pg="benessere">
+      <h3>Come ti senti oggi?</h3>
+      <div class="mdPick" id="mdPick"></div>
+      <div class="mdHist" id="mdHist"></div>
+      <h3>Respirazione guidata</h3>
+      <div class="opts seg" id="brKinds"><button type="button" data-v="calma">Calma</button><button type="button" data-v="quadrata">Quadrata</button><button type="button" data-v="478">4-7-8</button></div>
+      <div class="opts seg" id="brMins" style="margin-top:8px"><button type="button" data-v="1">1 minuto</button><button type="button" data-v="3">3 minuti</button><button type="button" data-v="5">5 minuti</button></div>
+      <div class="row"><button class="btn" type="button" id="brGo">Respiriamo</button></div>
+      <p class="note">Segui il cerchio: si gonfia quando inspiri e si sgonfia quando espiri. Aiuta prima di una verifica o per addormentarti.</p>
+      <h3>Acqua</h3>
+      <div class="wtRow"><button type="button" id="wtMinus" aria-label="Un bicchiere in meno">−</button><div class="wtGlasses" id="wtGlasses"></div><button type="button" id="wtPlus" aria-label="Ho bevuto un bicchiere">+</button></div>
+      <p class="note" id="wtN" style="text-align:center"></p>
+      <label class="chk" for="wtOn"><input id="wtOn" type="checkbox" data-nosave> Jarvis mi ricorda di bere</label>
+      <select id="wtEvery" data-nosave aria-label="Ogni quanto" style="margin-top:6px"><option value="1">Ogni ora</option><option value="1.5">Ogni ora e mezza</option><option value="2">Ogni 2 ore</option><option value="3">Ogni 3 ore</option></select>
+      <h3>Pausa per gli occhi</h3>
+      <label class="chk" for="eyOn"><input id="eyOn" type="checkbox" data-nosave> Ogni 20 minuti di Jarvis acceso, una pausa di 20 secondi</label>
+      <p class="note">Guarda qualcosa di lontano per 20 secondi: gli occhi si riposano. I promemoria funzionano con Jarvis aperto.</p>
+    </section>
+
+    <section class="pg" data-pg="routine">
+      <p class="lead">Una frase e Jarvis ti racconta tutto quello che ti serve.</p>
+      <h3>Mattino · «buongiorno»</h3>
+      <div class="rtL" id="rtM"></div>
+      <h3>Sera · «routine della sera»</h3>
+      <div class="rtL" id="rtS"></div>
+      <h3>«Buonanotte»</h3>
+      <div class="rtL" id="rtN"></div>
+      <p class="note">«Buongiorno» fa partire la routine solo la mattina. Puoi anche dire «routine del mattino» a qualsiasi ora.</p>
+    </section>
+
+    <section class="pg" data-pg="meteo">
+      <div id="mtoOut"></div>
+      <p class="note">A voce: «che tempo farà sabato?». Puoi toccare la temperatura vicino al cerchio per aprire questa pagina.</p>
+    </section>
+
+    <section class="pg" data-pg="avvio">
+      <h3>Accensione</h3>
+      <div class="opts c2" data-set="bootStyle">
+        <button type="button" data-val="classico"><b>Classico</b><small>Il controllo dei sistemi, poi il cerchio</small></button>
+        <button type="button" data-val="cinema"><b>Cinema</b><small>Più sistemi, come nei film</small></button>
+        <button type="button" data-val="diretto"><b>Diretto</b><small>Subito il cerchio, senza elenco</small></button>
+        <button type="button" data-val="silenzioso"><b>Silenzioso</b><small>Senza suoni né lampi</small></button>
+      </div>
+      <h3>Velocità</h3>
+      <div class="opts c3" data-set="bootSpeed"><button type="button" data-val="lenta">Lenta</button><button type="button" data-val="normale">Normale</button><button type="button" data-val="veloce">Veloce</button></div>
+      <h3>Spegnimento</h3>
+      <div class="opts c2" data-set="offStyle">
+        <button type="button" data-val="classico"><b>Classico</b><small>I cerchi si sciolgono nel blu</small></button>
+        <button type="button" data-val="tv"><b>Vecchia TV</b><small>Si chiude in una riga di luce</small></button>
+        <button type="button" data-val="imp"><b>Implosione</b><small>Gira e sparisce nel centro</small></button>
+        <button type="button" data-val="fade"><b>Dissolvenza</b><small>Svanisce piano piano</small></button>
+      </div>
+      <div class="row"><button class="btn" type="button" id="bpTryOff">Prova: spegni e riaccendi</button></div>
+      <h3>Comandi segreti</h3>
+      <p class="note" style="margin-top:4px">Jarvis conosce alcune frasi segrete. Una te la diciamo: «protocollo festa». Le altre… scoprile tu!</p>
+      <p class="scN" id="scN"></p>
+      <div class="scList" id="scList"></div>
+    </section>
