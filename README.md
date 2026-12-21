@@ -8,4 +8,6 @@ Per la scuola: interrogazione con voto, flashcard, spiegazioni facili, riassunti
 
 Per te: diario, abitudini con la serie di giorni, obiettivo del giorno, compleanni di amici e parenti, preferenze nel profilo. Strumenti: calcolatrice (anche a voce), convertitore di misure e valute, sorteggio, ricerca su Wikipedia e «oggi nella storia», quiz di vocaboli e prova di pronuncia in inglese. Jarvis può avere risposte più brevi o più lunghe, soprannomi e un umore diverso ogni giorno; si possono inventare comandi personali, scegliere i tasti rapidi sopra la casella, condividere una risposta, proteggere Jarvis con un codice e nascondere lo schermo all'istante.
 
+Divertimento e benessere: moneta e dadi, curiosità e frase del giorno, lavagna per disegnare, generatore di idee, suoni per studiare (pioggia, mare, camino, rumore bianco…) e metronomo, sfondi animati e scintille al tocco, protocollo festa e altri comandi segreti. Respirazione guidata, acqua bevuta e promemoria, pausa per gli occhi, umore del giorno, routine del mattino e della sera, «buonanotte», meteo dei prossimi giorni, e diversi modi di accendersi e spegnersi.
+
 Le chiavi, la memoria, le note e il programma di Jarvis restano salvati solo nel browser del dispositivo su cui lo usi: in questo spazio c'è solo la pagina.

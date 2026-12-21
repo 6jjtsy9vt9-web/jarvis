@@ -539,6 +539,132 @@ body.noVeil #hideBtn{display:none}
 .pinL button{background:transparent;border:0;color:var(--dim);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px}
 .pinL button[hidden]{display:none}
 .moodNow{margin:8px 0 0 32px;font-size:14px;color:var(--c)}
+/* ===== 3.5 · divertimento, effetti e benessere ===== */
+#bgFx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#fxTop{position:fixed;inset:0;z-index:119;pointer-events:none;width:100%;height:100%}
+/* giochi */
+.gmRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.gmBox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 10px 12px;border:1px solid var(--line);border-radius:18px;background:rgba(var(--k21),.35)}
+.gmBox .btn{width:100%;padding:0 8px;font-size:14px;white-space:normal;line-height:1.15}
+.gmBox .opts{margin-top:0;width:100%}
+.gmOut{min-height:1.4em;font-size:17px;font-weight:600;color:rgb(var(--k12));text-align:center}
+.coin{position:relative;width:86px;height:86px;border:0;border-radius:50%;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.coin span{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;font-size:30px;font-weight:700;color:#4a3300;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c14e 45%,#b8860b 100%);box-shadow:inset 0 0 0 5px rgba(120,80,0,.35),0 0 18px rgba(242,193,78,.45)}
+.coin .cB{transform:rotateY(180deg)}
+.coin.flip-t{animation:flipT 1.25s cubic-bezier(.2,.6,.3,1) forwards}
+.coin.flip-c{animation:flipC 1.25s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes flipT{0%{transform:translateY(0) rotateY(0)}45%{transform:translateY(-46px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(1800deg)}}
+@keyframes flipC{0%{transform:translateY(0) rotateY(0)}45%{transform:translateY(-46px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(1980deg)}}
+.diceBox{display:flex;gap:6px;justify-content:center;align-items:center;min-height:86px;flex-wrap:wrap}
+.die{font-size:62px;line-height:1;color:rgb(var(--k12));text-shadow:0 0 14px rgba(var(--k1),.6)}
+.diceBox .die:nth-child(n+2){font-size:52px}
+.die.roll{animation:dieRoll .25s linear infinite}
+@keyframes dieRoll{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-6px)}100%{transform:rotate(360deg) translateY(0)}}
+.dayC{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(var(--k21),.35)}
+.dayC p{margin:0 0 10px;font-size:16px;line-height:1.45;color:var(--ink)}
+.dayC small{display:block;margin:-4px 0 10px;color:var(--dim);font-size:13px}
+/* suoni */
+.sdGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sdGrid button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:74px;padding:10px 4px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;line-height:1.2}
+.sdGrid .ic{font-size:24px}
+.sdGrid button.on{border-color:var(--c);background:rgba(var(--k1),.18);box-shadow:0 0 0 1px var(--c),0 0 16px rgba(var(--k1),.35);color:var(--hi)}
+.sdGrid button.on .ic{animation:sdPulse 2.4s ease-in-out infinite}
+@keyframes sdPulse{50%{transform:scale(1.18)}}
+.mtBox{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(var(--k21),.35)}
+.mtDots{display:flex;justify-content:center;gap:10px;min-height:20px}
+.mtDots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--c);transition:background .05s,box-shadow .05s}
+.mtDots i:first-child{border-width:2.5px}
+.mtDots i.on{background:var(--c);box-shadow:0 0 14px var(--c)}
+.mtVal{margin:10px 0 4px;text-align:center;font-size:18px;color:rgb(var(--k12));font-variant-numeric:tabular-nums}
+.mtRow{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.mtRow input{flex:1;min-width:0}
+.mtRow button{flex:none;width:46px;height:38px;border-radius:19px;border:1px solid var(--line);background:transparent;color:var(--c);font:inherit;font-size:14px;cursor:pointer}
+.mtBox .opts{margin-top:0}
+#sndChip .ic{font-size:15px}
+/* lavagna */
+.bdTools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bdColors,.bdSizes{display:flex;gap:7px}
+.bdColors button{width:32px;height:32px;border-radius:50%;border:2px solid transparent;background:var(--sw);cursor:pointer;box-shadow:0 0 8px var(--sw)}
+.bdColors button.on{border-color:#fff;box-shadow:0 0 0 2px var(--c),0 0 12px var(--sw)}
+.bdSizes button{width:36px;height:32px;display:grid;place-items:center;border-radius:16px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.bdSizes i{display:block;border-radius:50%;background:var(--ink)}
+.bdSizes button.on{border-color:var(--c);background:rgba(var(--k1),.18)}
+.bdCanvas{display:block;width:100%;height:min(58vh,520px);margin-top:10px;border:1px solid var(--line);border-radius:16px;background:#05101a;touch-action:none;cursor:crosshair}
+.bdBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.bdBar button{min-height:40px;padding:4px 2px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.bdBar button.on{border-color:var(--c);background:rgba(var(--k1),.2);color:var(--hi)}
+/* idee */
+.idGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.idGrid button{min-height:52px;padding:8px;border-radius:16px;border:1px solid var(--line);background:rgba(var(--k21),.35);color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;line-height:1.2}
+.idGrid button.go{grid-column:1/-1;border-color:var(--c);background:var(--soft);color:var(--hi)}
+/* benessere */
+.mdPick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:10px}
+.mdPick button{aspect-ratio:1;border-radius:50%;border:1px solid transparent;background:transparent;font-size:clamp(22px,6.6vw,30px);cursor:pointer;padding:0;line-height:1;filter:grayscale(.35);transition:transform .15s,filter .15s}
+.mdPick button.on{border-color:var(--c);background:rgba(var(--k1),.18);filter:none;transform:scale(1.1)}
+.mdHist{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;margin-top:10px;text-align:center}
+.mdHist span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mdHist b{font-size:15px;font-weight:400;color:var(--dim);min-height:20px}
+.mdHist small{font-size:10px;color:var(--dim)}
+.wtRow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.wtRow>button{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--c);background:transparent;color:var(--c);font-size:22px;line-height:1;cursor:pointer}
+.wtRow>button:last-child{background:var(--soft);color:var(--hi)}
+.wtGlasses{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.wtGlasses i{width:20px;height:28px;border:1.5px solid rgba(var(--k1),.55);border-top:0;border-radius:2px 2px 6px 6px;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:transparent;transition:background .3s}
+.wtGlasses i.on{background:linear-gradient(to top,var(--c) 75%,transparent 75%)}
+#brBox,#eyBox{gap:24px}
+.brK{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.brC{position:relative;width:min(64vw,280px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transform:scale(.55);
+  background:radial-gradient(circle,rgba(var(--k1),.55),rgba(var(--k1),.12) 62%,transparent 70%);box-shadow:0 0 0 2px rgba(var(--k1),.6),0 0 60px rgba(var(--k1),.45)}
+.brC b{font-size:46px;font-weight:300;color:var(--hi);font-variant-numeric:tabular-nums}
+.brT{font-size:24px;color:rgb(var(--k12));min-height:1.3em}
+.eyN{font-size:84px;font-weight:200;color:var(--hi);font-variant-numeric:tabular-nums;line-height:1}
+.eyT{font-size:22px;color:rgb(var(--k12))}
+.eyH{max-width:300px;margin:0;color:var(--dim);font-size:15px;line-height:1.4}
+.ovl .x{min-width:120px}
+/* routine */
+.rtL{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+/* meteo */
+.mtoNow{display:flex;align-items:center;gap:16px;margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(var(--k1),.17),rgba(var(--k1),.03))}
+.mtoNow .ic{font-size:46px;line-height:1}
+.mtoNow b{display:block;font-size:34px;font-weight:300;color:rgb(var(--k12))}
+.mtoNow small{color:var(--dim);font-size:14px}
+.pr .wi{flex:none;width:30px;text-align:center;font-size:21px}
+.pr .wr{flex:none;min-width:46px;font-size:12.5px;color:var(--c);text-align:right}
+#mtoOut .pr .num{flex:none;min-width:74px;text-align:right}
+.bq{font-size:13.5px;line-height:1.4;color:var(--ink);font-style:italic}
+/* accensione e segreti */
+.scN{margin:10px 0 0;color:rgb(var(--k12));font-size:15px}
+.scList{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.scList span{padding:6px 12px;border-radius:16px;border:1px dashed var(--line);color:var(--dim);font-size:13.5px;letter-spacing:.06em}
+.scList span.on{border-style:solid;border-color:var(--c);color:var(--hi);background:rgba(var(--k1),.14)}
+/* festa, allerta, capriola */
+body.party #stage{animation:partyBg .52s ease-in-out infinite alternate}
+@keyframes partyBg{to{filter:saturate(1.6) brightness(1.18)}}
+body.party .wrap{animation:partyBeat .484s ease-in-out infinite}
+@keyframes partyBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}}
+body.redalert::after{content:"";position:fixed;inset:0;z-index:118;pointer-events:none;animation:redFlash .9s ease-in-out infinite;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(255,30,50,.45))}
+@keyframes redFlash{50%{opacity:.15}}
+.wrap.spin{animation:wrapSpin 1.6s cubic-bezier(.45,0,.2,1)}
+@keyframes wrapSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(360deg) scale(.82)}100%{transform:rotate(720deg) scale(1)}}
+/* stili di spegnimento: ogni fotogramma dice tutto, così vince sulle regole del vecchio spegnimento */
+body.off-tv .wrap{animation:offTv 1.2s ease-in forwards}
+@keyframes offTv{0%{transform:scale(1,1);filter:brightness(1);opacity:1}40%{transform:scale(1.08,.03);filter:brightness(3);opacity:1}75%{transform:scale(.04,.02);filter:brightness(4);opacity:1}100%{transform:scale(0,0);filter:brightness(4);opacity:0}}
+body.off-imp .wrap{animation:offImp 1.6s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes offImp{0%{transform:rotate(0) scale(1);filter:brightness(1);opacity:1}70%{transform:rotate(600deg) scale(.18);filter:brightness(2.4);opacity:1}85%{transform:rotate(700deg) scale(.3);filter:brightness(2.4);opacity:1}100%{transform:rotate(760deg) scale(0);filter:brightness(1);opacity:0}}
+body.off-fade .wrap{animation:offFade 2.6s ease forwards}
+@keyframes offFade{0%{opacity:1;filter:blur(0);transform:scale(1)}100%{opacity:0;filter:blur(24px);transform:scale(1.15)}}
+body.off-tv #stage{transition-duration:.6s}
+@media (prefers-reduced-motion:reduce){.coin.flip-t,.coin.flip-c,.die.roll,body.party .wrap,body.party #stage,.wrap.spin{animation:none}}
+.dayC .bt{display:flex;gap:8px;flex-wrap:wrap}
+.dayC .bt button{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--c);cursor:pointer;font:inherit;font-size:14px}
+.dayC .bt button:first-child{border-color:var(--c);background:var(--soft);color:var(--hi)}
+.diceBox:has(.die:nth-child(3)) .die{font-size:44px}
+.gmBox{perspective:600px}
+#bgFx{transition:opacity 1.2s}
+body:not([data-boot="on"]) #bgFx{opacity:0}
+.hud.tr{pointer-events:auto;cursor:pointer}
 </style>
 <script>
 /* ---------- Aspetto: colori, sfondo, grandezza (prima che la pagina compaia) ---------- */
@@ -609,6 +735,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
 
   <main>
     <section id="stage">
+      <canvas id="bgFx" hidden aria-hidden="true"></canvas>
       <div class="hudRow">
         <button class="icon" id="menuBtn" type="button" title="Menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><circle cx="16.75" cy="16.75" r="3.3"/></svg></button>
         <div class="hud tl" aria-hidden="true"><div class="big" id="hudTime">--:--</div><div id="hudDate"></div></div>
@@ -684,6 +811,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <div id="lchips">
       <div id="timerChip" class="lc" role="timer" aria-live="off"><span id="tcIco" aria-hidden="true">⏱</span><b id="tcT">00:00</b><small id="tcL"></small><button type="button" id="tcX" aria-label="Ferma il timer">✕</button></div>
       <div id="modeChip" class="lc"><span aria-hidden="true">🎓</span><b id="mcT">Interrogazione</b><small id="mcL"></small><button type="button" id="mcX" aria-label="Chiudi la modalità di studio">✕</button></div>
+      <div id="sndChip" class="lc"><span class="ic" aria-hidden="true">🎵</span><b id="scT"></b><button type="button" id="scX" aria-label="Ferma i suoni">✕</button></div>
       <div id="cronoChip" class="lc" role="timer" aria-live="off"><span aria-hidden="true">⏲</span><b id="ccT">00:00</b><small>cronometro</small><button type="button" id="ccP" aria-label="Pausa">❚❚</button><button type="button" id="ccX" aria-label="Azzera il cronometro">✕</button></div>
       </div>
       <div class="barRow">
@@ -782,22 +910,34 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14.5a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18V5.5a2 2 0 0 1 2-2z"/><path d="M4 18a2.5 2.5 0 0 1 2.5-2.5H19M9 8h6M9 11h4"/></svg><span>Diario</span><small data-sub="diario"></small></button>
         <button class="tile" type="button" data-go="abitudini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.7-7-6.6 0-3.1 2-5.2 3.6-7 .4 1.8 1.4 3 2.6 3.6C11 7.3 12.4 4.6 15 3c-.3 2.6.7 4.4 2 6 1.2 1.4 2 3 2 5.2 0 4-3 6.8-7 6.8z"/><path d="M12 21c-1.7 0-3-1.2-3-2.9 0-1.6 1.3-2.7 3-4.6 1.7 1.9 3 3 3 4.6 0 1.7-1.3 2.9-3 2.9z"/></svg><span>Abitudini</span><small data-sub="abitudini"></small></button>
         <button class="tile" type="button" data-go="compleanni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16M5 20.5v-7a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5v7"/><path d="M5 15.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M8.5 12V9M12 12V9M15.5 12V9"/><path d="M8.5 6.5c-.6-.8 0-1.8.0-1.8s.6 1 0 1.8zM12 6.5c-.6-.8 0-1.8 0-1.8s.6 1 0 1.8zM15.5 6.5c-.6-.8 0-1.8 0-1.8s.6 1 0 1.8z"/></svg><span>Compleanni</span><small data-sub="compleanni"></small></button>
+        <button class="tile" type="button" data-go="benessere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M7.5 12.2h2.4l1.2-2 1.8 4 1.2-2h2.4"/></svg><span>Benessere</span><small data-sub="benessere"></small></button>
+        <button class="tile" type="button" data-go="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18h17M7 18a5 5 0 0 1 10 0M12 8V4.8M5.8 11.1 4.3 9.6M18.2 11.1l1.5-1.5M8.5 21h7"/></svg><span>Routine</span><small data-sub="routine"></small></button>
+        <button class="tile" type="button" data-go="memoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/><circle cx="12" cy="12" r="2"/></svg><span>Memoria</span><small data-sub="memoria"></small></button>
       </div>
       <h3 class="tSec">Strumenti</h3>
       <div class="tiles">
         <button class="tile" type="button" data-go="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7.5h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5v2.5M8.5 18.5h.01M12 18.5h.01"/></svg><span>Calcolatrice</span><small data-sub="calc"></small></button>
         <button class="tile" type="button" data-go="conv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13.5M14 4.5L17.5 8 14 11.5M20 16H6.5M10 12.5L6.5 16l3.5 3.5"/></svg><span>Convertitore</span><small data-sub="conv"></small></button>
-        <button class="tile" type="button" data-go="sorteggio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="2.6"/></svg><span>Sorteggio</span><small data-sub="sorteggio"></small></button>
         <button class="tile" type="button" data-go="scopri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5M8 8.5c.6-.9 1.5-1.4 2.5-1.5"/></svg><span>Scopri</span><small data-sub="scopri"></small></button>
         <button class="tile" type="button" data-go="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.3 4.8M3.5 12l1.3 1.3 2.5-2.5M3.5 18l1.3 1.3 2.5-2.5"/></svg><span>Note e liste</span><small data-sub="note"></small></button>
         <button class="tile" type="button" data-go="comandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M7.5 14h9"/></svg><span>Comandi e tasti</span><small data-sub="comandi"></small></button>
+        <button class="tile" type="button" data-go="meteo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10a3.6 3.6 0 0 0 .5-7.2 5 5 0 0 0-9.7-1.2A4.1 4.1 0 0 0 7 19z"/><path d="M16 3.5V5M20.2 5.4l-1 1M21.8 9.6h-1.5"/></svg><span>Meteo</span><small data-sub="meteo"></small></button>
+      </div>
+      <h3 class="tSec">Divertimento</h3>
+      <div class="tiles">
+        <button class="tile" type="button" data-go="giochi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4.6"/><path d="M8 5.8v4.4M5.8 8h4.4"/><rect x="11.5" y="11.5" width="9" height="9" rx="2.2"/><path d="M14.6 14.6h.01M17.4 17.4h.01" stroke-width="2.5"/></svg><span>Giochi</span><small data-sub="giochi"></small></button>
+        <button class="tile" type="button" data-go="lavagna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="13.5" rx="2.2"/><path d="M6.5 13c1.4-2.8 2.9-3.8 3.9-1.9s2.5.9 4-2c.6-1.1 1.4-1.6 3-1.1M9 21l3-4 3 4"/></svg><span>Lavagna</span><small data-sub="lavagna"></small></button>
+        <button class="tile" type="button" data-go="idee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18h5.6M10.2 21h3.6M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>Idee</span><small data-sub="idee"></small></button>
+        <button class="tile" type="button" data-go="suoni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5v-3.5a8 8 0 0 1 16 0v3.5"/><rect x="3" y="14.5" width="4.6" height="6.5" rx="1.8"/><rect x="16.4" y="14.5" width="4.6" height="6.5" rx="1.8"/></svg><span>Suoni</span><small data-sub="suoni"></small></button>
+        <button class="tile" type="button" data-go="sorteggio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="2.6"/></svg><span>Sorteggio</span><small data-sub="sorteggio"></small></button>
+        <button class="tile" type="button" data-act="festa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5 8.6 8.4l7.1 7.1z"/><path d="M13.5 3.8c-.4 1.6 1.2 2.1.8 3.9M18.2 9.8c1.6-.4 2.6.6 2.4 2.1M15.6 3h.01M20.6 6.2h.01M21 15.5h.01M11 7.5h.01" /></svg><span>Festa</span><small data-sub="festa"></small></button>
       </div>
       <h3 class="tSec">Jarvis</h3>
       <div class="tiles">
         <button class="tile" type="button" data-go="aspetto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg><span>Aspetto</span><small data-sub="aspetto"></small></button>
         <button class="tile" type="button" data-go="jarvis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span>Jarvis</span><small data-sub="jarvis"></small></button>
         <button class="tile" type="button" data-go="voce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span>Voce</span><small data-sub="voce"></small></button>
-        <button class="tile" type="button" data-go="memoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/><circle cx="12" cy="12" r="2"/></svg><span>Memoria</span><small data-sub="memoria"></small></button>
+        <button class="tile" type="button" data-go="avvio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v7.5"/><path d="M6.6 6.8a7.6 7.6 0 1 0 10.8 0"/></svg><span>Accensione</span><small data-sub="avvio"></small></button>
         <button class="tile" type="button" data-go="chiavi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14.5 8.5l2 2"/></svg><span>Chiavi</span><small data-sub="chiavi"></small></button>
         <button class="tile" type="button" data-go="guida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20M9.8 8.3a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5M12 14.6h.01"/></svg><span>Cosa posso dire</span><small data-sub="guida"></small></button>
       </div>
@@ -807,7 +947,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
         <button class="tile" type="button" data-go="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg><span>Privacy</span><small data-sub="privacy"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.4</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.5</p>
     </section>
 
     <section class="pg" data-pg="diario">
@@ -939,6 +1079,127 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <p class="note">Toccalo, o di' «nascondi», e lo schermo diventa nero all'istante. Tocca lo schermo per tornare: se hai un codice, Jarvis te lo chiede.</p>
     </section>
 
+    <section class="pg" data-pg="giochi">
+      <div class="gmRow">
+        <div class="gmBox">
+          <button type="button" class="coin" id="coin" aria-label="Lancia la moneta"><span class="cF">T</span><span class="cB">C</span></button>
+          <div class="gmOut" id="coinOut" aria-live="polite"></div>
+          <button class="btn" type="button" id="coinBtn">Lancia la moneta</button>
+        </div>
+        <div class="gmBox">
+          <div class="diceBox" id="diceBox"><span class="die">⚄</span></div>
+          <div class="gmOut" id="diceSum" aria-live="polite"></div>
+          <div class="opts seg" id="diceN"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
+          <button class="btn" type="button" id="diceBtn">Tira i dadi</button>
+        </div>
+      </div>
+      <h3>Curiosità del giorno</h3>
+      <div class="dayC"><p id="gmFact"></p><div class="bt"><button type="button" id="gmFactSay">▶ Dimmela</button><button type="button" id="gmMore">Un'altra</button></div></div>
+      <h3>Frase del giorno</h3>
+      <div class="dayC"><p id="gmQuote"></p><small id="gmQuoteBy"></small><div class="bt"><button type="button" id="gmQuoteSay">▶ Dimmela</button></div></div>
+      <p class="note">A voce: «testa o croce», «tira due dadi», «curiosità del giorno», «frase del giorno».</p>
+    </section>
+
+    <section class="pg" data-pg="suoni">
+      <h3>Suoni per studiare</h3>
+      <p class="note" style="margin-top:4px">Un sottofondo che copre i rumori e aiuta a concentrarsi. Quando Jarvis parla o ti ascolta, si abbassa da solo.</p>
+      <div class="sdGrid" id="sdGrid"></div>
+      <label for="sdVol">Volume</label>
+      <input id="sdVol" type="range" min="5" max="100" step="5" data-nosave style="padding:0;border:0;background:none;accent-color:var(--c)">
+      <label for="sdMin">Si spegne da solo</label>
+      <select id="sdMin" data-nosave><option value="0">Mai</option><option value="15">Dopo 15 minuti</option><option value="25">Dopo 25 minuti</option><option value="45">Dopo 45 minuti</option><option value="60">Dopo un'ora</option></select>
+      <p class="note">Su iPhone i suoni continuano solo con Jarvis aperto e lo schermo acceso.</p>
+      <h3>Metronomo</h3>
+      <div class="mtBox">
+        <div class="mtDots" id="mtDots"></div>
+        <div class="mtVal" id="mtVal">100 battiti al minuto</div>
+        <div class="mtRow"><button type="button" id="mtMinus" aria-label="Più lento">−5</button><input id="mtBpm" type="range" min="40" max="208" step="1" data-nosave aria-label="Battiti al minuto" style="padding:0;border:0;background:none;accent-color:var(--c)"><button type="button" id="mtPlus" aria-label="Più veloce">+5</button></div>
+        <div class="opts seg c4" id="mtBpb"><button type="button" data-v="2">2/4</button><button type="button" data-v="3">3/4</button><button type="button" data-v="4">4/4</button><button type="button" data-v="6">6/8</button></div>
+        <div class="three" style="grid-template-columns:2fr 1fr"><button class="btn" type="button" id="mtGo">▶ Avvia</button><button class="btn" type="button" id="mtTap">Tocca il ritmo</button></div>
+      </div>
+      <p class="note">A voce: «metti la pioggia», «metronomo a 90», «ferma il metronomo».</p>
+      <h3>Stile dei suoni di Jarvis</h3>
+      <div class="opts c4" data-set="sfxStyle"><button type="button" data-val="classico">Classico</button><button type="button" data-val="cristallo">Cristallo</button><button type="button" data-val="morbido">Morbido</button><button type="button" data-val="retro">Retrò</button></div>
+      <label>Prova gli effetti</label>
+      <div class="sug" id="sfxTry"><button type="button" data-k="on">Accensione</button><button type="button" data-k="good">Fatto</button><button type="button" data-k="notify">Avviso</button><button type="button" data-k="coin">Moneta</button><button type="button" data-k="dice">Dadi</button><button type="button" data-k="water">Acqua</button><button type="button" data-k="magic">Magia</button><button type="button" data-k="whoosh">Giro</button><button type="button" data-k="off">Spegnimento</button></div>
+    </section>
+
+    <section class="pg" data-pg="lavagna">
+      <div class="bdTools">
+        <div class="bdColors" id="bdColors"><button type="button" data-c="#19c3ff" aria-label="Azzurro"></button><button type="button" data-c="#ffffff" aria-label="Bianco"></button><button type="button" data-c="#ff4d6d" aria-label="Rosso"></button><button type="button" data-c="#ffd166" aria-label="Giallo"></button><button type="button" data-c="#06d6a0" aria-label="Verde"></button><button type="button" data-c="#b388ff" aria-label="Viola"></button></div>
+        <div class="bdSizes" id="bdSizes"><button type="button" data-s="3" aria-label="Tratto fine"><i style="width:4px;height:4px"></i></button><button type="button" data-s="6" aria-label="Tratto medio"><i style="width:8px;height:8px"></i></button><button type="button" data-s="14" aria-label="Tratto grosso"><i style="width:14px;height:14px"></i></button></div>
+      </div>
+      <canvas id="bdCanvas" class="bdCanvas" aria-label="Lavagna: disegna con il dito"></canvas>
+      <div class="bdBar"><button type="button" id="bdErase">🧽 Gomma</button><button type="button" id="bdUndo">↶ Indietro</button><button type="button" id="bdClear">🗑 Cancella</button><button type="button" id="bdSave">⬆︎ Salva</button></div>
+      <p class="note">Il disegno resta qui anche se chiudi Jarvis. Con «Salva» lo mandi alle Foto o a un amico.</p>
+    </section>
+
+    <section class="pg" data-pg="idee">
+      <p class="lead">Non sai cosa fare, cosa regalare o cosa disegnare? Jarvis ti dà qualche idea.</p>
+      <label for="idIn">Dettagli (facoltativo)</label>
+      <input id="idIn" type="text" data-nosave autocomplete="off" placeholder="es. per mia sorella di 10 anni, piove, siamo in 4…">
+      <div class="idGrid" id="idGrid"></div>
+    </section>
+
+    <section class="pg" data-pg="benessere">
+      <h3>Come ti senti oggi?</h3>
+      <div class="mdPick" id="mdPick"></div>
+      <div class="mdHist" id="mdHist"></div>
+      <h3>Respirazione guidata</h3>
+      <div class="opts seg" id="brKinds"><button type="button" data-v="calma">Calma</button><button type="button" data-v="quadrata">Quadrata</button><button type="button" data-v="478">4-7-8</button></div>
+      <div class="opts seg" id="brMins" style="margin-top:8px"><button type="button" data-v="1">1 minuto</button><button type="button" data-v="3">3 minuti</button><button type="button" data-v="5">5 minuti</button></div>
+      <div class="row"><button class="btn" type="button" id="brGo">Respiriamo</button></div>
+      <p class="note">Segui il cerchio: si gonfia quando inspiri e si sgonfia quando espiri. Aiuta prima di una verifica o per addormentarti.</p>
+      <h3>Acqua</h3>
+      <div class="wtRow"><button type="button" id="wtMinus" aria-label="Un bicchiere in meno">−</button><div class="wtGlasses" id="wtGlasses"></div><button type="button" id="wtPlus" aria-label="Ho bevuto un bicchiere">+</button></div>
+      <p class="note" id="wtN" style="text-align:center"></p>
+      <label class="chk" for="wtOn"><input id="wtOn" type="checkbox" data-nosave> Jarvis mi ricorda di bere</label>
+      <select id="wtEvery" data-nosave aria-label="Ogni quanto" style="margin-top:6px"><option value="1">Ogni ora</option><option value="1.5">Ogni ora e mezza</option><option value="2">Ogni 2 ore</option><option value="3">Ogni 3 ore</option></select>
+      <h3>Pausa per gli occhi</h3>
+      <label class="chk" for="eyOn"><input id="eyOn" type="checkbox" data-nosave> Ogni 20 minuti di Jarvis acceso, una pausa di 20 secondi</label>
+      <p class="note">Guarda qualcosa di lontano per 20 secondi: gli occhi si riposano. I promemoria funzionano con Jarvis aperto.</p>
+    </section>
+
+    <section class="pg" data-pg="routine">
+      <p class="lead">Una frase e Jarvis ti racconta tutto quello che ti serve.</p>
+      <h3>Mattino · «buongiorno»</h3>
+      <div class="rtL" id="rtM"></div>
+      <h3>Sera · «routine della sera»</h3>
+      <div class="rtL" id="rtS"></div>
+      <h3>«Buonanotte»</h3>
+      <div class="rtL" id="rtN"></div>
+      <p class="note">«Buongiorno» fa partire la routine solo la mattina. Puoi anche dire «routine del mattino» a qualsiasi ora.</p>
+    </section>
+
+    <section class="pg" data-pg="meteo">
+      <div id="mtoOut"></div>
+      <p class="note">A voce: «che tempo farà sabato?». Puoi toccare la temperatura vicino al cerchio per aprire questa pagina.</p>
+    </section>
+
+    <section class="pg" data-pg="avvio">
+      <h3>Accensione</h3>
+      <div class="opts c2" data-set="bootStyle">
+        <button type="button" data-val="classico"><b>Classico</b><small>Il controllo dei sistemi, poi il cerchio</small></button>
+        <button type="button" data-val="cinema"><b>Cinema</b><small>Più sistemi, come nei film</small></button>
+        <button type="button" data-val="diretto"><b>Diretto</b><small>Subito il cerchio, senza elenco</small></button>
+        <button type="button" data-val="silenzioso"><b>Silenzioso</b><small>Senza suoni né lampi</small></button>
+      </div>
+      <h3>Velocità</h3>
+      <div class="opts c3" data-set="bootSpeed"><button type="button" data-val="lenta">Lenta</button><button type="button" data-val="normale">Normale</button><button type="button" data-val="veloce">Veloce</button></div>
+      <h3>Spegnimento</h3>
+      <div class="opts c2" data-set="offStyle">
+        <button type="button" data-val="classico"><b>Classico</b><small>I cerchi si sciolgono nel blu</small></button>
+        <button type="button" data-val="tv"><b>Vecchia TV</b><small>Si chiude in una riga di luce</small></button>
+        <button type="button" data-val="imp"><b>Implosione</b><small>Gira e sparisce nel centro</small></button>
+        <button type="button" data-val="fade"><b>Dissolvenza</b><small>Svanisce piano piano</small></button>
+      </div>
+      <div class="row"><button class="btn" type="button" id="bpTryOff">Prova: spegni e riaccendi</button></div>
+      <h3>Comandi segreti</h3>
+      <p class="note" style="margin-top:4px">Jarvis conosce alcune frasi segrete. Una te la diciamo: «protocollo festa». Le altre… scoprile tu!</p>
+      <p class="scN" id="scN"></p>
+      <div class="scList" id="scList"></div>
+    </section>
+
     <section class="pg" data-pg="profilo">
       <div class="pTop"><span class="ava big" id="pAva2">J</span></div>
       <label for="sName">Il tuo nome</label>
@@ -977,6 +1238,10 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <div class="opts" data-set="size"><button type="button" data-val="piccola">Piccola</button><button type="button" data-val="normale">Normale</button><button type="button" data-val="grande">Grande</button></div>
       <h3>Animazioni</h3>
       <div class="opts" data-set="anim"><button type="button" data-val="leggere">Leggere</button><button type="button" data-val="normali">Normali</button><button type="button" data-val="vivaci">Vivaci</button></div>
+      <h3>Sfondo animato</h3>
+      <div class="opts c4 seg" data-set="bgFx"><button type="button" data-val="nessuno">Nessuno</button><button type="button" data-val="stelle">Stelle</button><button type="button" data-val="particelle">Particelle</button><button type="button" data-val="pioggia">Codice</button><button type="button" data-val="onde">Onde</button><button type="button" data-val="neve">Neve</button><button type="button" data-val="bolle">Bolle</button></div>
+      <h3>Al tocco</h3>
+      <label class="chk" for="sSparks"><input id="sSparks" type="checkbox"> Scintille dove tocchi lo schermo</label>
       <p class="note">Jarvis cambia subito: lo vedi qui sopra.</p>
     </section>
 
@@ -1246,6 +1511,9 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
 <div id="alarmBox" class="ovl" hidden role="alertdialog" aria-label="Sveglia"><div class="alT" id="alT">07:00</div><div class="alL" id="alL">Sveglia</div><div class="alBtns"><button class="btn" type="button" id="alStop">Spegni la sveglia</button><button class="btn ghost" type="button" id="alSnz">Altri 5 minuti</button></div></div>
 <div id="veilBox" hidden aria-label="Schermo nascosto: tocca per tornare"><p>Tocca per tornare</p></div>
 <div id="pinBox" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Codice segreto"><h2 id="pinT">Jarvis è protetto</h2><p class="pinS" id="pinS"></p><div id="pinDots"><i></i><i></i><i></i><i></i></div><p id="pinErr" aria-live="assertive"></p><div id="pinPad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="nb" disabled></button><button type="button" data-k="0">0</button><button type="button" class="nb" data-k="⌫" aria-label="Cancella">⌫</button></div><div class="pinL"><button type="button" id="pinCancel" hidden>Annulla</button><button type="button" id="pinForgot" hidden>Ho dimenticato il codice</button></div></div>
+<canvas id="fxTop" aria-hidden="true"></canvas>
+<div id="brBox" class="ovl" hidden role="dialog" aria-label="Respirazione guidata"><div class="brK" id="brK">Respirazione</div><div class="brC" id="brC"><b id="brN"></b></div><div class="brT" id="brT" aria-live="polite">Pronti…</div><button class="btn ghost x" type="button" id="brX">Basta così</button></div>
+<div id="eyBox" class="ovl" hidden role="dialog" aria-label="Pausa per gli occhi"><div class="eyT" id="eyT">Pausa per gli occhi</div><div class="eyN" id="eyN">20</div><p class="eyH">Guarda qualcosa di lontano, per esempio fuori dalla finestra, finché il numero arriva a zero.</p><button class="btn ghost x" type="button" id="eyX">Salta</button></div>
 <div id="nightBox" class="ovl" hidden aria-label="Orologio da comodino"><div class="nT" id="nT">00:00</div><div class="nD" id="nD"></div><div class="nA" id="nA"></div><div class="nH">Tocca due volte per uscire</div></div>
 
 <script>
@@ -1254,7 +1522,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:false, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese', micSnd:'morbido', len:'normale', nicks:'', moody:false, pFood:'', pMovie:'', pMusic:'', pTeam:'', pHobby:'', pAnimal:'', pColor:'', pSubj:'', quick:['scuola', 'compiti', 'meteo', 'timer10'], veilBtn:true, pin:''};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:false, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese', micSnd:'morbido', len:'normale', nicks:'', moody:false, pFood:'', pMovie:'', pMusic:'', pTeam:'', pHobby:'', pAnimal:'', pColor:'', pSubj:'', quick:['scuola', 'compiti', 'meteo', 'timer10'], veilBtn:true, pin:'', bgFx:'nessuno', sparks:false, sfxStyle:'classico', bootStyle:'classico', bootSpeed:'normale', offStyle:'classico', studyVol:60, studyMin:0, bpm:100, bpb:4, water:false, waterH:2, eyes:false};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -1280,7 +1548,7 @@ const log = $('log'), statusEl = $('status');
 let state = 'idle';
 const STAT = {idle:'Tocca per parlare', listening:'In ascolto…', thinking:'Sto pensando…', speaking:'Sto parlando…'};
 function setState(s, msg){
-  state = s; document.body.dataset.state = s;
+  state = s; document.body.dataset.state = s; studyDuck(s);
   statusEl.textContent = msg || STAT[s] || '';
   target = {idle:1, listening:1.8, thinking:6, speaking:2.4, error:.6}[s] || 1;
   if(document.body.dataset.boot === 'standby') target = .25;
@@ -1940,6 +2208,7 @@ Timer: ${timer ? 'attivo, ' + timerLabel().toLowerCase() + ', mancano ' + mmss(t
 
 ${plusCtx()}
 ${plus2Ctx()}
+${plus3Ctx()}
 ${modeTxt()}
 COME USI LA MEMORIA
 - Quando ti dice qualcosa che vale la pena ricordare (il nome, chi è, il lavoro, persone importanti, gusti, abitudini, progetti, obiettivi, impegni) o ti chiede di ricordare qualcosa, salvalo con una riga [RICORDA] per ogni fatto: una frase breve e chiara che si capisca anche da sola, con le date scritte per intero.
@@ -1970,9 +2239,10 @@ ${mode === 'ask' ? `INFORMAZIONI AGGIORNATE
 Quando ti chiede cosa c'è in una lista o nelle note, rispondi in [VOCE] in breve e scrivi l'elenco completo in [TESTO]. Usa [RICORDA] solo per fatti su chi ti parla, non per liste, note o promemoria.
 ${PLUS_FMT}
 ${PLUS2_FMT}
+${PLUS3_FMT}
 Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
 }
-const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI|TIMER|LISTA|TOGLINOTA|TOGLI|SVUOTA|NOTA|TRADUZIONE|COMPITO|FATTO|VERIFICA|EVENTO|PROMEMORIA|SVEGLIA|MAZZO|CARTA|VOTO|FINE|DIARIO|COMPLEANNO|ABITUDINE|OBIETTIVO|PUNTEGGIO';
+const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI|TIMER|LISTA|TOGLINOTA|TOGLI|SVUOTA|NOTA|TRADUZIONE|COMPITO|FATTO|VERIFICA|EVENTO|PROMEMORIA|SVEGLIA|MAZZO|CARTA|VOTO|FINE|DIARIO|COMPLEANNO|ABITUDINE|OBIETTIVO|PUNTEGGIO|UMORE|ACQUA';
 function parse(raw){
   raw = String(raw || '');
   const o = {heard:'', voice:'', trad:'', text:'', remember:[], forget:[], listAdd:[], listDel:[], listClear:[], noteAdd:[], noteDel:[], x:{}};
@@ -2162,7 +2432,7 @@ async function turn(parts, typed, bubble, voiced){
   };
   try{
     const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
-    const sc = schoolCmd(parts) || plusCmd2(parts) || plusCmd(parts) || localCmd(parts); offer = null;
+    const sc = schoolCmd(parts) || plusCmd2(parts) || plusCmd3(parts) || plusCmd(parts) || localCmd(parts); offer = null;
     if(sc && sc.prep){ setState('thinking', 'Cerco su Wikipedia…'); await sc.prep(sc); }
     const canSearch = !sc && !!S.search && keys().length > 0;
     let raw, searched = false;
@@ -2193,7 +2463,8 @@ async function turn(parts, typed, bubble, voiced){
     hist = hist.slice(-60); store.set('jarvis.history', hist);
     if(shown) live.remove();
     const jm = addJarvis(p.voice, p.text, p.trad, p);
-    applyMemory(p); applyLists(p); applyTimer(p); applyPlus2(p); applyPlus(p);
+    applyMemory(p); applyLists(p); applyTimer(p); applyPlus2(p); applyPlus3(p); applyPlus(p);
+    if(sc && sc.after) sc.after();
     countTurn(!typed || voiced, run.model, !!p.tr);
     busy = false; setTimeout(nextPending, 0);
     /* riga dei tempi: serve a capire dove si perde tempo */
@@ -2579,6 +2850,7 @@ const GUIDE = [
   ['Compiti e verifiche', [['segna i compiti di matematica: esercizi 3 e 4 a pagina 52'], ['che compiti ho per domani?'], ['ho finito i compiti di storia'], ['venerdì ho la verifica di francese sui verbi']]],
   ['Jarvis e strumenti', [['quanto fa 18 per 7?'], ['il 15 percento di 80'], ['quanti euro sono 50 franchi?'], ['scegli a caso tra pizza, sushi e hamburger'], ['cerca su Wikipedia i buchi neri'], ['oggi nella storia'], ['facciamo un quiz di inglese sugli animali'], ['ripeti più piano', 'riascolti l\'ultima risposta'], ['nascondi', 'schermo nero all\'istante']]],
   ['Io', [['scrivi nel diario che oggi ho preso 6 in matematica'], ['il compleanno di Marco è il 3 marzo'], ['nuova abitudine: leggere 20 minuti'], ['ho letto 20 minuti', 'segna l\'abitudine di oggi'], ['il mio obiettivo di oggi è finire il libro']]],
+  ['Divertimento e benessere', [['testa o croce'], ['tira due dadi'], ['curiosità del giorno'], ['frase del giorno'], ['metti la pioggia', 'suoni per studiare'], ['metronomo a 90'], ['respiriamo', 'respirazione guidata'], ['ho bevuto un bicchiere d\'acqua'], ['oggi sono felice', 'l\'umore del giorno'], ['buongiorno', 'la routine del mattino'], ['routine della sera'], ['buonanotte'], ['protocollo festa', 'il primo comando segreto: ce ne sono altri quattro']]],
   ['Tempo', [['metti la sveglia alle 7 dal lunedì al venerdì'], ['orologio da comodino', 'schermo nero con l\'ora, per la notte'], ['fai partire il cronometro'], ['ferma il cronometro'], ['ricordami alle 18 di chiamare la nonna'], ['quanto manca alle vacanze?'], ['apri il calendario']]],
   ['Jarvis', [['silenzio', 'risponde solo per scritto'], ['parla', 'torna a rispondere a voce'], ['spegniti']]]
 ];
@@ -3914,8 +4186,699 @@ document.querySelectorAll('#cvCats button').forEach(b => b.onclick = () => { cvC
 $('cvSwap').onclick = () => { const a = $('cvFrom').value; $('cvFrom').value = $('cvTo').value; $('cvTo').value = a; convCalc(); sfx('tap'); };
 segTabs('enTabs', '.enP');
 
+/* ======================= 3.5 · divertimento, effetti e benessere ======================= */
+var studyNodes = null, studyDuckK = 1;            /* var: li legge anche setState, che parte prima di questo modulo */
+let moods = store.get('jarvis.moods', {}), water = store.get('jarvis.water', null), secrets = store.get('jarvis.secrets', []), board = store.get('jarvis.board', null);
+let partyOn = 0, partyT = 0, metro = null, eyeMs = store.get('jarvis.eyeMs', 0), eyeOn = false, brOn = null, coinBusy = false;
+Object.assign(PSTORE, {moods:() => moods, water:() => water, secrets:() => secrets});
+const dayIdx = n => { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) * 7 + d.getFullYear() + (n || 0); };
+
+/* ---- curiosità e frase del giorno ---- */
+const FACTS = [
+  ['Il miele non scade mai: nelle tombe egizie se n\'è trovato di ancora commestibile.', 'Honey never spoils: edible honey has been found in ancient Egyptian tombs.'],
+  ['Il polpo ha tre cuori e il sangue blu.', 'An octopus has three hearts and blue blood.'],
+  ['Su Venere un giorno dura più di un anno.', 'On Venus, a day lasts longer than a year.'],
+  ['Le banane sono bacche, le fragole invece no.', 'Bananas are berries, but strawberries are not.'],
+  ['D\'estate la Torre Eiffel può crescere di circa 15 centimetri, perché il ferro si dilata con il caldo.', 'In summer the Eiffel Tower can grow about fifteen centimetres, because the iron expands in the heat.'],
+  ['La balenottera azzurra è l\'animale più grande mai esistito, più grande di qualsiasi dinosauro.', 'The blue whale is the largest animal that has ever lived, bigger than any dinosaur.'],
+  ['Le lontre marine si tengono per mano quando dormono, per non allontanarsi.', 'Sea otters hold hands while they sleep, so they don\'t drift apart.'],
+  ['Un fulmine è circa cinque volte più caldo della superficie del Sole.', 'A bolt of lightning is about five times hotter than the surface of the Sun.'],
+  ['Gli squali esistono da prima degli alberi.', 'Sharks have been around for longer than trees.'],
+  ['La galleria di base del San Gottardo, 57 chilometri, è la galleria ferroviaria più lunga del mondo.', 'The Gotthard Base Tunnel, 57 kilometres long, is the longest railway tunnel in the world.'],
+  ['Le formiche non hanno polmoni: respirano attraverso piccoli fori sul corpo.', 'Ants have no lungs: they breathe through tiny holes in their bodies.'],
+  ['Il cervello usa circa un quinto di tutta l\'energia del corpo.', 'Your brain uses about a fifth of all your body\'s energy.'],
+  ['Su Marte i tramonti sono azzurri.', 'On Mars, sunsets are blue.'],
+  ['Le stelle marine non hanno un cervello.', 'Starfish don\'t have a brain.'],
+  ['Gli Aztechi usavano i semi di cacao come moneta.', 'The Aztecs used cocoa beans as money.'],
+  ['Le impronte digitali dei koala sono quasi uguali alle nostre.', 'Koala fingerprints are almost identical to ours.'],
+  ['La Grande Muraglia cinese non si vede a occhio nudo dallo spazio: è troppo stretta.', 'The Great Wall of China can\'t be seen from space with the naked eye: it\'s far too narrow.'],
+  ['Un anno su Mercurio dura solo 88 giorni.', 'A year on Mercury lasts only 88 days.'],
+  ['Le farfalle sentono i sapori con le zampe.', 'Butterflies taste with their feet.'],
+  ['Un neonato ha circa 300 ossa, un adulto 206: crescendo alcune si uniscono.', 'A newborn baby has about 300 bones and an adult has 206: some of them fuse as we grow.'],
+  ['La luce del Sole impiega circa 8 minuti ad arrivare sulla Terra.', 'Sunlight takes about eight minutes to reach the Earth.'],
+  ['I gatti non sentono il sapore dolce.', 'Cats can\'t taste sweetness.'],
+  ['L\'Everest cresce ancora di qualche millimetro ogni anno.', 'Mount Everest is still growing by a few millimetres every year.'],
+  ['La giraffa ha nel collo lo stesso numero di vertebre di una persona: sette.', 'A giraffe has the same number of neck bones as a person: seven.'],
+  ['Un cucchiaino di stella di neutroni peserebbe miliardi di tonnellate.', 'A teaspoon of a neutron star would weigh billions of tonnes.'],
+  ['I delfini si chiamano a vicenda con un fischio tutto loro, come un nome.', 'Dolphins call each other with their own special whistle, like a name.'],
+  ['Le api si spiegano dove sono i fiori ballando.', 'Bees tell each other where the flowers are by dancing.'],
+  ['Il ghiaccio galleggia perché è più leggero dell\'acqua liquida.', 'Ice floats because it is lighter than liquid water.'],
+  ['La Svizzera ha quattro lingue nazionali: tedesco, francese, italiano e romancio.', 'Switzerland has four national languages: German, French, Italian and Romansh.'],
+  ['Gli elefanti sono tra i pochi animali che si riconoscono allo specchio.', 'Elephants are among the few animals that recognise themselves in a mirror.']
+];
+const QUOTES = [
+  ['Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.', 'You were not made to live like brutes, but to follow virtue and knowledge.', 'Dante Alighieri'],
+  ['La fantasia è più importante della conoscenza.', 'Imagination is more important than knowledge.', 'Albert Einstein'],
+  ['La vita è come andare in bicicletta: per restare in equilibrio devi muoverti.', 'Life is like riding a bicycle: to keep your balance, you must keep moving.', 'Albert Einstein'],
+  ['Fai o non fare. Non c\'è provare.', 'Do or do not. There is no try.', 'Yoda'],
+  ['Le grandi cose non si fanno d\'impulso, ma con una serie di piccole cose messe insieme.', 'Great things are not done by impulse, but by a series of small things brought together.', 'Vincent van Gogh'],
+  ['Il genio è uno per cento ispirazione e novantanove per cento sudore.', 'Genius is one per cent inspiration and ninety-nine per cent perspiration.', 'Thomas Edison'],
+  ['Il cammino di mille miglia comincia con un passo.', 'A journey of a thousand miles begins with a single step.', 'Lao Tzu'],
+  ['Non si vede bene che col cuore. L\'essenziale è invisibile agli occhi.', 'One sees clearly only with the heart. What is essential is invisible to the eye.', 'Antoine de Saint-Exupéry'],
+  ['Non tutti quelli che vagano si sono persi.', 'Not all those who wander are lost.', 'J.R.R. Tolkien'],
+  ['Nessun uomo è un\'isola.', 'No man is an island.', 'John Donne'],
+  ['Carpe diem: cogli l\'attimo.', 'Carpe diem: seize the day.', 'Orazio'],
+  ['Ad astra per aspera: alle stelle, attraverso le difficoltà.', 'Ad astra per aspera: to the stars, through difficulties.', 'motto latino'],
+  ['Conosci te stesso.', 'Know thyself.', 'tempio di Delfi'],
+  ['Verso l\'infinito e oltre!', 'To infinity and beyond!', 'Buzz Lightyear'],
+  ['Io sono Iron Man.', 'I am Iron Man.', 'Tony Stark'],
+  ['Che la Forza sia con te.', 'May the Force be with you.', 'Star Wars'],
+  ['Hakuna matata: vivi e lascia vivere, senza pensieri.', 'Hakuna matata: no worries.', 'Il re leone'],
+  ['Sbagliando s\'impara.', 'We learn from our mistakes.', 'proverbio'],
+  ['Chi va piano va sano e va lontano.', 'Slow and steady goes a long way.', 'proverbio'],
+  ['Roma non è stata costruita in un giorno.', 'Rome wasn\'t built in a day.', 'proverbio'],
+  ['Chi trova un amico trova un tesoro.', 'Whoever finds a friend finds a treasure.', 'proverbio'],
+  ['Dopo la pioggia viene il sereno.', 'After the rain comes the sunshine.', 'proverbio'],
+  ['Volere è potere.', 'Where there\'s a will, there\'s a way.', 'proverbio'],
+  ['Meglio tardi che mai.', 'Better late than never.', 'proverbio']
+];
+const factToday = () => FACTS[dayIdx() % FACTS.length], quoteToday = () => QUOTES[dayIdx(3) % QUOTES.length];
+
+/* ---- moneta e dadi ---- */
+const DIE = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+function coinFlip(){
+  if(coinBusy) return null; coinBusy = true;
+  const r = Math.random() < .5 ? 'testa' : 'croce', c = $('coin');
+  sfx('coin');
+  if(c){ c.classList.remove('flip-t', 'flip-c'); void c.offsetWidth; c.classList.add(r === 'testa' ? 'flip-t' : 'flip-c'); }
+  setTimeout(() => { coinBusy = false; if($('coinOut')) $('coinOut').textContent = r === 'testa' ? 'Testa!' : 'Croce!'; }, 1300);
+  if($('coinOut')) $('coinOut').textContent = '';
+  bump('coins'); return r;
+}
+let diceN = 1;
+function rollDice(n){
+  n = Math.max(1, Math.min(6, n || diceN));
+  const v = Array.from({length:n}, () => 1 + Math.floor(Math.random() * 6));
+  sfx('dice'); bump('dice');
+  const box = $('diceBox');
+  if(box){
+    box.textContent = ''; const ds = v.map(() => { const d = el('span', 'die roll', DIE[Math.floor(Math.random() * 6)]); box.appendChild(d); return d; });
+    let k = 0; const t = setInterval(() => { ds.forEach(d => d.textContent = DIE[Math.floor(Math.random() * 6)]); if(++k > 8){ clearInterval(t); ds.forEach((d, i) => { d.textContent = DIE[v[i] - 1]; d.classList.remove('roll'); }); $('diceSum').textContent = n > 1 ? 'Totale: ' + v.reduce((a, b) => a + b, 0) : ''; } }, 80);
+    $('diceSum').textContent = '';
+  }
+  return v;
+}
+function renderGames(){
+  const f = factToday(), q = quoteToday();
+  $('gmFact').textContent = f[0]; $('gmQuote').textContent = '«' + q[0] + '»'; $('gmQuoteBy').textContent = q[2];
+  document.querySelectorAll('#diceN button').forEach(b => { const on = +b.dataset.v === diceN; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+$('coinBtn').onclick = () => { unlock(); coinFlip(); };
+$('coin').onclick = () => { unlock(); coinFlip(); };
+$('diceBtn').onclick = () => { unlock(); rollDice(); };
+document.querySelectorAll('#diceN button').forEach(b => b.onclick = () => { diceN = +b.dataset.v; renderGames(); sfx('tap'); });
+$('gmMore').onclick = () => askJ('(Curiosità) Raccontami una curiosità vera e sorprendente, diversa da quelle che mi hai già detto: scienza, animali, spazio, storia o il corpo umano. In [VOCE] raccontala in due o tre frasi.', 'Un\'altra curiosità');
+$('gmFactSay').onclick = () => { const f = factToday(); unlock(); speakLine(f[1], 'Lo sapevi? ' + f[0]); };
+$('gmQuoteSay').onclick = () => { const q = quoteToday(); unlock(); speakLine(`"${q[1]}" ${q[2]}.`, `«${q[0]}» ${q[2]}.`); };
+/* fa dire a Jarvis una frase pronta, anche dal menu */
+function speakLine(v, it){
+  try{ if($('settings').open) $('settings').close(); }catch(e){}
+  const en = S.lang === 'en';
+  addJarvis(en ? v : it, '', en && S.trad ? it : '');
+  if(S.mute) return;
+  interrupted = false; stopSpeaking();
+  const sp = makeSpeaker(); curSp = sp; sp.add(en ? v : it); sp.end();
+  sp.done.then(() => { if(curSp === sp) curSp = null; if(!busy && !curSp && state === 'speaking') setState('idle'); });
+}
+
+/* ---- suoni per studiare ---- */
+const SOUNDS = {pioggia:['🌧', 'Pioggia'], onde:['🌊', 'Onde del mare'], camino:['🔥', 'Camino'], vento:['🍃', 'Vento'], bianco:['⚪', 'Rumore bianco'], rosa:['🌸', 'Rumore rosa'], marrone:['🟤', 'Rumore marrone']};
+let studyKind = null, studyEnd = 0;
+function noiseBuf(kind, sec){
+  const n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for(let ch = 0; ch < 2; ch++){
+    const d = b.getChannelData(ch); let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, last = 0;
+    for(let i = 0; i < n; i++){
+      const w = Math.random() * 2 - 1;
+      if(kind === 'bianco') d[i] = w * .35;
+      else if(kind === 'rosa' || kind === 'pioggia' || kind === 'vento'){
+        b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852; b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898;
+        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + w * .5362) * .11;
+      } else { last = (last + .02 * w) / 1.02; d[i] = last * 3.2; }
+    }
+    /* raccordo morbido fra fine e inizio, per non sentire il giro */
+    const fade = Math.floor(ctx.sampleRate * .05);
+    for(let i = 0; i < fade; i++){ const k = i / fade; d[i] = d[i] * k + d[n - fade + i] * (1 - k); }
+  }
+  return b;
+}
+async function studyPlay(kind){
+  await unlock(); studyStop(true);
+  if(!SOUNDS[kind]) return;
+  setAudioSession('playback'); if(ctx.state !== 'running') try{ await ctx.resume(); }catch(e){}
+  const out = ctx.createGain(); out.gain.value = .0001; out.connect(ctx.destination);
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf(kind, 6); src.loop = true;
+  const nodes = {out, srcs:[src], ivs:[]};
+  let head = src;
+  if(kind === 'pioggia'){ const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 500; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000; head.connect(hp); hp.connect(lp); head = lp;
+    nodes.ivs.push(setInterval(() => { if(Math.random() < .55) drop(out); }, 90)); }
+  else if(kind === 'onde'){ const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; const g = ctx.createGain(); g.gain.value = .5; const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .11; lg.gain.value = .45; lfo.connect(lg); lg.connect(g.gain); lfo.start(); nodes.srcs.push(lfo); head.connect(lp); lp.connect(g); head = g; }
+  else if(kind === 'vento'){ const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .9; bp.frequency.value = 600; const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .07; lg.gain.value = 380; lfo.connect(lg); lg.connect(bp.frequency); lfo.start(); nodes.srcs.push(lfo); head.connect(bp); head = bp; }
+  else if(kind === 'camino'){ const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500; head.connect(lp); head = lp;
+    nodes.ivs.push(setInterval(() => { if(Math.random() < .35) crackle(out); }, 120)); }
+  head.connect(out); src.start();
+  studyNodes = nodes; studyKind = kind;
+  studyVol();
+  const m = +(S.studyMin || 0); studyEnd = m ? Date.now() + m * 60e3 : 0;
+  paintSoundChip(); if(page === 'suoni') renderSounds();
+}
+function drop(out){
+  const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), f = 1800 + Math.random() * 2600;
+  o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .55, t + .05);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.025 + Math.random() * .03, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .06);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + .08);
+}
+function crackle(out){
+  const t = ctx.currentTime, n = Math.floor(ctx.sampleRate * .02), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+  for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  s.buffer = b; f.type = 'bandpass'; f.frequency.value = 1500 + Math.random() * 3000; g.gain.value = .15 + Math.random() * .25;
+  s.connect(f); f.connect(g); g.connect(out); s.start(t);
+}
+function studyVol(){
+  if(!studyNodes) return;
+  const v = (+(S.studyVol == null ? 60 : S.studyVol) / 100) * .9 * studyDuckK;
+  studyNodes.out.gain.setTargetAtTime(Math.max(.0001, v), ctx.currentTime, .4);
+}
+function studyStop(quiet){
+  if(!studyNodes) return;
+  const n = studyNodes; studyNodes = null; studyKind = null; studyEnd = 0;
+  n.ivs.forEach(clearInterval);
+  try{ n.out.gain.setTargetAtTime(.0001, ctx.currentTime, .25); }catch(e){}
+  setTimeout(() => { n.srcs.forEach(s => { try{ s.stop(); }catch(e){} }); try{ n.out.disconnect(); }catch(e){} }, 1200);
+  paintSoundChip(); if(page === 'suoni' && !quiet) renderSounds();
+}
+/* quando Jarvis ascolta o parla, i suoni si abbassano */
+function studyDuck(s){
+  const k = s === 'listening' || s === 'speaking' || s === 'thinking' ? .25 : 1;
+  if(k !== studyDuckK){ studyDuckK = k; if(studyNodes) studyVol(); }
+}
+
+/* ---- metronomo ---- */
+async function metroStart(bpm){
+  if(bpm) S.bpm = Math.max(40, Math.min(208, Math.round(bpm)));
+  store.set('jarvis.settings', S);
+  await unlock(); metroStop(true);
+  metro = {next:ctx.currentTime + .1, beat:0, iv:0};
+  const tick = () => {
+    while(metro && metro.next < ctx.currentTime + .12){
+      const acc = metro.beat % (+S.bpb || 4) === 0, t = metro.next, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = acc ? 1760 : 1175;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(acc ? .12 : .07, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .05);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + .06);
+      const b = metro.beat; setTimeout(() => metroFlash(b), Math.max(0, (t - ctx.currentTime) * 1000));
+      metro.beat++; metro.next += 60 / (+S.bpm || 100);
+    }
+  };
+  metro.iv = setInterval(tick, 25); tick();
+  paintSoundChip(); if(page === 'suoni') renderSounds();
+}
+function metroStop(quiet){ if(!metro) return; clearInterval(metro.iv); metro = null; paintSoundChip(); if(page === 'suoni' && !quiet) renderSounds(); }
+function metroFlash(b){
+  const box = $('mtDots'); if(!box || !metro) return;
+  const n = +S.bpb || 4, i = b % n;
+  if(box.children.length !== n){ box.textContent = ''; for(let k = 0; k < n; k++) box.appendChild(el('i')); }
+  [...box.children].forEach((d, k) => d.classList.toggle('on', k === i));
+}
+let taps = [];
+function tapTempo(){
+  const now = performance.now(); taps = taps.filter(t => now - t < 2500); taps.push(now); sfx('tap');
+  if(taps.length >= 3){ const iv = (taps[taps.length - 1] - taps[0]) / (taps.length - 1); S.bpm = Math.max(40, Math.min(208, Math.round(60000 / iv))); store.set('jarvis.settings', S); if(metro) metroStart(); else renderSounds(); }
+}
+function paintSoundChip(){
+  const c = $('sndChip'); if(!c) return;
+  const on = !!(studyNodes || metro); c.classList.toggle('on', on);
+  if(on) $('scT').textContent = [studyKind ? SOUNDS[studyKind][0] + ' ' + SOUNDS[studyKind][1] : '', metro ? '♩ ' + S.bpm : ''].filter(Boolean).join(' · ');
+}
+$('scX').onclick = () => { studyStop(); metroStop(); };
+
+/* ---- stile dei suoni di Jarvis ---- */
+function sfxType(){ return {retro:'square', cristallo:'sine', morbido:'sine'}[S && S.sfxStyle] || 'sine'; }
+function sfxK(){ return {retro:.75, cristallo:1.5, morbido:.6}[S && S.sfxStyle] || 1; }
+function sfxV(){ return {retro:.45, morbido:.8}[S && S.sfxStyle] || 1; }
+function renderSounds(){
+  const box = $('sdGrid'); box.textContent = '';
+  for(const [k, [ic, lb]] of Object.entries(SOUNDS)){
+    const b = el('button', studyKind === k ? 'on' : null); b.type = 'button'; b.setAttribute('aria-pressed', studyKind === k);
+    b.appendChild(el('span', 'ic', ic)); b.appendChild(el('span', null, lb));
+    b.onclick = () => { if(studyKind === k) studyStop(); else studyPlay(k); sfx('tap'); };
+    box.appendChild(b);
+  }
+  $('sdVol').value = S.studyVol == null ? 60 : S.studyVol;
+  $('sdMin').value = String(S.studyMin || 0);
+  $('mtBpm').value = S.bpm || 100; $('mtVal').textContent = (S.bpm || 100) + ' battiti al minuto';
+  $('mtGo').textContent = metro ? '■ Ferma' : '▶ Avvia';
+  document.querySelectorAll('#mtBpb button').forEach(b => { const on = +b.dataset.v === (+S.bpb || 4); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  if(!metro){ const d = $('mtDots'); d.textContent = ''; for(let k = 0; k < (+S.bpb || 4); k++) d.appendChild(el('i')); }
+}
+$('sdVol').addEventListener('input', () => { S.studyVol = +$('sdVol').value; store.set('jarvis.settings', S); studyVol(); });
+$('sdMin').addEventListener('change', () => { S.studyMin = +$('sdMin').value; store.set('jarvis.settings', S); if(studyNodes) studyEnd = S.studyMin ? Date.now() + S.studyMin * 60e3 : 0; });
+$('mtBpm').addEventListener('input', () => { S.bpm = +$('mtBpm').value; $('mtVal').textContent = S.bpm + ' battiti al minuto'; store.set('jarvis.settings', S); paintSoundChip(); });
+$('mtGo').onclick = () => { if(metro) metroStop(); else metroStart(); };
+$('mtTap').onclick = tapTempo;
+$('mtMinus').onclick = () => { S.bpm = Math.max(40, (+S.bpm || 100) - 5); store.set('jarvis.settings', S); renderSounds(); paintSoundChip(); };
+$('mtPlus').onclick = () => { S.bpm = Math.min(208, (+S.bpm || 100) + 5); store.set('jarvis.settings', S); renderSounds(); paintSoundChip(); };
+document.querySelectorAll('#mtBpb button').forEach(b => b.onclick = () => { S.bpb = +b.dataset.v; store.set('jarvis.settings', S); renderSounds(); sfx('tap'); });
+document.querySelectorAll('#sfxTry button').forEach(b => b.onclick = () => { unlock().then(() => sfx(b.dataset.k)); });
+
+/* ---- lavagna ---- */
+let bd = null;
+function boardInit(){
+  const cv = $('bdCanvas'); if(bd && bd.cv === cv) return bd;
+  bd = {cv, g:cv.getContext('2d'), color:'#19c3ff', size:6, erase:false, undo:[], drawing:false, last:null};
+  const fit = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    if(!r.width) return;
+    const keep = cv.width ? cv.toDataURL() : (board && board.img);
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    bd.g.setTransform(dpr, 0, 0, dpr, 0, 0); bd.g.lineCap = bd.g.lineJoin = 'round';
+    bd.g.fillStyle = '#05101a'; bd.g.fillRect(0, 0, r.width, r.height);
+    if(keep){ const im = new Image(); im.onload = () => bd.g.drawImage(im, 0, 0, r.width, r.height); im.src = keep; }
+  };
+  bd.fit = fit;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    bd.undo.push(cv.toDataURL()); if(bd.undo.length > 15) bd.undo.shift();
+    bd.drawing = true; bd.last = pos(e);
+    const [x, y] = bd.last; bd.g.beginPath(); bd.g.fillStyle = bd.erase ? '#05101a' : bd.color; bd.g.arc(x, y, (bd.erase ? bd.size * 3 : bd.size) / 2, 0, 7); bd.g.fill();
+  });
+  cv.addEventListener('pointermove', e => {
+    if(!bd.drawing) return;
+    const p = pos(e), g = bd.g;
+    g.strokeStyle = bd.erase ? '#05101a' : bd.color; g.lineWidth = bd.erase ? bd.size * 3 : bd.size * (e.pressure && e.pointerType === 'pen' ? .5 + e.pressure : 1);
+    g.beginPath(); g.moveTo(bd.last[0], bd.last[1]); g.lineTo(p[0], p[1]); g.stroke(); bd.last = p;
+  });
+  const end = () => { if(!bd.drawing) return; bd.drawing = false; boardSave(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  return bd;
+}
+function boardSave(){ clearTimeout(boardSave.t); boardSave.t = setTimeout(() => { try{ board = {img:bd.cv.toDataURL('image/jpeg', .7), at:Date.now()}; store.set('jarvis.board', board); }catch(e){} }, 400); }
+function renderBoard(){
+  boardInit(); requestAnimationFrame(() => bd.fit());
+  document.querySelectorAll('#bdColors button').forEach(b => { const on = !bd.erase && b.dataset.c === bd.color; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('#bdSizes button').forEach(b => { const on = +b.dataset.s === bd.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('bdErase').classList.toggle('on', bd.erase); $('bdErase').setAttribute('aria-pressed', bd.erase);
+}
+document.querySelectorAll('#bdColors button').forEach(b => { b.style.setProperty('--sw', b.dataset.c); b.onclick = () => { boardInit(); bd.color = b.dataset.c; bd.erase = false; renderBoard(); }; });
+document.querySelectorAll('#bdSizes button').forEach(b => b.onclick = () => { boardInit(); bd.size = +b.dataset.s; renderBoard(); });
+$('bdErase').onclick = () => { boardInit(); bd.erase = !bd.erase; renderBoard(); };
+$('bdUndo').onclick = () => { boardInit(); const u = bd.undo.pop(); if(!u) return; const r = bd.cv.getBoundingClientRect(), im = new Image(); im.onload = () => { bd.g.fillStyle = '#05101a'; bd.g.fillRect(0, 0, r.width, r.height); bd.g.drawImage(im, 0, 0, r.width, r.height); boardSave(); }; im.src = u; };
+$('bdClear').onclick = () => { boardInit(); if(!confirm('Cancello tutta la lavagna?')) return; bd.undo.push(bd.cv.toDataURL()); const r = bd.cv.getBoundingClientRect(); bd.g.fillStyle = '#05101a'; bd.g.fillRect(0, 0, r.width, r.height); boardSave(); };
+$('bdSave').onclick = () => {
+  boardInit();
+  bd.cv.toBlob(async b => {
+    const f = new File([b], 'lavagna-jarvis.png', {type:'image/png'});
+    try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'lavagna-jarvis.png'; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+};
+
+/* ---- generatore di idee ---- */
+const IDEAS = {
+  oggi:['Cosa faccio oggi?', 'Dammi 3 idee diverse di cose belle da fare oggi'], regalo:['Un regalo', 'Dammi 3 idee regalo originali e non troppo care'], disegno:['Cosa disegno?', 'Dammi 3 idee divertenti di cose da disegnare'],
+  storia:['Una storia', 'Inventa l\'inizio di una storia breve e avvincente, di poche righe, e chiedimi come continua'], nome:['Un nome', 'Dammi 5 idee di nomi originali'], amici:['Gioco con amici', 'Dammi 3 giochi da fare con gli amici, con le regole in breve'],
+  ricetta:['Una ricetta', 'Dammi un\'idea di ricetta facile e veloce, con ingredienti e passaggi'], progetto:['Un progetto', 'Dammi 3 idee di progetti creativi da fare in un fine settimana'], video:['Un video', 'Dammi 3 idee per un video divertente da fare con il telefono'],
+  sorpresa:['Sorprendimi', 'Sorprendimi con un\'idea originale e divertente, di qualsiasi tipo']
+};
+function renderIdeas(){
+  const box = $('idGrid'); if(box.children.length) return;
+  for(const [k, [lb]] of Object.entries(IDEAS)){ const b = el('button', k === 'sorpresa' ? 'go' : null, lb); b.type = 'button'; b.onclick = () => idea(k); box.appendChild(b); }
+}
+function idea(k){
+  const [lb, ask] = IDEAS[k], x = $('idIn').value.trim();
+  askJ(`(Idee) ${ask}${x ? ' (dettagli: ' + x + ')' : ''}. Tieni conto delle mie preferenze, se le conosci. In [VOCE] di' in breve la tua idea preferita. In [TESTO] scrivi le idee in italiano, una per riga, ognuna con una frase che la spiega.`, 'Idee: ' + lb.toLowerCase() + (x ? ' · ' + clip(x, 30) : ''));
+  bump('ideas');
+}
+
+/* ---- benessere: respirazione, acqua, occhi, umore ---- */
+const BREATH = {'478':['4-7-8', [['Inspira', 4], ['Trattieni', 7], ['Espira', 8]]], quadrata:['Quadrata', [['Inspira', 4], ['Trattieni', 4], ['Espira', 4], ['Trattieni', 4]]], calma:['Calma', [['Inspira', 4], ['Espira', 6]]]};
+let brKind = 'calma', brMin = 1;
+function breathe(kind, min){
+  kind = BREATH[kind] ? kind : brKind; min = min || brMin;
+  unlock(); stopSpeaking();
+  try{ if($('settings').open) $('settings').close(); }catch(e){}
+  const steps = BREATH[kind][1], end = Date.now() + min * 60e3, box = $('brBox'), c = $('brC');
+  box.hidden = false; $('brK').textContent = 'Respirazione ' + BREATH[kind][0];
+  let i = 0, alive = true;
+  brOn = {stop:() => { alive = false; box.hidden = true; brOn = null; c.style.transition = 'none'; c.style.transform = 'scale(.55)'; }};
+  const step = () => {
+    if(!alive) return;
+    if(Date.now() >= end && i % steps.length === 0){ $('brT').textContent = 'Ben fatto'; $('brN').textContent = ''; sfx('good'); bump('breaths'); setTimeout(() => { if(alive) brOn.stop(); }, 2200); return; }
+    const [lb, s] = steps[i % steps.length]; i++;
+    $('brT').textContent = lb;
+    c.style.transition = 'transform ' + s + 's ease-in-out';
+    if(lb === 'Inspira') c.style.transform = 'scale(1)'; else if(lb === 'Espira') c.style.transform = 'scale(.55)';
+    if(lb !== 'Trattieni') sfx(lb === 'Inspira' ? 'breathIn' : 'breathOut');
+    let n = s; $('brN').textContent = n;
+    const iv = setInterval(() => { if(!alive){ clearInterval(iv); return; } n--; if(n > 0) $('brN').textContent = n; else clearInterval(iv); }, 1000);
+    setTimeout(step, s * 1000);
+  };
+  c.style.transition = 'none'; c.style.transform = 'scale(.55)'; $('brT').textContent = 'Pronti…'; $('brN').textContent = '';
+  setTimeout(step, 1200);
+}
+$('brX').onclick = () => { if(brOn) brOn.stop(); };
+const waterToday = () => { if(!water || water.date !== dkey()) water = {date:dkey(), n:0, last:0, rem:0}; return water; };
+function waterAdd(d){ const w = waterToday(); w.n = Math.max(0, w.n + d); if(d > 0) w.last = Date.now(); saveP('water'); if(d > 0){ sfx('water'); bump('water'); } if(page === 'benessere' && $('settings').open) renderWell(); }
+const MOODS3 = [['🤩', 'emozionato'], ['😄', 'felicissimo'], ['🙂', 'felice'], ['😐', 'normale'], ['😕', 'giù'], ['😢', 'triste'], ['😠', 'arrabbiato'], ['😴', 'stanco']];
+function setMood(e){ moods[dkey()] = e; const ks = Object.keys(moods).sort(); while(ks.length > 60) delete moods[ks.shift()]; saveP('moods'); if(page === 'benessere' && $('settings').open) renderWell(); }
+function renderWell(){
+  document.querySelectorAll('#brKinds button').forEach(b => { const on = b.dataset.v === brKind; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('#brMins button').forEach(b => { const on = +b.dataset.v === brMin; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const w = waterToday(), goal = 8, gl = $('wtGlasses'); gl.textContent = '';
+  for(let i = 0; i < Math.max(goal, w.n); i++) gl.appendChild(el('i', i < w.n ? 'on' : null));
+  $('wtN').textContent = w.n + (w.n === 1 ? ' bicchiere' : ' bicchieri') + ' oggi' + (w.n >= goal ? ' · obiettivo raggiunto! 🎉' : '');
+  $('wtOn').checked = !!S.water; $('wtEvery').value = String(S.waterH || 2); $('eyOn').checked = !!S.eyes;
+  const mb = $('mdPick'); if(!mb.children.length) MOODS3.forEach(([e, l]) => { const b = el('button', null, e); b.type = 'button'; b.title = l; b.setAttribute('aria-label', l); b.onclick = () => { setMood(e); sfx('good'); }; mb.appendChild(b); });
+  [...mb.children].forEach(b => { const on = moods[dkey()] === b.textContent; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const hs = $('mdHist'); hs.textContent = '';
+  for(let i = 13; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const c = el('span'); c.appendChild(el('b', null, moods[dkey(d)] || '·')); c.appendChild(el('small', null, i === 0 ? 'oggi' : String(d.getDate()))); hs.appendChild(c); }
+}
+document.querySelectorAll('#brKinds button').forEach(b => b.onclick = () => { brKind = b.dataset.v; renderWell(); sfx('tap'); });
+document.querySelectorAll('#brMins button').forEach(b => b.onclick = () => { brMin = +b.dataset.v; renderWell(); sfx('tap'); });
+$('brGo').onclick = () => breathe(brKind, brMin);
+$('wtPlus').onclick = () => waterAdd(1); $('wtMinus').onclick = () => waterAdd(-1);
+$('wtOn').onchange = () => { S.water = $('wtOn').checked; store.set('jarvis.settings', S); waterToday().rem = Date.now(); saveP('water'); };
+$('wtEvery').onchange = () => { S.waterH = +$('wtEvery').value; store.set('jarvis.settings', S); };
+$('eyOn').onchange = () => { S.eyes = $('eyOn').checked; store.set('jarvis.settings', S); eyeMs = 0; };
+function eyeBreak(){
+  if(eyeOn) return; eyeOn = true; eyeMs = 0; store.set('jarvis.eyeMs', 0);
+  const box = $('eyBox'); box.hidden = false; sfx('notify');
+  let n = 20; $('eyN').textContent = n; $('eyT').textContent = 'Pausa per gli occhi';
+  const iv = setInterval(() => { n--; $('eyN').textContent = Math.max(0, n); if(n <= 0){ clearInterval(iv); $('eyT').textContent = 'Ben fatto!'; sfx('good'); setTimeout(() => { box.hidden = true; eyeOn = false; }, 1400); } }, 1000);
+  $('eyX').onclick = () => { clearInterval(iv); box.hidden = true; eyeOn = false; };
+  bump('eyes');
+}
+
+/* ---- routine ---- */
+const RT = {
+  m:[['meteo', 'Che tempo fa'], ['scuola', 'Cosa ho a scuola oggi'], ['compiti', 'Compiti e verifiche in arrivo'], ['obiettivo', "L'obiettivo di oggi"], ['frase', 'La frase del giorno'], ['curiosita', 'La curiosità del giorno']],
+  s:[['domani', 'Cosa ho a scuola domani'], ['compiti', 'Compiti per domani'], ['verifiche', 'Verifiche dei prossimi giorni'], ['sveglia', 'A che ora suona la sveglia'], ['abitudini', 'Le abitudini non ancora fatte'], ['diario', 'Mi chiede di scrivere il diario']],
+  n:[['sera', 'Fa la routine della sera'], ['comodino', "Accende l'orologio da comodino"], ['spegni', 'Si spegne']]
+};
+const RT_DEF = {m:['meteo', 'scuola', 'compiti', 'obiettivo', 'frase'], s:['domani', 'compiti', 'verifiche', 'sveglia', 'abitudini'], n:['sera', 'comodino']};
+const rtOn = (k, x) => (Array.isArray(S['rt' + k]) ? S['rt' + k] : RT_DEF[k]).includes(x);
+function renderRoutine(){
+  for(const k of ['m', 's', 'n']){
+    const box = $('rt' + k.toUpperCase()); box.textContent = '';
+    RT[k].forEach(([x, lb]) => {
+      const l = el('label', 'chk'), c = el('input'); c.type = 'checkbox'; c.checked = rtOn(k, x); c.setAttribute('data-nosave', '');
+      c.onchange = () => { const L = RT[k].map(([y]) => y).filter(y => y === x ? c.checked : rtOn(k, y)); S['rt' + k] = L; store.set('jarvis.settings', S); };
+      l.appendChild(c); l.appendChild(document.createTextNode(' ' + lb)); box.appendChild(l);
+    });
+  }
+}
+function routineData(k){
+  const L = [], wk = weekDays(), now = new Date(), tom = new Date(); tom.setDate(tom.getDate() + 1);
+  if(k === 'm'){
+    if(rtOn('m', 'meteo') && wxText()) L.push('Meteo: ' + wxText() + '.');
+    if(rtOn('m', 'scuola')) L.push((wk[now.getDay()] || []).length ? 'Scuola oggi:\n' + wk[now.getDay()].join('\n') : 'Oggi non ha scuola.');
+    if(rtOn('m', 'compiti')){
+      const h = hw.filter(x => !x.done && ddiff(x.due) <= 1 && ddiff(x.due) >= 0), t = tests.filter(x => ddiff(x.date) >= 0 && ddiff(x.date) <= 3);
+      L.push(h.length ? 'Compiti per oggi o domani: ' + h.map(x => x.subj + ' (' + x.text + ', ' + whenIt(x.due) + ')').join('; ') + '.' : 'Nessun compito urgente.');
+      if(t.length) L.push('Verifiche: ' + t.map(x => x.subj + ' ' + whenIt(x.date)).join('; ') + '.');
+    }
+    if(rtOn('m', 'obiettivo')){ const g = goalToday(); L.push(g ? 'Obiettivo di oggi: ' + g.text + '.' : 'Non ha ancora scelto l\'obiettivo di oggi: chiediglielo alla fine.'); }
+    if(rtOn('m', 'frase')){ const q = quoteToday(); L.push(`Frase del giorno: «${q[0]}» (${q[2]}); in inglese: "${q[1]}".`); }
+    if(rtOn('m', 'curiosita')){ const f = factToday(); L.push('Curiosità del giorno: ' + f[0]); }
+  } else {
+    if(rtOn('s', 'domani')) L.push((wk[tom.getDay()] || []).length ? 'Scuola domani (' + GIORNI[tom.getDay()] + '):\n' + wk[tom.getDay()].join('\n') : 'Domani non ha scuola.');
+    if(rtOn('s', 'compiti')){ const h = hw.filter(x => !x.done && ddiff(x.due) <= 1); L.push(h.length ? 'Compiti ancora da fare per domani: ' + h.map(x => x.subj + ' (' + x.text + ')').join('; ') + '.' : 'Tutti i compiti per domani sono fatti.'); }
+    if(rtOn('s', 'verifiche')){ const t = tests.filter(x => ddiff(x.date) >= 1 && ddiff(x.date) <= 4); if(t.length) L.push('Verifiche in arrivo: ' + t.map(x => x.subj + ' ' + whenIt(x.date)).join('; ') + '.'); }
+    if(rtOn('s', 'sveglia')){ const a = nextAlarm(); L.push(a ? 'Sveglia: ' + a.t + ' ' + a.when + '.' : 'Nessuna sveglia impostata in Jarvis.'); }
+    if(rtOn('s', 'abitudini')){ const h = habits.filter(x => !x.log[dkey()]); if(h.length) L.push('Abitudini non ancora fatte oggi: ' + h.map(x => x.name).join(', ') + '.'); }
+    if(rtOn('s', 'diario')) L.push(diary[dkey()] ? 'Il diario di oggi è già scritto.' : 'Alla fine chiedigli com\'è andata la giornata, per scriverla nel diario.');
+  }
+  return L.join('\n');
+}
+function routine(k, night){
+  const data = routineData(k), what = k === 'm' ? 'del mattino' : 'della sera';
+  bump('routines');
+  return {
+    ask:`(Routine ${what}) ${k === 'm' ? 'È mattina: dammi il buongiorno' : night ? 'Sto andando a dormire: dammi la buonanotte' : 'È sera: aiutami a prepararmi per domani'} e raccontami in modo caldo e naturale queste informazioni, in ordine, senza inventare nulla:\n${data || '(nessuna informazione)'}\nIn [VOCE] al massimo cinque o sei frasi brevi. In [TESTO] scrivi in italiano un riepilogo ordinato, una cosa per riga.`,
+    raw:sayR(k === 'm' ? 'Good morning. Here is your morning briefing.' : night ? 'Good night. Here is tomorrow at a glance.' : 'Here is your evening briefing.', k === 'm' ? 'Buongiorno. Ecco il punto del mattino.' : night ? 'Buonanotte. Ecco cosa ti aspetta domani.' : 'Ecco il punto della sera.')
+  };
+}
+function whenQuiet(fn, max){
+  const t0 = Date.now();
+  const w = () => { if(Date.now() - t0 > (max || 40e3) || (!busy && !curSp && state !== 'speaking' && state !== 'thinking')) fn(); else setTimeout(w, 400); };
+  setTimeout(w, 600);
+}
+
+/* ---- effetti: sfondo animato, scintille, festa ---- */
+const fxBg = {cv:null, g:null, kind:'', parts:[], raf:0, t:0, w:0, h:0};
+const rgbOf = k => (getComputedStyle(document.documentElement).getPropertyValue('--' + k) || '25,195,255').trim();
+function bgFxApply(){
+  const kind = S.bgFx || 'nessuno', cv = $('bgFx');
+  cancelAnimationFrame(fxBg.raf); fxBg.raf = 0;
+  if(kind === 'nessuno' || matchMedia('(prefers-reduced-motion: reduce)').matches){ cv.hidden = true; fxBg.kind = ''; return; }
+  cv.hidden = false; fxBg.cv = cv; fxBg.g = cv.getContext('2d'); fxBg.kind = kind; fxBg.parts = [];
+  const fit = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); fxBg.w = r.width; fxBg.h = r.height; cv.width = r.width * dpr; cv.height = r.height * dpr; fxBg.g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  fit(); fxBg.fit = fit;
+  const lo = S.anim === 'leggere', N = {stelle:lo ? 60 : 110, particelle:lo ? 22 : 38, pioggia:lo ? 16 : 26, onde:4, neve:lo ? 40 : 70, bolle:lo ? 12 : 22}[kind];
+  for(let i = 0; i < N; i++) fxBg.parts.push(newPart(kind, true));
+  let last = performance.now();
+  const loop = now => {
+    fxBg.raf = requestAnimationFrame(loop);
+    if(now - last < 33) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    if(document.hidden || document.body.dataset.boot !== 'on') return;
+    drawBg(dt);
+  };
+  fxBg.raf = requestAnimationFrame(loop);
+}
+function newPart(kind, init){
+  const w = fxBg.w || 400, h = fxBg.h || 400, R = Math.random;
+  if(kind === 'stelle'){ const a = R() * 6.283, d = init ? R() * Math.max(w, h) * .6 : 2; return {a, d, v:20 + R() * 60, s:R() * 1.4 + .3}; }
+  if(kind === 'particelle') return {x:R() * w, y:R() * h, vx:(R() - .5) * 18, vy:(R() - .5) * 18, s:1 + R() * 1.8};
+  if(kind === 'pioggia') return {x:Math.floor(R() * (w / 16)) * 16 + 4, y:init ? R() * h : -R() * 200, v:40 + R() * 80, ch:[], n:6 + Math.floor(R() * 12)};
+  if(kind === 'onde') return {ph:R() * 6.283, amp:10 + R() * 22, k:.006 + R() * .01, v:.4 + R() * .6, y:.25 + R() * .5};
+  if(kind === 'neve') return {x:R() * w, y:init ? R() * h : -10, v:14 + R() * 30, s:1 + R() * 2.4, ph:R() * 6.283};
+  if(kind === 'bolle') return {x:R() * w, y:init ? R() * h : h + 20, v:12 + R() * 26, r:4 + R() * 14, ph:R() * 6.283};
+  return {};
+}
+const GLYPH = 'アイウエオカキクケコサシスセソ0123456789JARVIS';
+function drawBg(dt){
+  const {g, w, h, kind} = fxBg, c = rgbOf('k1'), P = fxBg.parts; fxBg.t += dt;
+  g.clearRect(0, 0, w, h);
+  if(kind === 'stelle'){
+    const cx = w / 2, cy = h * .44;
+    for(let i = 0; i < P.length; i++){ const p = P[i]; p.d += p.v * dt * (1 + p.d / 160); const x = cx + Math.cos(p.a) * p.d, y = cy + Math.sin(p.a) * p.d; if(x < -10 || x > w + 10 || y < -10 || y > h + 10){ P[i] = newPart(kind); continue; } const a = Math.min(1, p.d / 120); g.fillStyle = `rgba(${c},${(.25 + .6 * a).toFixed(2)})`; g.fillRect(x, y, p.s * (1 + a), p.s * (1 + a)); }
+  } else if(kind === 'particelle'){
+    for(const p of P){ p.x += p.vx * dt; p.y += p.vy * dt; if(p.x < 0 || p.x > w) p.vx *= -1; if(p.y < 0 || p.y > h) p.vy *= -1; }
+    for(let i = 0; i < P.length; i++) for(let j = i + 1; j < P.length; j++){ const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = dx * dx + dy * dy; if(d < 9000){ g.strokeStyle = `rgba(${c},${(.28 * (1 - d / 9000)).toFixed(3)})`; g.lineWidth = 1; g.beginPath(); g.moveTo(P[i].x, P[i].y); g.lineTo(P[j].x, P[j].y); g.stroke(); } }
+    g.fillStyle = `rgba(${c},.75)`; for(const p of P){ g.beginPath(); g.arc(p.x, p.y, p.s, 0, 7); g.fill(); }
+  } else if(kind === 'pioggia'){
+    g.font = '13px monospace';
+    for(let i = 0; i < P.length; i++){ const p = P[i]; p.y += p.v * dt; while(p.ch.length < p.n) p.ch.push(GLYPH[Math.floor(Math.random() * GLYPH.length)]); if(Math.random() < .05) p.ch[Math.floor(Math.random() * p.n)] = GLYPH[Math.floor(Math.random() * GLYPH.length)];
+      for(let k = 0; k < p.n; k++){ const y = p.y - k * 15; if(y < -15 || y > h + 15) continue; g.fillStyle = k === 0 ? `rgba(${rgbOf('k2')},.85)` : `rgba(${c},${(.5 * (1 - k / p.n)).toFixed(2)})`; g.fillText(p.ch[k], p.x, y); }
+      if(p.y - p.n * 15 > h) P[i] = newPart(kind); }
+  } else if(kind === 'onde'){
+    for(const p of P){ p.ph += p.v * dt; g.strokeStyle = `rgba(${c},.22)`; g.lineWidth = 1.4; g.beginPath(); for(let x = 0; x <= w; x += 8){ const y = h * p.y + Math.sin(x * p.k + p.ph) * p.amp + Math.sin(x * p.k * 2.3 - p.ph * 1.3) * p.amp * .35; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+  } else if(kind === 'neve'){
+    g.fillStyle = 'rgba(235,248,255,.8)';
+    for(let i = 0; i < P.length; i++){ const p = P[i]; p.y += p.v * dt; p.ph += dt; const x = p.x + Math.sin(p.ph) * 12; if(p.y > h + 10){ P[i] = newPart(kind); continue; } g.beginPath(); g.arc(x, p.y, p.s, 0, 7); g.fill(); }
+  } else if(kind === 'bolle'){
+    for(let i = 0; i < P.length; i++){ const p = P[i]; p.y -= p.v * dt; p.ph += dt * 1.3; if(p.y < -30){ P[i] = newPart(kind); continue; } g.strokeStyle = `rgba(${c},.35)`; g.lineWidth = 1.2; g.beginPath(); g.arc(p.x + Math.sin(p.ph) * 8, p.y, p.r, 0, 7); g.stroke(); }
+  }
+}
+/* scintille e coriandoli sopra a tutto */
+const fxTop = {cv:null, g:null, parts:[], raf:0};
+function fxTopRun(){
+  if(fxTop.raf) return;
+  const cv = $('fxTop'), dpr = Math.min(2, devicePixelRatio || 1);
+  if(cv.width !== innerWidth * dpr || cv.height !== innerHeight * dpr){ cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+  fxTop.cv = cv; fxTop.g = cv.getContext('2d'); fxTop.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  let last = performance.now();
+  const loop = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const g = fxTop.g; g.clearRect(0, 0, innerWidth, innerHeight);
+    fxTop.parts = fxTop.parts.filter(p => (p.life -= dt) > 0);
+    for(const p of fxTop.parts){
+      p.vy += (p.grav || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot = (p.rot || 0) + (p.vr || 0) * dt;
+      const a = Math.min(1, p.life / p.max * 1.6);
+      g.globalAlpha = a; g.fillStyle = p.col;
+      if(p.conf){ g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillRect(-p.s, -p.s / 2.5, p.s * 2, p.s / 1.25); g.restore(); }
+      else { g.beginPath(); g.arc(p.x, p.y, p.s * a, 0, 7); g.fill(); }
+    }
+    g.globalAlpha = 1;
+    if(fxTop.parts.length) fxTop.raf = requestAnimationFrame(loop); else { fxTop.raf = 0; g.clearRect(0, 0, innerWidth, innerHeight); }
+  };
+  fxTop.raf = requestAnimationFrame(loop);
+}
+function sparksAt(x, y, n, cols){
+  const c = cols || ['rgb(' + rgbOf('k1') + ')', 'rgb(' + rgbOf('k2') + ')', '#ffffff'];
+  for(let i = 0; i < (n || 14); i++){ const a = Math.random() * 6.283, v = 60 + Math.random() * 220, life = .45 + Math.random() * .5; fxTop.parts.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, grav:260, s:1.4 + Math.random() * 2.2, col:c[i % c.length], life, max:life}); }
+  fxTopRun();
+}
+function confetti(n){
+  const cols = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ffffff', '#ff9f1c'];
+  for(let i = 0; i < (n || 120); i++){ const life = 2.4 + Math.random() * 1.6; fxTop.parts.push({x:Math.random() * innerWidth, y:-20 - Math.random() * innerHeight * .4, vx:(Math.random() - .5) * 90, vy:80 + Math.random() * 160, grav:60, s:3 + Math.random() * 4, col:cols[i % cols.length], conf:true, rot:Math.random() * 6, vr:(Math.random() - .5) * 12, life, max:life}); }
+  fxTopRun();
+}
+document.addEventListener('pointerdown', e => {
+  if(!S.sparks || e.target.closest('dialog,.ovl,#veilBox,#pinBox,input,textarea,select')) return;
+  sparksAt(e.clientX, e.clientY);
+}, {passive:true});
+function party(sec){
+  sec = sec || 20;
+  unlock(); clearTimeout(partyT); clearInterval(partyOn);
+  const cols = Object.keys(THEMES).filter(k => k !== 'bianco'); let i = 0;
+  document.body.classList.add('party');
+  partyOn = setInterval(() => { jarvisLook(Object.assign({}, S, {color:cols[i++ % cols.length]})); if(i % 4 === 0) confetti(26); }, 520);
+  confetti(160); partyBeat(sec); bump('parties');
+  partyT = setTimeout(partyEnd, sec * 1000);
+}
+function partyEnd(){ clearInterval(partyOn); partyOn = 0; clearTimeout(partyT); document.body.classList.remove('party'); jarvisLook(S); requestAnimationFrame(centerGlow); if(partyBeat.stop) partyBeat.stop(); }
+function partyBeat(sec){
+  if(!ctx) return;
+  setAudioSession('playback');
+  const out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination);
+  const t0 = ctx.currentTime + .05, spb = 60 / 124, notes = [440, 554.37, 659.25, 880, 659.25, 554.37, 493.88, 587.33];
+  for(let b = 0; b < Math.floor(sec / spb); b++){
+    const t = t0 + b * spb;
+    const k = ctx.createOscillator(), kg = ctx.createGain(); k.frequency.setValueAtTime(150, t); k.frequency.exponentialRampToValueAtTime(45, t + .12); kg.gain.setValueAtTime(.5, t); kg.gain.exponentialRampToValueAtTime(.0001, t + .18); k.connect(kg); kg.connect(out); k.start(t); k.stop(t + .2);
+    const h = ctx.createOscillator(), hg = ctx.createGain(); h.type = 'square'; h.frequency.value = 7000 + Math.random() * 1500; hg.gain.setValueAtTime(.012, t + spb / 2); hg.gain.exponentialRampToValueAtTime(.0001, t + spb / 2 + .04); h.connect(hg); hg.connect(out); h.start(t + spb / 2); h.stop(t + spb / 2 + .05);
+    for(let s = 0; s < 2; s++){ const tt = t + s * spb / 2, o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'triangle'; o.frequency.value = notes[(b * 2 + s) % notes.length] * (b % 16 >= 8 ? 1.335 : 1); og.gain.setValueAtTime(.0001, tt); og.gain.exponentialRampToValueAtTime(.06, tt + .01); og.gain.exponentialRampToValueAtTime(.0001, tt + spb / 2 - .02); o.connect(og); og.connect(out); o.start(tt); o.stop(tt + spb / 2); }
+  }
+  partyBeat.stop = () => { try{ out.gain.setTargetAtTime(.0001, ctx.currentTime, .15); setTimeout(() => out.disconnect(), 800); }catch(e){} partyBeat.stop = null; };
+}
+
+/* ---- accensione e spegnimento, comandi segreti ---- */
+const bootK = () => ({lenta:1.5, normale:1, veloce:.45}[S.bootSpeed] || 1);
+const bdl = ms => delay(ms * bootK());
+const SECRETS = [['festa', 'Protocollo festa'], ['autodistruzione', 'Autodistruzione'], ['capriola', 'Fai una capriola'], ['rosso', 'Codice rosso'], ['magia', 'Abracadabra']];
+function foundSecret(k){
+  if(!secrets.includes(k)){ secrets.push(k); saveP('secrets'); setTimeout(() => addMem('Comando segreto scoperto: ' + SECRETS.find(s => s[0] === k)[1] + ' (' + secrets.length + ' di ' + SECRETS.length + ')'), 1200); }
+}
+function renderBootPage(){
+  const box = $('scList'); box.textContent = '';
+  $('scN').textContent = 'Scoperti: ' + secrets.length + ' di ' + SECRETS.length + (secrets.length === SECRETS.length ? ' · li hai trovati tutti! 🏆' : '');
+  SECRETS.forEach(([k, n]) => box.appendChild(el('span', secrets.includes(k) ? 'on' : null, secrets.includes(k) ? '«' + n + '»' : '???')));
+}
+$('bpTryOff').onclick = () => { try{ $('settings').close(); }catch(e){} if(document.body.dataset.boot === 'on') setTimeout(shutdown, 400); else boot(); };
+function spin(){ const w = document.querySelector('#stage .wrap'); if(!w) return; w.classList.remove('spin'); void w.offsetWidth; w.classList.add('spin'); sfx('whoosh'); setTimeout(() => w.classList.remove('spin'), 1700); }
+function redAlert(){
+  document.body.classList.add('redalert'); let n = 0;
+  const iv = setInterval(() => { sfx('redalert'); if(++n >= 3) clearInterval(iv); }, 900); sfx('redalert');
+  jarvisLook(Object.assign({}, S, {color:'rosso'}));
+  setTimeout(() => { document.body.classList.remove('redalert'); jarvisLook(S); requestAnimationFrame(centerGlow); }, 4200);
+}
+function selfDestruct(){
+  document.body.classList.add('redalert'); jarvisLook(Object.assign({}, S, {color:'rosso'}));
+  [0, 1000, 2000].forEach(t => setTimeout(() => sfx('redalert'), 1800 + t));
+  setTimeout(() => { document.body.classList.remove('redalert'); jarvisLook(S); confetti(90); requestAnimationFrame(centerGlow); }, 5000);
+}
+function magic(){
+  const cols = Object.keys(THEMES).filter(k => k !== S.color && k !== 'bianco'), c = cols[Math.floor(Math.random() * cols.length)];
+  S.color = c; store.set('jarvis.settings', S); jarvisLook(S); requestAnimationFrame(centerGlow);
+  sparksAt(innerWidth / 2, innerHeight * .38, 60); sfx('magic');
+  return c;
+}
+
+/* ---- meteo dei prossimi giorni ---- */
+const WICON = c => c === 0 ? '☀️' : c <= 2 ? '🌤' : c === 3 ? '☁️' : c <= 48 ? '🌫' : c <= 57 ? '🌦' : c <= 67 ? '🌧' : c <= 77 ? '🌨' : c <= 82 ? '🌦' : c <= 86 ? '🌨' : '⛈';
+function renderMeteo(){
+  const box = $('mtoOut'), w = wx; box.textContent = '';
+  if(!w || !w.days){ box.appendChild(el('p', 'pEmpty', S.city || store.get('jarvis.place', null) ? 'Carico le previsioni…' : 'Scrivi la tua città nel Profilo, oppure lascia che Jarvis usi la posizione del telefono.')); loadWeather(true).then(() => { if(page === 'meteo' && wx && wx.days) renderMeteo(); }); return; }
+  const now = el('div', 'mtoNow');
+  now.appendChild(el('span', 'ic', WICON(w.code))); const tx = el('div'); tx.appendChild(el('b', null, w.t + '°')); tx.appendChild(el('small', null, cap(WMO(w.code)) + (w.place ? ' · ' + w.place : ''))); now.appendChild(tx); box.appendChild(now);
+  const card = el('div', 'pl');
+  w.days.slice(0, 6).forEach((d, i) => {
+    const r = el('div', 'pr'), dt = pymd(d.d);
+    r.appendChild(el('span', 'tx', i === 0 ? 'Oggi' : i === 1 ? 'Domani' : cap(dt.toLocaleDateString('it-CH', {weekday:'long'}))));
+    r.appendChild(el('span', 'wi', WICON(d.code)));
+    r.appendChild(el('span', 'wr', d.rain != null && d.rain >= 20 ? '💧' + d.rain + '%' : ''));
+    r.appendChild(el('span', 'num', d.min + '° / ' + d.max + '°'));
+    card.appendChild(r);
+  });
+  box.appendChild(card);
+  box.appendChild(el('p', 'note', 'Aggiornato alle ' + hhmm(w.at) + ' · Open-Meteo'));
+}
+
+/* ---- cosa sa Jarvis, tag ---- */
+function plus3Ctx(){
+  const L = [], m = moods[dkey()];
+  if(m){ const x = MOODS3.find(z => z[0] === m); L.push('UMORE DI OGGI (scelto da chi ti parla): ' + m + ' ' + (x ? x[1] : '') + '. Tienine conto con delicatezza.'); }
+  const w = water && water.date === dkey() ? water.n : 0; if(S.water || w) L.push('Acqua bevuta oggi: ' + w + ' bicchieri su 8.');
+  if(studyKind || metro) L.push('In sottofondo: ' + [studyKind ? 'suono ' + SOUNDS[studyKind][1].toLowerCase() : '', metro ? 'metronomo a ' + S.bpm : ''].filter(Boolean).join(', ') + '.');
+  return L.join('\n');
+}
+const PLUS3_FMT = `[UMORE] Quando ti dice come si sente oggi: una di queste parole: emozionato, felicissimo, felice, normale, giù, triste, arrabbiato, stanco.
+[ACQUA] Quando dice di aver bevuto dell'acqua: il numero di bicchieri (di solito 1).`;
+function applyPlus3(p){
+  const x = p.x || {};
+  for(const v of x.UMORE || []){ const m = MOODS3.find(z => deacc(v).includes(deacc(z[1]))); if(m){ setMood(m[0]); addMem('Umore di oggi: ' + m[0] + ' ' + m[1]); } }
+  for(const v of x.ACQUA || []){ const n = Math.max(1, Math.min(5, parseInt(v, 10) || 1)); waterAdd(n); addMem('Acqua: ' + waterToday().n + ' bicchieri oggi'); }
+}
+
+/* ---- comandi a voce di questo gruppo ---- */
+function plusCmd3(parts){
+  if(parts.length !== 1 || typeof parts[0].text !== 'string') return null;
+  const orig = parts[0].text.trim();
+  const q = deacc(orig).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:(?:ehi|hey|ok|okay) )?jarvis /, '').replace(/^(?:per favore|please) /, '').replace(/ (?:jarvis|sir|per favore|please|grazie)$/, '');
+  const n = who(), sir = n ? ', ' + n : '';
+  const R = (v, it, x) => Object.assign({raw:sayR(v, it), local:true}, x || {});
+  let m;
+  if(/^(?:lancia|tira|lanciami)(?: una| la)? moneta|^testa o croce$|^(?:flip a coin|heads or tails)$/.test(q)){
+    const r = coinFlip() || (Math.random() < .5 ? 'testa' : 'croce');
+    return R(`It's ${r === 'testa' ? 'heads' : 'tails'}${sir}!`, `È uscito ${r}${sir}!`, {text:r === 'testa' ? '🪙 Testa' : '🪙 Croce'});
+  }
+  m = q.match(/^(?:tira|lancia|tirami|lanciami|roll)(?: (?:un|uno|il|i|the|a))? (?:(\d|due|tre|quattro|cinque|sei|two|three) )?(?:dado|dadi|die|dice)$/);
+  if(m){
+    const nn = {due:2, tre:3, quattro:4, cinque:5, sei:6, two:2, three:3}[m[1]] || +m[1] || (/dadi|dice/.test(q) && !m[1] ? 2 : 1), v = rollDice(nn), sum = v.reduce((a, b) => a + b, 0);
+    return R(v.length > 1 ? `You rolled ${v.join(', ')}: ${sum} in total${sir}.` : `You rolled a ${v[0]}${sir}.`, v.length > 1 ? `È uscito ${v.join(', ')}: in tutto ${sum}${sir}.` : `È uscito ${v[0]}${sir}.`, {text:v.map(x => DIE[x - 1]).join(' ') + (v.length > 1 ? '  = ' + sum : '')});
+  }
+  if(/^(?:la )?curiosita del giorno$|^(?:dimmi )?(?:la )?curiosita di oggi$|^fact of the day$/.test(q)){ const f = factToday(); return R('Did you know? ' + f[1], 'Lo sapevi? ' + f[0]); }
+  if(/^(?:la )?frase del giorno$|^(?:dimmi )?(?:la )?frase di oggi$|^quote of the day$|^(?:dimmi )?una frase motivazionale$/.test(q)){ const k = /motivazional/.test(q) ? QUOTES[Math.floor(Math.random() * QUOTES.length)] : quoteToday(); return R(`"${k[1]}" ${k[2]}.`, `«${k[0]}» ${k[2]}.`); }
+  /* segreti */
+  if(/^(?:attiva (?:il )?)?protocollo festa$|^(?:facciamo )?festa$|^party (?:protocol|time)$/.test(q)){ foundSecret('festa'); setTimeout(() => party(20), 1400); return R(`Party protocol engaged${sir}!`, `Protocollo festa attivato${sir}!`); }
+  if(/^(?:attiva (?:la |l )?)?autodistruzione$|^self destruct$/.test(q)){ foundSecret('autodistruzione'); selfDestruct(); return R(`Self-destruct sequence initiated. Three. Two. One. … Just kidding${sir}.`, `Sequenza di autodistruzione avviata. Tre. Due. Uno. … Scherzavo${sir}.`); }
+  if(/^(?:fai|fammi) (?:una capriola|un giro(?: su te stesso)?|una piroetta)$|^(?:do a )?barrel roll$/.test(q)){ foundSecret('capriola'); setTimeout(spin, 300); return R(`Wheee${sir}!`, `Wiii${sir}!`); }
+  if(/^codice rosso$|^allerta rossa$|^red alert$/.test(q)){ foundSecret('rosso'); setTimeout(redAlert, 300); return R(`Red alert${sir}! All systems on maximum readiness… false alarm.`, `Allerta rossa${sir}! Tutti i sistemi pronti… falso allarme.`); }
+  if(/^abracadabra$|^bibidi bobidi bu$|^magia$/.test(q)){ foundSecret('magia'); const c = magic(); return R(`Ta-da! I'm ${({rosso:'red', verde:'green', viola:'purple', oro:'gold', blu:'blue'})[c] || c} now${sir}.`, `Tadà! Adesso sono ${c}${sir}.`); }
+  /* routine */
+  if(/^(?:routine del mattino|buongiorno|buon giorno|good morning|(?:fammi )?il punto del mattino)$/.test(q) && (/routine|punto/.test(q) || new Date().getHours() < 12)) return routine('m');
+  if(/^(?:routine della sera|(?:fammi )?il punto della sera|evening routine)$/.test(q)) return routine('s');
+  if(/^(?:buonanotte|buona notte|notte|good night|vado a dormire|vado a letto)$/.test(q)){
+    const sc = rtOn('n', 'sera') ? routine('s', true) : R(`Good night${sir}. Sleep well.`, `Buonanotte${sir}. Dormi bene.`);
+    sc.after = () => whenQuiet(() => { if(rtOn('n', 'comodino')) nightStart(); if(rtOn('n', 'spegni') && document.body.dataset.boot === 'on') shutdown(); });
+    return sc;
+  }
+  /* suoni */
+  m = q.match(/^(?:metti|accendi|fai partire|avvia|play)(?: (?:il|la|i|le|un|una|lo|del|della|dei|delle|suono (?:della|del|delle|di)|rumore))* (pioggia|onde|mare|camino|fuoco|vento|rumore bianco|bianco|rumore rosa|rosa|rumore marrone|marrone|suoni per studiare|musica per studiare|white noise|rain)$/);
+  if(m){
+    const k = {mare:'onde', fuoco:'camino', 'rumore bianco':'bianco', 'white noise':'bianco', 'rumore rosa':'rosa', 'rumore marrone':'marrone', rain:'pioggia', 'suoni per studiare':'pioggia', 'musica per studiare':'pioggia'}[m[1]] || m[1];
+    studyPlay(k); return R(`${SOUNDS[k][1]} on${sir}.`, `${SOUNDS[k][1]} in sottofondo${sir}.`);
+  }
+  if(/^(?:ferma|togli|basta|spegni|stop)(?: (?:la|il|i|le|lo))? (?:pioggia|onde|mare|camino|vento|rumore(?: bianco| rosa| marrone)?|suoni|suono|musica|sottofondo)$/.test(q) && studyNodes){ studyStop(); return R(`Silence restored${sir}.`, `Fatto, silenzio${sir}.`); }
+  m = q.match(/^(?:metti|avvia|accendi|fai partire)? ?(?:il )?metronomo(?: a (\d{2,3}))?$/);
+  if(m){ metroStart(m[1] ? +m[1] : 0); return R(`Metronome at ${S.bpm} beats per minute${sir}.`, `Metronomo a ${S.bpm} battiti al minuto${sir}.`); }
+  if(/^(?:ferma|togli|basta|spegni|stop)(?: (?:il|al))? metronomo$/.test(q)){ metroStop(); return R(`Metronome stopped${sir}.`, `Metronomo fermato${sir}.`); }
+  /* benessere */
+  if(/^(?:respiriamo|facciamo (?:un esercizio di )?respirazione|esercizio di respirazione|respirazione(?: guidata)?|aiutami a rilassarmi|let s breathe)$/.test(q)){ setTimeout(() => breathe(brKind, brMin), 1800); return R(`Let's breathe together${sir}. Follow the circle.`, `Respiriamo insieme${sir}. Segui il cerchio.`); }
+  m = q.match(/^ho bevuto (?:un|1|due|2|tre|3)? ?(?:bicchier[ei]|bicchiere d acqua|acqua)(?: d acqua)?$/);
+  if(m){ const k = /due|2/.test(q) ? 2 : /tre|3/.test(q) ? 3 : 1; waterAdd(k); const w = waterToday().n; return R(`Well done${sir}: ${w} glass${w === 1 ? '' : 'es'} today.`, `Bravo${sir}: ${w} ${w === 1 ? 'bicchiere' : 'bicchieri'} oggi.`); }
+  m = q.match(/^(?:apri|mostrami|fammi vedere|vai (?:a|al|alla|ai|alle|nel|nella)|open|show me)(?: (?:il|la|lo|i|gli|le|l|mio|mia|miei|mie|the|my))* (lavagna|giochi|idee|suoni|benessere|routine|meteo|previsioni|accensione)$/);
+  if(m){ const pg = {lavagna:'lavagna', giochi:'giochi', idee:'idee', suoni:'suoni', benessere:'benessere', routine:'routine', meteo:'meteo', previsioni:'meteo', accensione:'avvio'}[m[1]]; setTimeout(() => openSettings(false, pg), 600); return R(`Here you are${sir}.`, `Ecco${sir}.`); }
+  return null;
+}
+
+/* ---- menu e schermata di avvio ---- */
+function plus3Subs(){
+  const w = water && water.date === dkey() ? water.n : 0, md = moods[dkey()];
+  return {
+    giochi:'moneta e dadi', lavagna:board ? 'il tuo disegno' : 'disegna', idee:'sorprendimi',
+    suoni:studyKind ? SOUNDS[studyKind][1].toLowerCase() : metro ? 'metronomo ' + S.bpm : 'per studiare',
+    festa:'protocollo', benessere:(md ? md + ' ' : '') + (w ? '💧' + w : 'respira'), routine:'mattino e sera',
+    meteo:wx && wx.days ? WICON(wx.code) + ' ' + wx.t + '°' : 'previsioni', avvio:cap(S.bootStyle || 'classico')
+  };
+}
+function plus3BootCard(card){ const q = quoteToday(); card.appendChild(el('small', null, 'Frase del giorno')); card.appendChild(el('div', 'bq', '«' + q[0] + '» — ' + q[2])); }
+const PLUSR3 = {giochi:renderGames, suoni:renderSounds, lavagna:renderBoard, idee:renderIdeas, benessere:renderWell, routine:renderRoutine, meteo:renderMeteo, avvio:renderBootPage};
+
 /* ---------- Pannello impostazioni ---------- */
-const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', groq2:'sGroq2', live:'sLive', sounds:'sSounds', city:'sCity', name:'sName', bday:'sBday', bootAsk:'sBootAsk', bootWx:'sBootWx', mute:'sMute', nicks:'sNicks', moody:'sMoody', pFood:'sPFood', pMovie:'sPMovie', pMusic:'sPMusic', pTeam:'sPTeam', pHobby:'sPHobby', pAnimal:'sPAnimal', pColor:'sPColor', pSubj:'sPSubj'};
+const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', groq2:'sGroq2', live:'sLive', sounds:'sSounds', city:'sCity', name:'sName', bday:'sBday', bootAsk:'sBootAsk', bootWx:'sBootWx', mute:'sMute', nicks:'sNicks', moody:'sMoody', pFood:'sPFood', pMovie:'sPMovie', pMusic:'sPMusic', pTeam:'sPTeam', pHobby:'sPHobby', pAnimal:'sPAnimal', pColor:'sPColor', pSubj:'sPSubj', sparks:'sSparks'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
 function fillForm(){
   for(const [k, id] of Object.entries(F)){
@@ -3990,7 +4953,7 @@ function renderUsage(){
 ['sGroq', 'sGroq2', 'sG1', 'sG2', 'sModel'].forEach(id => $(id).addEventListener('input', renderUsage));
 setInterval(() => { if($('settings').open) renderUsage(); }, 15000);
 /* ---------- Menu a schede ---------- */
-const PG = {diario:'Diario', compleanni:'Compleanni', abitudini:'Abitudini', calc:'Calcolatrice', conv:'Convertitore', sorteggio:'Sorteggio', inglese:'Inglese', scopri:'Scopri', comandi:'Comandi', privacy:'Privacy', home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Programma di scuola', compiti:'Compiti e verifiche', studio:'Studio', flash:'Flashcard', cal:'Calendario', sveglia:'Sveglia', crono:'Cronometro', conto:'Conto alla rovescia', prom:'Promemoria', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
+const PG = {giochi:'Giochi', suoni:'Suoni', lavagna:'Lavagna', idee:'Idee', benessere:'Benessere', routine:'Routine', meteo:'Meteo', avvio:'Accensione', diario:'Diario', compleanni:'Compleanni', abitudini:'Abitudini', calc:'Calcolatrice', conv:'Convertitore', sorteggio:'Sorteggio', inglese:'Inglese', scopri:'Scopri', comandi:'Comandi', privacy:'Privacy', home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Programma di scuola', compiti:'Compiti e verifiche', studio:'Studio', flash:'Flashcard', cal:'Calendario', sveglia:'Sveglia', crono:'Cronometro', conto:'Conto alla rovescia', prom:'Promemoria', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
 function go(pg, back){
   page = PG[pg] ? pg : 'home';
   document.querySelectorAll('#settings .pg').forEach(x => { const on = x.dataset.pg === page; x.classList.toggle('on', on); x.classList.toggle('back', on && !!back); });
@@ -4002,6 +4965,7 @@ function go(pg, back){
   if(r) r();
   if(PLUSR[page]) PLUSR[page]();
   if(PLUSR2[page]) PLUSR2[page]();
+  if(PLUSR3[page]) PLUSR3[page]();
   if(page === 'jarvis') paintMood();
   paintOpts();
 }
@@ -4026,7 +4990,7 @@ function renderHome(){
     backup:lb ? 'del ' + new Date(lb).toLocaleDateString('it-CH', {day:'numeric', month:'short'}).replace('.', '') : 'mai fatta',
     guida:'esempi'
   };
-  Object.assign(sub, plusSubs(), plus2Subs());
+  Object.assign(sub, plusSubs(), plus2Subs(), plus3Subs());
   sub.jarvis = cap(S.pers) + (S.moody ? ' ' + moodToday()[1] : '') + (S.mute ? ' · muto' : '');
   document.querySelectorAll('#settings [data-sub]').forEach(x => x.textContent = sub[x.dataset.sub] || '');
 }
@@ -4154,9 +5118,10 @@ function sfx(kind){
   try{
     if(kind === 'alarm' || kind === 'notify'){ setAudioSession('playback'); if(ctx.state !== 'running') ctx.resume().catch(() => {}); }
     const t = ctx.currentTime + (ctx.state === 'running' ? 0 : .15);
+    const fixed = /^(?:mic-|alarm)/.test(kind), K = fixed ? 1 : sfxK(), V = fixed ? 1 : sfxV(), T = fixed ? '' : sfxType();
     const tone = (f0, f1, at, dur, vol, type) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type || 'sine';
+      const o = ctx.createOscillator(), g = ctx.createGain(); f0 *= K; f1 *= K; vol *= V;
+      o.type = T === 'square' ? 'square' : type || 'sine';
       o.frequency.setValueAtTime(f0, t + at); o.frequency.exponentialRampToValueAtTime(f1, t + at + dur);
       g.gain.setValueAtTime(.0001, t + at); g.gain.exponentialRampToValueAtTime(vol, t + at + Math.min(.03, dur / 3)); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
       o.connect(g); g.connect(ctx.destination); o.start(t + at); o.stop(t + at + dur + .05);
@@ -4180,6 +5145,17 @@ function sfx(kind){
     else if(kind === 'mic-classico'){ tone(988, 988, 0, .07, .06); tone(1480, 1480, .085, .1, .06); }
     else if(kind === 'good'){ tone(1046, 1046, 0, .09, .05); tone(1568, 1568, .08, .16, .05); }
     else if(kind === 'notify'){ tone(880, 880, 0, .14, .09); tone(1318, 1318, .16, .16, .09); tone(1760, 1760, .34, .3, .08); }
+    else if(kind === 'coin'){ for(let i = 0; i < 6; i++) tone(2400 + i * 120, 2600 + i * 120, i * .09, .05, .03, 'triangle'); tone(1568, 2093, .62, .25, .05); }
+    else if(kind === 'dice'){ for(let i = 0; i < 7; i++) air(i * .07, .06, 1200 + Math.random() * 1500, 600, .08); }
+    else if(kind === 'breathIn'){ air(0, 3.6, 300, 1400, .035); }
+    else if(kind === 'breathOut'){ air(0, 4, 1400, 250, .03); }
+    else if(kind === 'water'){ tone(500, 1400, 0, .12, .06); tone(900, 1900, .1, .1, .03); }
+    else if(kind === 'whoosh'){ air(0, 1.2, 300, 3800, .08); }
+    else if(kind === 'redalert'){ tone(660, 990, 0, .35, .08, 'sawtooth'); tone(990, 660, .38, .35, .08, 'sawtooth'); }
+    else if(kind === 'magic'){ [1046, 1318, 1568, 2093, 2637].forEach((f, i) => tone(f, f, i * .07, .35, .04)); }
+    else if(kind === 'off-tv'){ tone(1600, 60, 0, .5, .06, 'square'); air(0, .4, 4000, 300, .07); }
+    else if(kind === 'off-imp'){ air(0, 1.5, 3000, 120, .09); tone(900, 40, .1, 1.4, .08); tone(55, 40, 1.45, .4, .14); }
+    else if(kind === 'off-fade'){ tone(660, 330, 0, 2.4, .05); tone(990, 495, .1, 2.4, .03); air(0, 2.4, 2000, 200, .04); }
     else if(kind === 'alarm'){ for(let i = 0; i < 3; i++){ tone(1568, 1568, i * .6, .17, .16); tone(2093, 2093, i * .6 + .19, .24, .16); } }
   }catch(e){}
 }
@@ -4191,7 +5167,8 @@ let wx = store.get('jarvis.wx', null);
 function wxFresh(){ return wx && Date.now() - wx.at < 3 * 3600e3 ? wx : null; }
 function wxText(){
   const w = wxFresh(); if(!w) return '';
-  return `${w.place ? 'a ' + w.place + ', ' : ''}adesso ${w.t}°C e ${WMO(w.code)}; oggi minima ${w.min}° e massima ${w.max}°; domani ${WMO(w.code2)}, massima ${w.max2}°`;
+  const later = (w.days || []).slice(2, 6).map(d => { const dt = pymd(d.d); return (dt ? dt.toLocaleDateString('it-CH', {weekday:'long'}) : d.d) + ' ' + WMO(d.code) + ' ' + d.min + '°/' + d.max + '°' + (d.rain >= 40 ? ' (pioggia ' + d.rain + '%)' : ''); });
+  return `${w.place ? 'a ' + w.place + ', ' : ''}adesso ${w.t}°C e ${WMO(w.code)}; oggi minima ${w.min}° e massima ${w.max}°; domani ${WMO(w.code2)}, massima ${w.max2}°` + (later.length ? '; poi ' + later.join(', ') : '');
 }
 function showClock(){
   const d = new Date();
@@ -4228,11 +5205,12 @@ async function loadWeather(force){
   try{
     const pl = await getPlace();
     if(pl){
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=2&timezone=auto`);
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&forecast_days=6&timezone=auto`);
       if(r.ok){
         const j = await r.json(), c = j.current || {}, d = j.daily || {};
         wx = {t:Math.round(c.temperature_2m), code:c.weather_code, min:Math.round(d.temperature_2m_min[0]), max:Math.round(d.temperature_2m_max[0]),
-              code2:d.weather_code[1], max2:Math.round(d.temperature_2m_max[1]), place:pl.name || '', at:Date.now()};
+              code2:d.weather_code[1], max2:Math.round(d.temperature_2m_max[1]), place:pl.name || '', at:Date.now(),
+              days:(d.time || []).map((x, i) => ({d:x, code:d.weather_code[i], min:Math.round(d.temperature_2m_min[i]), max:Math.round(d.temperature_2m_max[i]), rain:d.precipitation_probability_max ? d.precipitation_probability_max[i] : null}))};
         store.set('jarvis.wx', wx);
       }
     }
@@ -4256,7 +5234,7 @@ function bootInfo(){
     card.appendChild(el('small', null, (off === 0 ? 'Oggi' : off === 1 ? 'Domani, ' + GIORNI[d] : GIORNI[d]) + ' · ' + L.length + (L.length === 1 ? ' lezione' : ' lezioni')));
     card.appendChild(el('div', null, 'Si comincia: ' + L[0].replace(/\s+/g, ' ').slice(0, 60)));
   }
-  plusBootCard(card); plus2BootCard(card);
+  plusBootCard(card); plus2BootCard(card); plus3BootCard(card);
   const nl = Object.keys(lists), nn = notes.length;
   if(nl.length || nn){
     card.appendChild(el('small', null, 'Note e liste'));
@@ -4351,10 +5329,13 @@ async function shutdown(){
   stopSpeaking(); pending.length = 0; document.querySelectorAll('.u.wait').forEach(b => b.remove());
   if(timer) stopTimer(); else showTimer();
   try{ $('settings').open && $('settings').close(); }catch(e){}
-  document.body.dataset.boot = 'down'; updPwr(); sfx('off');
+  const os = S.offStyle || 'classico';
+  if(partyOn) partyEnd(); if(brOn) brOn.stop(); if(!nightOn){ studyStop(); metroStop(); }
+  document.body.dataset.boot = 'down'; updPwr(); sfx(os === 'classico' ? 'off' : 'off-' + os);
+  if(os !== 'classico') document.body.classList.add('off-' + os);
   setState('idle', 'Spegnimento…'); target = .5;
   document.body.classList.add('pd1');                  /* sparisce la scritta J.A.R.V.I.S. */
-  await delay(650);
+  await delay(os === 'fade' ? 1500 : 650);
   document.body.classList.add('pd2'); target = .15;    /* i cerchi si sciolgono nel blu */
   await delay(1000);
   document.body.classList.add('pd3'); spark('off');    /* il blu si ritira nel centro e si spegne */
@@ -4363,6 +5344,7 @@ async function shutdown(){
   document.body.classList.add('coreOff');
   await delay(400);
   showStandby();
+  document.body.classList.remove('off-tv', 'off-imp', 'off-fade');
   powering = false;
 }
 async function boot(){
@@ -4379,26 +5361,27 @@ async function boot(){
     'Cervello: ' + ([gkeys().length ? 'Groq' : '', keys().length ? 'Gemini' : ''].filter(Boolean).join(' + ') || 'manca la chiave'),
     'Tutti i sistemi sono operativi'
   ];
+  if(S.bootStyle === 'cinema') steps.splice(steps.length - 1, 0, 'Sensori: calibrati', 'Protocolli di sicurezza: attivi', 'Interfaccia olografica: pronta');
   const prog = el('p', 'bProg'), pi = el('i'); prog.appendChild(pi); out.appendChild(prog);
-  for(let i = 0; i < steps.length; i++){ await delay(i ? 430 : 380); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); pi.style.width = ((i + 1) / steps.length * 100) + '%'; }
+  if(S.bootStyle !== 'diretto') for(let i = 0; i < steps.length; i++){ await bdl(i ? 430 : 380); out.appendChild(el('div', i === steps.length - 1 ? 'ok' : null, steps[i])); pi.style.width = ((i + 1) / steps.length * 100) + '%'; }
   $('bootSub').textContent = 'Online';
-  await delay(700);
+  await bdl(S.bootStyle === 'diretto' ? 250 : 700);
   bootBox.classList.add('gone');                       /* resta solo il nero */
-  await delay(850);
+  await bdl(850);
   bootBox.style.display = 'none';
   /* 1) la linea di Jarvis passa in mezzo */
   const rings = $('ringsAll'); buildArc(0); rings.setAttribute('mask', 'url(#buildMask)');
   document.body.classList.add('building');
   document.body.classList.remove('pd2');
-  document.body.classList.add('lineIn'); spark('on'); sfx('on');
+  document.body.classList.add('lineIn'); if(S.bootStyle !== 'silenzioso'){ spark('on'); sfx('on'); }
   target = 6; mult = 6;
-  await delay(900);
+  await bdl(900);
   /* 2) dalla linea si crea il cerchio, mentre il blu si allarga */
   document.body.classList.remove('pd3');
-  await animate(2100, k => buildArc(90 * k));
+  await animate(2100 * bootK(), k => buildArc(90 * k));
   rings.removeAttribute('mask');
   document.body.classList.remove('coreOff');           /* si accende il nucleo */
-  await delay(700);
+  await bdl(700);
   /* 3) poi il resto, un pezzo alla volta */
   document.body.classList.add('revealing');
   document.body.classList.remove('pd1', 'building', 'lineIn');
@@ -4499,6 +5482,27 @@ let hidAt = 0;
 document.addEventListener('visibilitychange', () => { if(document.hidden) hidAt = Date.now(); else if(S.pin && hidAt && Date.now() - hidAt > 120000) lockApp(); });
 if(S.pin) lockApp();
 if(fxr == null || Date.now() - fxr.at > 864e5) setTimeout(() => loadFx(), 4000);
+
+/* ---------- 3.5: effetti, suoni, benessere ---------- */
+bgFxApply(); paintSoundChip();
+addEventListener('resize', () => { if(fxBg.kind && fxBg.fit) fxBg.fit(); });
+document.querySelector('#settings [data-act=festa]').onclick = () => { closeSet(); foundSecret('festa'); setTimeout(() => party(20), 300); };
+document.querySelectorAll('#settings .opts[data-set=bgFx] button').forEach(b => b.addEventListener('click', () => setTimeout(bgFxApply, 0)));
+document.querySelectorAll('#settings .opts[data-set=sfxStyle] button').forEach(b => b.addEventListener('click', () => setTimeout(() => sfx('good'), 160)));
+document.querySelector('.hud.tr').addEventListener('click', () => openSettings(false, 'meteo'));
+setInterval(() => {
+  if(studyNodes && studyEnd && Date.now() >= studyEnd){ studyStop(); addNote('Suoni per studiare spenti: il tempo è finito.'); }
+  const on = document.body.dataset.boot === 'on', calm = on && !busy && state === 'idle' && !curSp && !$('settings').open && !nightOn && !alarmOn;
+  if(S.water && on){
+    const w = waterToday(), h = new Date().getHours(), ref = Math.max(w.last || 0, w.rem || 0);
+    if(!ref){ w.rem = Date.now(); saveP('water'); }
+    else if(h >= 8 && h < 21 && calm && Date.now() - ref > (+S.waterH || 2) * 3600e3){ w.rem = Date.now(); saveP('water'); const n = who(); announce('Time for a glass of water' + (n ? ', ' + n : '') + '.', 'È ora di un bicchiere d\'acqua' + (n ? ', ' + n : '') + '. 💧'); }
+  }
+  if(S.eyes && on && !document.hidden && !eyeOn){
+    eyeMs += 1000; if(eyeMs % 30000 < 1000) store.set('jarvis.eyeMs', eyeMs);
+    if(eyeMs >= 20 * 60e3 && calm) eyeBreak();
+  }
+}, 1000);
 }
 </script>
 </body>
