@@ -10,4 +10,6 @@ Per te: diario, abitudini con la serie di giorni, obiettivo del giorno, complean
 
 Divertimento e benessere: moneta e dadi, curiosità e frase del giorno, lavagna per disegnare, generatore di idee, suoni per studiare (pioggia, mare, camino, rumore bianco…) e metronomo, sfondi animati e scintille al tocco, protocollo festa e altri comandi segreti. Respirazione guidata, acqua bevuta e promemoria, pausa per gli occhi, umore del giorno, routine del mattino e della sera, «buonanotte», meteo dei prossimi giorni, e diversi modi di accendersi e spegnersi.
 
+Se lo riaccendi poco dopo averlo usato, Jarvis ti dice solo «Welcome back»; il saluto completo arriva la prima volta della mattina, del pomeriggio e della sera. Il menu resta sotto la barra dell'iPhone e ha i tasti per tornare e chiudere anche in fondo.
+
 Le chiavi, la memoria, le note e il programma di Jarvis restano salvati solo nel browser del dispositivo su cui lo usi: in questo spazio c'è solo la pagina.

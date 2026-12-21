@@ -665,6 +665,18 @@ body.off-tv #stage{transition-duration:.6s}
 #bgFx{transition:opacity 1.2s}
 body:not([data-boot="on"]) #bgFx{opacity:0}
 .hud.tr{pointer-events:auto;cursor:pointer}
+/* ===== 3.6 · menu lontano dalla barra dell'iPhone, tasti in fondo ===== */
+@media (max-width:700px){
+  #settings:not(.sheet){margin:calc(env(safe-area-inset-top,0px) + 10px) auto auto;max-height:none;
+    height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);
+    height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px)}
+}
+#settings.sheet{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px)}
+.mBar{flex:none;display:flex;gap:8px;padding:8px 12px 10px;border-top:1px solid var(--line);background:rgb(var(--k19))}
+.mBar .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;font-size:15px}
+.mBar .btn svg{width:20px;height:20px;flex:none}
+#settings.sheet .mBar{display:none}
+#settings:not(.sheet) .mBody{padding-bottom:16px}
 </style>
 <script>
 /* ---------- Aspetto: colori, sfondo, grandezza (prima che la pagina compaia) ---------- */
@@ -947,7 +959,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
         <button class="tile" type="button" data-go="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg><span>Privacy</span><small data-sub="privacy"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.5</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.6</p>
     </section>
 
     <section class="pg" data-pg="diario">
@@ -1497,6 +1509,10 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
 
     <datalist id="subjList"></datalist>
 
+    </div>
+    <div class="mBar" id="mBar">
+      <button class="btn ghost" type="button" id="mBack2" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Menu</button>
+      <button class="btn" type="button" id="mClose2">Chiudi</button>
     </div>
   </form>
 </dialog>
@@ -4877,6 +4893,24 @@ function plus3Subs(){
 function plus3BootCard(card){ const q = quoteToday(); card.appendChild(el('small', null, 'Frase del giorno')); card.appendChild(el('div', 'bq', '«' + q[0] + '» — ' + q[2])); }
 const PLUSR3 = {giochi:renderGames, suoni:renderSounds, lavagna:renderBoard, idee:renderIdeas, benessere:renderWell, routine:renderRoutine, meteo:renderMeteo, avvio:renderBootPage};
 
+/* ======================= 3.6 · bentornato ======================= */
+var bootPrevOn = 0;
+const WB_GAP = 3 * 3600e3;               /* entro 3 ore, nella stessa parte della giornata: solo «Welcome back» */
+function markOn(){ store.set('jarvis.lastOn', Date.now()); }
+function welcomeBack(){ return !!bootPrevOn && Date.now() - bootPrevOn < WB_GAP && store.get('jarvis.greeted', '') === dkey() + '|' + dayPart(); }
+async function sayWelcomeBack(){
+  const en = S.lang === 'en', n = who(), sir = n ? ', ' + n : '', away = Date.now() - bootPrevOn;
+  const L = away < 3 * 60e3 ? [['Welcome back' + sir + '. That was quick.', 'Eccoti di nuovo' + sir + '. Hai fatto presto.']]
+    : [['Welcome back' + sir + '.', 'Eccoti di nuovo' + sir + '.'], ['Welcome back' + sir + '. Right where we left off.', 'Eccoti di nuovo' + sir + '. Riprendiamo da dove eravamo.'], ['Welcome back' + sir + '. All systems are still warm.', 'Eccoti di nuovo' + sir + '. I sistemi sono ancora caldi.']];
+  const [v, it] = L[Math.floor(Math.random() * L.length)];
+  if(S.mute){ addJarvis(en ? v : it, '', en && S.trad ? it : ''); return; }
+  interrupted = false;
+  const sp = makeSpeaker(); curSp = sp; sp.add(en ? v : it); sp.end();
+  await sp.done;
+  if(curSp === sp) curSp = null;
+  if(!busy && !curSp && state === 'speaking') setState('idle');
+}
+
 /* ---------- Pannello impostazioni ---------- */
 const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', groq2:'sGroq2', live:'sLive', sounds:'sSounds', city:'sCity', name:'sName', bday:'sBday', bootAsk:'sBootAsk', bootWx:'sBootWx', mute:'sMute', nicks:'sNicks', moody:'sMoody', pFood:'sPFood', pMovie:'sPMovie', pMusic:'sPMusic', pTeam:'sPTeam', pHobby:'sPHobby', pAnimal:'sPAnimal', pColor:'sPColor', pSubj:'sPSubj', sparks:'sSparks'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
@@ -4959,6 +4993,7 @@ function go(pg, back){
   document.querySelectorAll('#settings .pg').forEach(x => { const on = x.dataset.pg === page; x.classList.toggle('on', on); x.classList.toggle('back', on && !!back); });
   $('mTitle').textContent = PG[page];
   $('mBack').classList.toggle('on', page !== 'home');
+  $('mBack2').hidden = page === 'home';
   $('settings').classList.toggle('sheet', page === 'aspetto');
   $('mBody').scrollTop = 0;
   const r = {home:renderHome, profilo:renderHome, chiavi:renderUsage, timer:renderTimerPage, note:renderLists, stats:renderStats, backup:renderBackup, trad:paintTr}[page];
@@ -5330,6 +5365,7 @@ async function shutdown(){
   if(timer) stopTimer(); else showTimer();
   try{ $('settings').open && $('settings').close(); }catch(e){}
   const os = S.offStyle || 'classico';
+  markOn();
   if(partyOn) partyEnd(); if(brOn) brOn.stop(); if(!nightOn){ studyStop(); metroStop(); }
   document.body.dataset.boot = 'down'; updPwr(); sfx(os === 'classico' ? 'off' : 'off-' + os);
   if(os !== 'classico') document.body.classList.add('off-' + os);
@@ -5350,6 +5386,7 @@ async function shutdown(){
 async function boot(){
   if(powering || document.body.dataset.boot === 'on' || document.body.dataset.boot === 'starting') return;
   powering = true;
+  bootPrevOn = +store.get('jarvis.lastOn', 0) || 0;
   await unlock(); warm(); sfx('tap');
   document.body.dataset.boot = 'starting';
   $('bootSub').textContent = 'Avvio in corso';
@@ -5395,6 +5432,8 @@ async function boot(){
 }
 /* Saluto all'accensione: mattina con il programma di oggi, pomeriggio semplice, sera (dopo le 16:15) con compiti e impegni */
 async function bootGreeting(){
+  if(welcomeBack()) return sayWelcomeBack();
+  store.set('jarvis.greeted', dkey() + '|' + dayPart());
   const part = dayPart(), en = S.lang === 'en', n = who();
   const hi = {morning:['Good morning', 'Buongiorno'], afternoon:['Good afternoon', 'Buon pomeriggio'], evening:['Good evening', 'Buonasera']}[part];
   let open = en ? hi[0] + (n ? ', ' + n : '') + '.' : hi[1] + (n ? ' ' + n : '') + '.';
@@ -5503,6 +5542,18 @@ setInterval(() => {
     if(eyeMs >= 20 * 60e3 && calm) eyeBreak();
   }
 }, 1000);
+
+/* ---------- 3.6: bentornato, tasti in fondo al menu ---------- */
+$('mBack2').onclick = () => $('mBack').click();
+$('mClose2').onclick = () => $('saveBtn').click();
+$('settings').addEventListener('click', e => {        /* tocco fuori dal riquadro: si chiude */
+  if(e.target !== $('settings')) return;
+  const r = $('settings').getBoundingClientRect();
+  if(e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) $('saveBtn').click();
+});
+setInterval(() => { if(document.body.dataset.boot === 'on') markOn(); }, 30000);
+document.addEventListener('visibilitychange', () => { if(document.hidden && document.body.dataset.boot === 'on') markOn(); });
+addEventListener('pagehide', () => { if(document.body.dataset.boot === 'on') markOn(); });
 }
 </script>
 </body>
