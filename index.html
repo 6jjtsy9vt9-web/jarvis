@@ -434,6 +434,111 @@ body.lineIn .streak{animation:streakIn 1.15s cubic-bezier(.2,.7,.2,1) both}
 #nightBox .nA{font-size:15px;color:rgba(var(--k1),.38);margin-top:10px}
 #nightBox .nH{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));font-size:14px;color:rgba(var(--k1),.55);opacity:0;transition:opacity .3s}
 #nightBox.hint .nH{opacity:1}
+/* ---- 3.4: Jarvis, memoria e strumenti ---- */
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sug button{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.sug button.on{border-color:var(--c);background:rgba(var(--k1),.22);color:rgb(var(--k12))}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.three .btn{height:auto;min-height:44px;padding:0 6px;white-space:normal;line-height:1.15}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr .wk{display:flex;gap:4px;margin-top:5px}
+.pr .wk i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(var(--k1),.35)}
+.pr .wk i.on{background:var(--c);border-color:var(--c)}
+.pr .stk{flex:none;min-width:40px;text-align:right;font-variant-numeric:tabular-nums;color:#ffb24d;font-size:15px}
+.pr.done2 button.ck{background:var(--c)}
+.pr.hot{background:rgba(255,122,168,.12)}
+.pr.hot .tx b{color:#ff9cbd}
+.goalRow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.goalRow input{flex:1}
+.gck{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--c);background:transparent;color:rgb(var(--k8));font-size:20px;cursor:pointer}
+.gck.on{background:var(--c)}
+.gck:disabled{opacity:.35}
+.dyC{position:relative;margin-top:10px;padding:12px 40px 12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--k21),.35)}
+.dyC small{display:block;color:var(--c);font-size:12.5px;margin-bottom:4px}
+.dyC p{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.45}
+.dyC button{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+/* calcolatrice */
+.calc{margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:12px;background:rgba(var(--k21),.35)}
+.calcD{padding:8px 6px 14px;text-align:right;min-height:84px}
+#calcEx{font-size:30px;color:rgb(var(--k12));font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}
+#calcRes{font-size:17px;color:var(--c);min-height:22px;margin-top:4px}
+.calcK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.calcK button{height:54px;border-radius:14px;border:1px solid var(--line);background:rgb(var(--k8));color:var(--ink);font:inherit;font-size:21px;cursor:pointer;touch-action:manipulation}
+.calcK button:active{background:var(--soft)}
+.calcK button.op{color:var(--c)}
+.calcK button.fn{color:#ffb24d}
+.calcK button.eq{background:var(--c);color:rgb(var(--k8));border-color:var(--c);font-weight:600}
+#calcHist{margin-top:8px;text-align:right;color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+#calcHist div{padding:3px 4px}
+/* convertitore */
+.cvCat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.cvRow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:center;margin-top:10px}
+.cvSw{height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--c);font-size:20px;cursor:pointer}
+.cvOut{margin-top:14px;padding:16px 14px;border:1px solid var(--c);border-radius:14px;background:rgba(var(--k1),.1);font-size:21px;color:rgb(var(--k12));text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* sorteggio */
+.drN{display:flex;gap:8px;align-items:center;margin-top:10px}
+.drN span{color:var(--dim)}
+.sx .drN input{width:auto;flex:1;min-width:0}
+.drN .btn{height:44px}
+.drOut{margin-top:16px;min-height:64px;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center;font-size:22px;color:rgb(var(--k12));white-space:pre-wrap;line-height:1.4}
+.drOut:empty{display:none}
+.drOut.spin{color:var(--c);opacity:.8}
+/* inglese */
+.enP .lead{margin-top:14px}
+.prCard{margin-top:12px;padding:18px 16px;border:1px solid var(--c);border-radius:16px;background:rgba(var(--k1),.1);text-align:center}
+.prCard b{display:block;font-size:21px;font-weight:500;color:rgb(var(--k12));line-height:1.35}
+.prCard small{display:block;margin-top:8px;color:var(--dim);font-size:14px}
+.prRec{min-height:52px;font-size:17px}
+.prRes{margin-top:12px;text-align:center;color:var(--dim);font-size:15px}
+.prRes.on{padding:14px;border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+.prRes b{display:block;font-size:38px;color:rgb(var(--k12));text-shadow:0 0 14px rgba(var(--k1),.8)}
+.prW{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.prW i{font-style:normal;padding:3px 9px;border-radius:12px;font-size:15px}
+.prW i.ok{background:rgba(95,224,160,.18);color:#7debb5}
+.prW i.no{background:rgba(255,110,110,.16);color:#ff9a9a;text-decoration:underline wavy}
+/* wikipedia */
+.wkC{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(var(--k21),.35);overflow:hidden}
+.wkC img{float:right;width:84px;height:84px;object-fit:cover;border-radius:12px;margin:0 0 8px 10px}
+.wkC b{display:block;font-size:17px;color:rgb(var(--k12))}
+.wkC small{display:block;color:var(--c);font-size:13px;margin-top:2px}
+.wkC p{margin:8px 0 0;font-size:15px;line-height:1.45}
+.wkC .bt{clear:both;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wkC .bt button,.wkC .bt a{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:18px;border:1px solid var(--c);background:transparent;color:var(--c);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+#otdOut .pr .big.sm{min-width:52px;font-size:15px}
+/* tasti rapidi, condividi */
+#chat{grid-template-rows:minmax(0,1fr) auto auto}
+#quick{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,3vw) 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#quick::-webkit-scrollbar{display:none}
+#quick[hidden]{display:none}
+.qk{flex:none;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:rgba(var(--k1),.08);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.qk:active{background:var(--soft)}
+.who .shr{display:inline-grid;place-items:center;width:28px;height:22px;margin-left:6px;padding:0;border:0;border-radius:11px;background:transparent;color:var(--dim);vertical-align:-5px;cursor:pointer;opacity:.75}
+.who .shr svg{width:15px;height:15px}
+.who .shr.ok{color:var(--c);opacity:1}
+/* codice e schermo nero */
+#hideBtn svg{width:21px;height:21px}
+body.noVeil #hideBtn{display:none}
+#veilBox{position:fixed;inset:0;z-index:124;background:#000;cursor:pointer}
+#veilBox p{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-align:center;color:#1c1c1c;font-size:13px}
+#pinBox{z-index:126}
+#alarmBox{z-index:130}
+#pinBox h2{margin:0;font-size:22px;font-weight:500;color:rgb(var(--k12));letter-spacing:.04em}
+#pinBox .pinS{margin:-8px 0 0;color:var(--dim);font-size:15px}
+#pinDots{display:flex;gap:16px;margin:6px 0}
+#pinDots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--c)}
+#pinDots i.on{background:var(--c);box-shadow:0 0 10px rgba(var(--k1),.8)}
+#pinDots.shake{animation:pinShake .35s}
+@keyframes pinShake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#pinErr{min-height:20px;margin:0;color:#ff9a9a;font-size:14px;text-align:center}
+#pinPad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+#pinPad button{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:rgba(var(--k1),.08);color:rgb(var(--k12));font:inherit;font-size:27px;cursor:pointer;touch-action:manipulation}
+#pinPad button:active{background:var(--soft)}
+#pinPad button.nb{border-color:transparent;background:transparent;font-size:22px;color:var(--dim)}
+#pinPad button.nb:empty{visibility:hidden}
+.pinL{display:flex;gap:18px}
+.pinL button{background:transparent;border:0;color:var(--dim);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px}
+.pinL button[hidden]{display:none}
+.moodNow{margin:8px 0 0 32px;font-size:14px;color:var(--c)}
 </style>
 <script>
 /* ---------- Aspetto: colori, sfondo, grandezza (prima che la pagina compaia) ---------- */
@@ -489,6 +594,9 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
     <div class="tools">
       <button class="icon" id="muteBtn" type="button" title="Modalità silenziosa: tocca per riattivare la voce" aria-label="Riattiva la voce di Jarvis">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
+      <button class="icon" id="hideBtn" type="button" title="Nascondi lo schermo" aria-label="Nascondi lo schermo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5c1.6 0 3 .4 4.2 1M21.5 12s-3.5 6.5-9.5 6.5c-1.6 0-3-.4-4.2-1"/><path d="M9.6 14.4a3.2 3.2 0 0 1 4.8-4.8"/><path d="M4 20L20 4"/></svg>
       </button>
       <button class="icon" id="newBtn" title="Nuova conversazione" aria-label="Nuova conversazione">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -585,6 +693,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
 
     <section id="chat">
       <div id="log" aria-live="polite"></div>
+      <div id="quick" hidden></div>
       <form id="ask" autocomplete="off">
         <input id="q" type="text" placeholder="Scrivi a Jarvis…" aria-label="Scrivi a Jarvis" enterkeyhint="send">
         <button class="btn" id="micBtn" type="button" title="Parla" aria-label="Parla">
@@ -656,7 +765,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="compiti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V2.8h6V4M8.5 12.5l2.2 2.2 4.8-4.8"/></svg><span>Compiti e verifiche</span><small data-sub="compiti"></small></button>
         <button class="tile" type="button" data-go="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.1c1.6 1.4 3.4 2.1 5.5 2.1s3.9-.7 5.5-2.1v-4.1M21.5 9.5v5"/></svg><span>Studio</span><small data-sub="studio"></small></button>
         <button class="tile" type="button" data-go="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="13" height="13.5" rx="2"/><path d="M8 4.5h11a2 2 0 0 1 2 2V17"/><path d="M7 12.5h5M7 15.5h3"/></svg><span>Flashcard</span><small data-sub="flash"></small></button>
-        <button class="tile" type="button" data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".9" fill="currentColor"/><circle cx="12" cy="14.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".9" fill="currentColor"/></svg><span>Calendario</span><small data-sub="cal"></small></button>
+        <button class="tile" type="button" data-go="inglese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M8.5 4v2.5c0 4-2.2 7.2-5 8.5M6 10c1.3 2.3 3.6 4.1 6.5 5"/><path d="M13 20l4-9.5L21 20M14.4 17h5.2"/></svg><span>Inglese</span><small data-sub="inglese"></small></button>
         <button class="tile" type="button" data-go="trad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>Traduttore</span><small data-sub="trad"></small></button>
       </div>
       <h3 class="tSec">Tempo e organizzazione</h3>
@@ -666,7 +775,22 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="crono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4.2-5.6"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor"/><path d="M12 9v1.6M6 11.5l1.1 1.1M18 11.5l-1.1 1.1"/></svg><span>Cronometro</span><small data-sub="crono"></small></button>
         <button class="tile" type="button" data-go="conto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.6 4.5 6 4.5 9s-4.5 4.4-4.5 9M16.5 3c0 4.6-4.5 6-4.5 9s4.5 4.4 4.5 9"/><path d="M9.5 18.5h5"/></svg><span>Conto alla rovescia</span><small data-sub="conto"></small></button>
         <button class="tile" type="button" data-go="prom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>Promemoria</span><small data-sub="prom"></small></button>
+        <button class="tile" type="button" data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".9" fill="currentColor"/><circle cx="12" cy="14.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".9" fill="currentColor"/></svg><span>Calendario</span><small data-sub="cal"></small></button>
+      </div>
+      <h3 class="tSec">Io</h3>
+      <div class="tiles">
+        <button class="tile" type="button" data-go="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14.5a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18V5.5a2 2 0 0 1 2-2z"/><path d="M4 18a2.5 2.5 0 0 1 2.5-2.5H19M9 8h6M9 11h4"/></svg><span>Diario</span><small data-sub="diario"></small></button>
+        <button class="tile" type="button" data-go="abitudini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.7-7-6.6 0-3.1 2-5.2 3.6-7 .4 1.8 1.4 3 2.6 3.6C11 7.3 12.4 4.6 15 3c-.3 2.6.7 4.4 2 6 1.2 1.4 2 3 2 5.2 0 4-3 6.8-7 6.8z"/><path d="M12 21c-1.7 0-3-1.2-3-2.9 0-1.6 1.3-2.7 3-4.6 1.7 1.9 3 3 3 4.6 0 1.7-1.3 2.9-3 2.9z"/></svg><span>Abitudini</span><small data-sub="abitudini"></small></button>
+        <button class="tile" type="button" data-go="compleanni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16M5 20.5v-7a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5v7"/><path d="M5 15.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M8.5 12V9M12 12V9M15.5 12V9"/><path d="M8.5 6.5c-.6-.8 0-1.8.0-1.8s.6 1 0 1.8zM12 6.5c-.6-.8 0-1.8 0-1.8s.6 1 0 1.8zM15.5 6.5c-.6-.8 0-1.8 0-1.8s.6 1 0 1.8z"/></svg><span>Compleanni</span><small data-sub="compleanni"></small></button>
+      </div>
+      <h3 class="tSec">Strumenti</h3>
+      <div class="tiles">
+        <button class="tile" type="button" data-go="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7.5h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5v2.5M8.5 18.5h.01M12 18.5h.01"/></svg><span>Calcolatrice</span><small data-sub="calc"></small></button>
+        <button class="tile" type="button" data-go="conv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13.5M14 4.5L17.5 8 14 11.5M20 16H6.5M10 12.5L6.5 16l3.5 3.5"/></svg><span>Convertitore</span><small data-sub="conv"></small></button>
+        <button class="tile" type="button" data-go="sorteggio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="2.6"/></svg><span>Sorteggio</span><small data-sub="sorteggio"></small></button>
+        <button class="tile" type="button" data-go="scopri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5M8 8.5c.6-.9 1.5-1.4 2.5-1.5"/></svg><span>Scopri</span><small data-sub="scopri"></small></button>
         <button class="tile" type="button" data-go="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.3 4.8M3.5 12l1.3 1.3 2.5-2.5M3.5 18l1.3 1.3 2.5-2.5"/></svg><span>Note e liste</span><small data-sub="note"></small></button>
+        <button class="tile" type="button" data-go="comandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M7.5 14h9"/></svg><span>Comandi e tasti</span><small data-sub="comandi"></small></button>
       </div>
       <h3 class="tSec">Jarvis</h3>
       <div class="tiles">
@@ -681,8 +805,138 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <div class="tiles">
         <button class="tile" type="button" data-go="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 20v-8M12 20V5M18 20v-5M3 20.5h18"/></svg><span>Statistiche</span><small data-sub="stats"></small></button>
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
+        <button class="tile" type="button" data-go="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg><span>Privacy</span><small data-sub="privacy"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.3</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.4</p>
+    </section>
+
+    <section class="pg" data-pg="diario">
+      <p class="lead">Il tuo diario resta solo su questo telefono. Puoi scriverlo tu, oppure raccontare la giornata a Jarvis: la scrive lui per te.</p>
+      <label for="dyToday" id="dyLbl">Oggi</label>
+      <textarea id="dyToday" data-nosave placeholder="Com'è andata oggi?"></textarea>
+      <div class="row"><button class="btn" type="button" id="dyTell">Racconta a Jarvis</button></div>
+      <p class="note">A voce: «scrivi nel diario che oggi ho preso 6 in matematica».</p>
+      <h3>Giorni passati</h3>
+      <div id="dyList"></div>
+    </section>
+
+    <section class="pg" data-pg="compleanni">
+      <p class="lead">Jarvis te lo ricorda quando lo accendi, il giorno prima e il giorno stesso, e ti aiuta a scrivere gli auguri.</p>
+      <label for="bdName">Nome</label>
+      <input id="bdName" type="text" data-nosave autocomplete="off" placeholder="es. Giulia">
+      <label for="bdDate">Data di nascita</label>
+      <input id="bdDate" type="date" data-nosave>
+      <label class="chk" for="bdNoYear"><input id="bdNoYear" type="checkbox" data-nosave> Non so l'anno</label>
+      <div class="row"><button class="btn" type="button" id="bdAdd">Aggiungi</button></div>
+      <p class="note">A voce: «il compleanno di Marco è il 3 marzo».</p>
+      <div id="bdList"></div>
+    </section>
+
+    <section class="pg" data-pg="abitudini">
+      <h3>Obiettivo di oggi</h3>
+      <div class="goalRow"><button type="button" id="goalCk" class="gck" aria-label="Obiettivo raggiunto"></button><input id="goalIn" type="text" data-nosave autocomplete="off" placeholder="es. Finire il libro di inglese"></div>
+      <p class="note">A voce: «il mio obiettivo di oggi è…», e poi «ho raggiunto l'obiettivo».</p>
+      <h3>Abitudini</h3>
+      <p class="note" style="margin-top:0">Segna ogni giorno quello che hai fatto: la fiamma 🔥 conta i giorni di fila.</p>
+      <div id="hbList"></div>
+      <div class="nlAdd" style="margin-top:12px"><input id="hbIn" type="text" data-nosave autocomplete="off" placeholder="Nuova abitudine"><button class="btn" type="button" id="hbAdd">Aggiungi</button></div>
+      <div class="sug" id="hbSug"><button type="button">Leggere 20 minuti</button><button type="button">Bere 8 bicchieri d'acqua</button><button type="button">Fare sport</button><button type="button">Ripassare l'inglese</button><button type="button">Andare a letto presto</button><button type="button">Niente telefono a cena</button></div>
+      <p class="note">A voce: «ho letto 20 minuti» oppure «nuova abitudine: fare stretching».</p>
+    </section>
+
+    <section class="pg" data-pg="calc">
+      <div class="calc">
+        <div class="calcD"><div id="calcEx">0</div><div id="calcRes"></div></div>
+        <div class="calcK" id="calcPad"></div>
+      </div>
+      <div id="calcHist"></div>
+      <p class="note">A voce: «quanto fa 18 per 7?», «il 15 percento di 80», «radice quadrata di 144».</p>
+    </section>
+
+    <section class="pg" data-pg="conv">
+      <div class="opts seg cvCat" id="cvCats"><button type="button" data-c="valute">💱 Valute</button><button type="button" data-c="lunghezza">📏 Lunghezza</button><button type="button" data-c="peso">⚖️ Peso</button><button type="button" data-c="temperatura">🌡 Gradi</button><button type="button" data-c="volume">🥛 Volume</button><button type="button" data-c="velocita">🚗 Velocità</button><button type="button" data-c="area">⬛ Area</button><button type="button" data-c="tempo">⏳ Tempo</button></div>
+      <label for="cvVal">Quanto</label>
+      <input id="cvVal" type="text" inputmode="decimal" data-nosave value="1" autocomplete="off">
+      <div class="cvRow">
+        <select id="cvFrom" data-nosave aria-label="Da"></select>
+        <button type="button" id="cvSwap" class="cvSw" aria-label="Scambia">⇄</button>
+        <select id="cvTo" data-nosave aria-label="A"></select>
+      </div>
+      <div class="cvOut" id="cvOut">—</div>
+      <p class="note" id="cvFx"></p>
+      <p class="note">A voce: «quanti euro sono 50 franchi?», «quanti centimetri sono 5 pollici?».</p>
+    </section>
+
+    <section class="pg" data-pg="sorteggio">
+      <label for="drIn">Scrivi le cose tra cui scegliere, separate da una virgola</label>
+      <textarea id="drIn" class="short" data-nosave placeholder="es. pizza, sushi, hamburger"></textarea>
+      <div class="three"><button class="btn" type="button" id="drPick">Scegline una</button><button class="btn" type="button" id="drMix">Mescola</button><button class="btn" type="button" id="drTeams">2 squadre</button></div>
+      <h3>Numero a caso</h3>
+      <div class="drN"><span>da</span><input id="drMin" type="number" data-nosave value="1" inputmode="numeric"><span>a</span><input id="drMax" type="number" data-nosave value="100" inputmode="numeric"><button class="btn" type="button" id="drNum">Estrai</button></div>
+      <div class="drOut" id="drOut" aria-live="polite"></div>
+      <p class="note">A voce: «scegli a caso tra pizza, sushi e hamburger».</p>
+    </section>
+
+    <section class="pg" data-pg="inglese">
+      <div class="opts seg" id="enTabs"><button type="button" data-t="quiz" class="on" aria-pressed="true">Quiz di vocaboli</button><button type="button" data-t="pron">Pronuncia</button></div>
+      <div class="enP" data-t="quiz">
+        <p class="lead">Jarvis ti fa 8 domande: una parola da tradurre in inglese o in italiano. Alla fine ti dice quante ne hai indovinate.</p>
+        <label>Tema</label>
+        <div class="sug" id="qzThemes"><button type="button" data-v="a caso">🎲 A caso</button><button type="button" data-v="cibo">🍕 Cibo</button><button type="button" data-v="animali">🐶 Animali</button><button type="button" data-v="scuola">🎒 Scuola</button><button type="button" data-v="casa">🏠 Casa</button><button type="button" data-v="viaggi">✈️ Viaggi</button><button type="button" data-v="sport">⚽ Sport</button><button type="button" data-v="verbi irregolari">🔁 Verbi irregolari</button><button type="button" data-v="emozioni">😊 Emozioni</button><button type="button" data-v="vestiti">👕 Vestiti</button></div>
+        <label>Livello</label>
+        <div class="opts seg" id="qzLvl"><button type="button" data-v="facile">Facile</button><button type="button" data-v="medio">Medio</button><button type="button" data-v="difficile">Difficile</button></div>
+        <div class="row"><button class="btn" type="button" id="qzGo">Comincia il quiz</button></div>
+        <p class="note">A voce: «facciamo un quiz di inglese sugli animali». Per smettere: «basta».</p>
+        <div id="qzLog"></div>
+      </div>
+      <div class="enP" data-t="pron" hidden>
+        <p class="lead">Ascolta la frase, poi dilla tu: Jarvis ti dice quali parole ha capito bene.</p>
+        <div class="opts seg" id="prLvl"><button type="button" data-v="facile">Facile</button><button type="button" data-v="medio">Medio</button><button type="button" data-v="difficile">Difficile</button></div>
+        <div class="prCard"><b id="prPh"></b><small id="prIt"></small></div>
+        <div class="three"><button class="btn" type="button" id="prPlay">▶ Ascolta</button><button class="btn" type="button" id="prSlow">🐢 Piano</button><button class="btn" type="button" id="prNew">↻ Un'altra</button></div>
+        <div class="row"><button class="btn prRec" type="button" id="prRec">🎙 Prova tu</button></div>
+        <div class="prRes" id="prRes" aria-live="polite"></div>
+        <p class="note" id="prHeard"></p>
+      </div>
+    </section>
+
+    <section class="pg" data-pg="scopri">
+      <h3>Cerca su Wikipedia</h3>
+      <div class="nlAdd"><input id="wkIn" type="search" data-nosave autocomplete="off" placeholder="es. Leonardo da Vinci" enterkeyhint="search"><button class="btn" type="button" id="wkGo">Cerca</button></div>
+      <div id="wkOut"></div>
+      <p class="note">A voce: «cerca su Wikipedia i buchi neri».</p>
+      <h3>Oggi nella storia</h3>
+      <p class="note" style="margin-top:0">Cosa è successo in un giorno come oggi, negli anni passati.</p>
+      <div class="row"><button class="btn" type="button" id="otdGo">Mostrami</button></div>
+      <div id="otdOut"></div>
+      <p class="note">A voce: «oggi nella storia».</p>
+    </section>
+
+    <section class="pg" data-pg="comandi">
+      <h3>Tasti rapidi</h3>
+      <p class="note" style="margin-top:0">Compaiono sopra la casella per scrivere: un tocco e Jarvis fa subito quella cosa. Scegline fino a 5.</p>
+      <div class="sug" id="qkOpts"></div>
+      <p class="note" id="qkNote"></p>
+      <h3>I tuoi comandi</h3>
+      <p class="note" style="margin-top:0">Inventa una frase tua: quando la dici, Jarvis risponde come vuoi tu, oppure fa una cosa precisa.</p>
+      <label for="cmSay">Quando dico…</label>
+      <input id="cmSay" type="text" data-nosave autocomplete="off" placeholder="es. buongiorno capo">
+      <label for="cmAct">Jarvis…</label>
+      <select id="cmAct" data-nosave><option value="say">risponde con questa frase</option><option value="do">fa questo, come se glielo chiedessi io</option></select>
+      <input id="cmText" type="text" data-nosave autocomplete="off" placeholder="es. Buongiorno! Pronto per una giornata fantastica?" style="margin-top:8px">
+      <div class="row"><button class="btn" type="button" id="cmAdd">Salva il comando</button></div>
+      <div id="cmList"></div>
+      <p class="note">Esempio con «fa questo»: quando dico «modalità compiti», Jarvis fa «che compiti ho per domani?». Puoi anche dire «ripeti» o «ripeti più piano» per riascoltare l'ultima risposta.</p>
+    </section>
+
+    <section class="pg" data-pg="privacy">
+      <h3>Codice segreto</h3>
+      <p class="lead" id="pvState"></p>
+      <div class="row"><button class="btn" type="button" id="pvSet">Imposta un codice</button><button class="btn" type="button" id="pvLock">Blocca adesso</button><button class="btn" type="button" id="pvDel">Togli il codice</button></div>
+      <p class="note">Con il codice, Jarvis lo chiede ogni volta che lo apri e quando torni dopo più di due minuti. Se lo dimentichi, per sicurezza Jarvis va cancellato e reimpostato: tieni una copia di sicurezza aggiornata.</p>
+      <h3>Schermo anti-curiosi</h3>
+      <label class="chk" for="pvVeil"><input id="pvVeil" type="checkbox" data-nosave> Mostra il tasto con l'occhio in alto</label>
+      <p class="note">Toccalo, o di' «nascondi», e lo schermo diventa nero all'istante. Tocca lo schermo per tornare: se hai un codice, Jarvis te lo chiede.</p>
     </section>
 
     <section class="pg" data-pg="profilo">
@@ -698,6 +952,18 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <label for="sCity">La tua città, per il meteo</label>
       <input id="sCity" type="text" placeholder="es. Lugano" autocomplete="off">
       <p class="note">Se la lasci vuota, Jarvis usa la posizione del telefono.</p>
+      <h3>Le mie preferenze</h3>
+      <p class="note" style="margin-top:4px">Jarvis le usa per i consigli: un film per stasera, cosa mangiare, una canzone. Scrivi solo quello che vuoi.</p>
+      <div class="two">
+        <div><label for="sPFood">Cibo preferito</label><input id="sPFood" type="text" autocomplete="off" placeholder="es. pizza, sushi"></div>
+        <div><label for="sPMovie">Film e serie</label><input id="sPMovie" type="text" autocomplete="off" placeholder="es. Harry Potter"></div>
+        <div><label for="sPMusic">Musica</label><input id="sPMusic" type="text" autocomplete="off" placeholder="es. pop, rap"></div>
+        <div><label for="sPTeam">Squadra e sport</label><input id="sPTeam" type="text" autocomplete="off" placeholder="es. HC Lugano"></div>
+        <div><label for="sPHobby">Hobby</label><input id="sPHobby" type="text" autocomplete="off" placeholder="es. disegnare"></div>
+        <div><label for="sPAnimal">Animale preferito</label><input id="sPAnimal" type="text" autocomplete="off" placeholder="es. il gatto"></div>
+        <div><label for="sPColor">Colore preferito</label><input id="sPColor" type="text" autocomplete="off" placeholder="es. blu"></div>
+        <div><label for="sPSubj">Materia preferita</label><input id="sPSubj" type="text" autocomplete="off" placeholder="es. scienze"></div>
+      </div>
     </section>
 
     <section class="pg" data-pg="aspetto">
@@ -722,6 +988,14 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button type="button" data-val="spiritoso"><b>Spiritoso</b><small>Battute leggere, ma sempre preciso</small></button>
         <button type="button" data-val="serio"><b>Serio</b><small>Brevissimo, solo l'essenziale</small></button>
       </div>
+      <h3>Lunghezza delle risposte</h3>
+      <div class="opts c3" data-set="len"><button type="button" data-val="breve">Brevi</button><button type="button" data-val="normale">Normali</button><button type="button" data-val="lunga">Più lunghe</button></div>
+      <h3>Soprannomi</h3>
+      <input id="sNicks" type="text" autocomplete="off" placeholder="es. campione, capo, genio" aria-label="Soprannomi" style="margin-top:10px">
+      <p class="note">Separati da una virgola. Ogni tanto Jarvis ti chiama così, invece del solito modo.</p>
+      <h3>Umore</h3>
+      <label class="chk" for="sMoody"><input id="sMoody" type="checkbox"> Ogni giorno Jarvis ha un umore diverso</label>
+      <p class="moodNow" id="moodNow"></p>
       <h3>All'accensione</h3>
       <label class="chk" for="sGreet"><input id="sGreet" type="checkbox"> Mi saluta a voce</label>
       <label class="chk" for="sBootAsk"><input id="sBootAsk" type="checkbox"> Mi chiede se voglio sapere cosa ho a scuola</label>
@@ -970,6 +1244,8 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
   <div class="fcEnd" id="fcEnd" hidden><b id="fcScore"></b><span id="fcMsg"></span><div class="row"><button class="btn ghost" type="button" id="fcAgain">Ripassa le sbagliate</button><button class="btn" type="button" id="fcDone">Fine</button></div></div>
 </div>
 <div id="alarmBox" class="ovl" hidden role="alertdialog" aria-label="Sveglia"><div class="alT" id="alT">07:00</div><div class="alL" id="alL">Sveglia</div><div class="alBtns"><button class="btn" type="button" id="alStop">Spegni la sveglia</button><button class="btn ghost" type="button" id="alSnz">Altri 5 minuti</button></div></div>
+<div id="veilBox" hidden aria-label="Schermo nascosto: tocca per tornare"><p>Tocca per tornare</p></div>
+<div id="pinBox" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Codice segreto"><h2 id="pinT">Jarvis è protetto</h2><p class="pinS" id="pinS"></p><div id="pinDots"><i></i><i></i><i></i><i></i></div><p id="pinErr" aria-live="assertive"></p><div id="pinPad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="nb" disabled></button><button type="button" data-k="0">0</button><button type="button" class="nb" data-k="⌫" aria-label="Cancella">⌫</button></div><div class="pinL"><button type="button" id="pinCancel" hidden>Annulla</button><button type="button" id="pinForgot" hidden>Ho dimenticato il codice</button></div></div>
 <div id="nightBox" class="ovl" hidden aria-label="Orologio da comodino"><div class="nT" id="nT">00:00</div><div class="nD" id="nD"></div><div class="nA" id="nA"></div><div class="nH">Tocca due volte per uscire</div></div>
 
 <script>
@@ -978,7 +1254,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Impostazioni ---------- */
-const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:false, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese', micSnd:'morbido'};
+const DEF = {g1:'', g2:'', model:'auto', search:true, fish:'', voice:'', fishModel:'s2-pro', speed:1, cont:false, lang:'en', trad:true, greet:true, title:'Sir', autoOff:'5', week:'', groq:'', groq2:'', live:false, sounds:true, city:'', color:'blu', bg:'blu', size:'normale', anim:'normali', pers:'elegante', bootAsk:true, bootWx:false, mute:false, name:'', bday:'', trLang:'inglese', micSnd:'morbido', len:'normale', nicks:'', moody:false, pFood:'', pMovie:'', pMusic:'', pTeam:'', pHobby:'', pAnimal:'', pColor:'', pSubj:'', quick:['scuola', 'compiti', 'meteo', 'timer10'], veilBtn:true, pin:''};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -1051,7 +1327,7 @@ function addJarvis(voice, text, trad, p){
     };
     m.appendChild(c);
   }
-  plusCards(m, p);
+  plusCards(m, p); plus2Cards(m, p);
   put(m); scrollEnd();
   return m;
 }
@@ -1286,7 +1562,7 @@ async function getMic(){
 function releaseMic(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 async function listen(){
   stopSpeaking(); warm();
-  if(SRec && S.live && !srBroken){ unlock(); listenSR(); return; }   /* subito, finché vale il tocco */
+  if(SRec && S.live && !srBroken && !pronCb){ unlock(); listenSR(); return; }   /* subito, finché vale il tocco */
   await unlock();
   try{
     await unlock();
@@ -1336,8 +1612,10 @@ async function finishRecording(){
   if(proc) proc.onaudioprocess = null;
   micAn = null; releaseMic(); setAudioSession('playback');
   const v = vad, chunksPcm = pcm; pcm = [];
-  if(v.cancel){ setState('idle'); return; }
-  if(!v.spoke && !(v.manual && v.dur > 700)){ setState('idle', 'Non ho sentito nulla. Tocca per parlare.'); return; }
+  const pc = pronCb; pronCb = null;                       /* registrazione per la pronuncia: non va al cervello */
+  if(v.cancel){ setState('idle'); if(pc) pc(null); return; }
+  if(!v.spoke && !(v.manual && v.dur > 700)){ setState('idle', pc ? '' : 'Non ho sentito nulla. Tocca per parlare.'); if(pc) pc(null); return; }
+  if(pc){ setState('idle'); pc(pcmToWav16k(chunksPcm, pcmRate)); return; }
   setState('thinking');
   try{
     const wav = pcmToWav16k(chunksPcm, pcmRate);
@@ -1484,12 +1762,12 @@ async function groqChat(text, onText, mode){
   }
   throw err || new Error('Groq ha raggiunto il limite per adesso.');
 }
-async function groqTranscribe(blob){
+async function groqTranscribe(blob, lang){
   let last = null;
   for(const key of gkeys()){                              /* la trascrizione ha limiti suoi: prova tutte le chiavi */
     for(const model of ['whisper-large-v3-turbo', 'whisper-large-v3']){
       const fd = new FormData();
-      fd.append('file', blob, 'voce.wav'); fd.append('model', model); fd.append('language', 'it'); fd.append('response_format', 'json');
+      fd.append('file', blob, 'voce.wav'); fd.append('model', model); fd.append('language', lang || 'it'); fd.append('response_format', 'json');
       const r = await fetch(GROQ + 'audio/transcriptions', {method:'POST', headers:{'Authorization':'Bearer ' + key}, body:fd});
       if(r.ok) return ((await r.json()).text || '').trim();
       last = new Error(groqMsg(r.status, await r.text()));
@@ -1643,7 +1921,7 @@ COME SEI
 ${en ? `- Parli in inglese britannico${pers === 'elegante' ? ', con il tono di un maggiordomo inglese elegante e discreto' : ''}, anche quando ti parlano in italiano. Capisci perfettamente l'italiano.` : "- Parli sempre in italiano e dai del tu a chi ti parla."}
 ${tt ? `- Ti rivolgi sempre a chi ti parla chiamandolo «${tt}» (per esempio «${en ? 'Certainly, ' : 'Certo, '}${tt}.»), anche se conosci il suo nome. Non usare il nome al posto di «${tt}».` : '- Se conosci il suo nome, usalo.'}
 ${PERS[pers]}
-${nm ? `- Chi ti parla si chiama ${nm}.\n` : ''}${bd ? `- Il suo compleanno è il ${bd.toLocaleDateString('it-CH', {day:'numeric', month:'long', year:'numeric'})}.${isBday() ? ' Oggi è il suo compleanno!' : ''}\n` : ''}- Di chi ti parla sai solo ciò che c'è nella tua memoria qui sotto e ciò che ti dice in questa conversazione. Non fai supposizioni su di lei o su di lui.
+${persExtra()}${nm ? `- Chi ti parla si chiama ${nm}.\n` : ''}${bd ? `- Il suo compleanno è il ${bd.toLocaleDateString('it-CH', {day:'numeric', month:'long', year:'numeric'})}.${isBday() ? ' Oggi è il suo compleanno!' : ''}\n` : ''}- Di chi ti parla sai solo ciò che c'è nella tua memoria qui sotto e ciò che ti dice in questa conversazione. Non fai supposizioni su di lei o su di lui.
 - Se non sai qualcosa lo dici. Non inventi dati, numeri o fatti.
 
 LA TUA MEMORIA
@@ -1661,6 +1939,7 @@ ${nt}
 Timer: ${timer ? 'attivo, ' + timerLabel().toLowerCase() + ', mancano ' + mmss(timer.end - Date.now()) : 'nessun timer attivo'}
 
 ${plusCtx()}
+${plus2Ctx()}
 ${modeTxt()}
 COME USI LA MEMORIA
 - Quando ti dice qualcosa che vale la pena ricordare (il nome, chi è, il lavoro, persone importanti, gusti, abitudini, progetti, obiettivi, impegni) o ti chiede di ricordare qualcosa, salvalo con una riga [RICORDA] per ogni fatto: una frase breve e chiara che si capisca anche da sola, con le date scritte per intero.
@@ -1690,9 +1969,10 @@ ${mode === 'ask' ? `INFORMAZIONI AGGIORNATE
 [TRADUZIONE] Solo quando ti chiede di tradurre una frase o come si dice qualcosa in un'altra lingua: il nome della lingua in italiano, una barra verticale e la traduzione, per esempio [TRADUZIONE] francese | Où est la gare ? In [VOCE] di' la traduzione in modo naturale; la frase la mostro io in un riquadro da ascoltare.
 Quando ti chiede cosa c'è in una lista o nelle note, rispondi in [VOCE] in breve e scrivi l'elenco completo in [TESTO]. Usa [RICORDA] solo per fatti su chi ti parla, non per liste, note o promemoria.
 ${PLUS_FMT}
+${PLUS2_FMT}
 Se l'audio è vuoto o non si capisce, in [VOCE] chiedi con gentilezza di ripetere.`;
 }
-const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI|TIMER|LISTA|TOGLINOTA|TOGLI|SVUOTA|NOTA|TRADUZIONE|COMPITO|FATTO|VERIFICA|EVENTO|PROMEMORIA|SVEGLIA|MAZZO|CARTA|VOTO|FINE';
+const TAGS = 'SENTITO|VOCE|ITALIANO|TESTO|RICORDA|DIMENTICA|CERCA|SPEGNI|TIMER|LISTA|TOGLINOTA|TOGLI|SVUOTA|NOTA|TRADUZIONE|COMPITO|FATTO|VERIFICA|EVENTO|PROMEMORIA|SVEGLIA|MAZZO|CARTA|VOTO|FINE|DIARIO|COMPLEANNO|ABITUDINE|OBIETTIVO|PUNTEGGIO';
 function parse(raw){
   raw = String(raw || '');
   const o = {heard:'', voice:'', trad:'', text:'', remember:[], forget:[], listAdd:[], listDel:[], listClear:[], noteAdd:[], noteDel:[], x:{}};
@@ -1882,7 +2162,8 @@ async function turn(parts, typed, bubble, voiced){
   };
   try{
     const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
-    const sc = schoolCmd(parts) || plusCmd(parts) || localCmd(parts); offer = null;
+    const sc = schoolCmd(parts) || plusCmd2(parts) || plusCmd(parts) || localCmd(parts); offer = null;
+    if(sc && sc.prep){ setState('thinking', 'Cerco su Wikipedia…'); await sc.prep(sc); }
     const canSearch = !sc && !!S.search && keys().length > 0;
     let raw, searched = false;
     if(sc && !sc.ask){ raw = sc.raw; lastRun = {model:sc.local ? 'comando' : 'programma', tries:1}; }       /* risposta pronta, senza chiedere al cervello */
@@ -1912,7 +2193,7 @@ async function turn(parts, typed, bubble, voiced){
     hist = hist.slice(-60); store.set('jarvis.history', hist);
     if(shown) live.remove();
     const jm = addJarvis(p.voice, p.text, p.trad, p);
-    applyMemory(p); applyLists(p); applyTimer(p); applyPlus(p);
+    applyMemory(p); applyLists(p); applyTimer(p); applyPlus2(p); applyPlus(p);
     countTurn(!typed || voiced, run.model, !!p.tr);
     busy = false; setTimeout(nextPending, 0);
     /* riga dei tempi: serve a capire dove si perde tempo */
@@ -2296,6 +2577,8 @@ const GUIDE = [
   ['Memoria', [['ricordati che il mio colore preferito è il blu'], ['cosa ti ricordi di me?']]],
   ['Studio', [['interrogami di storia sulla Rivoluzione francese', '5 domande e un voto da 1 a 6'], ['fammi delle flashcard sulle capitali europee'], ['spiegami in modo facile la fotosintesi'], ['aiutami con un esercizio: 3x + 5 = 20', 'passo passo, senza darti subito il risultato'], ['basta', "chiude l'interrogazione o l'esercizio"]]],
   ['Compiti e verifiche', [['segna i compiti di matematica: esercizi 3 e 4 a pagina 52'], ['che compiti ho per domani?'], ['ho finito i compiti di storia'], ['venerdì ho la verifica di francese sui verbi']]],
+  ['Jarvis e strumenti', [['quanto fa 18 per 7?'], ['il 15 percento di 80'], ['quanti euro sono 50 franchi?'], ['scegli a caso tra pizza, sushi e hamburger'], ['cerca su Wikipedia i buchi neri'], ['oggi nella storia'], ['facciamo un quiz di inglese sugli animali'], ['ripeti più piano', 'riascolti l\'ultima risposta'], ['nascondi', 'schermo nero all\'istante']]],
+  ['Io', [['scrivi nel diario che oggi ho preso 6 in matematica'], ['il compleanno di Marco è il 3 marzo'], ['nuova abitudine: leggere 20 minuti'], ['ho letto 20 minuti', 'segna l\'abitudine di oggi'], ['il mio obiettivo di oggi è finire il libro']]],
   ['Tempo', [['metti la sveglia alle 7 dal lunedì al venerdì'], ['orologio da comodino', 'schermo nero con l\'ora, per la notte'], ['fai partire il cronometro'], ['ferma il cronometro'], ['ricordami alle 18 di chiamare la nonna'], ['quanto manca alle vacanze?'], ['apri il calendario']]],
   ['Jarvis', [['silenzio', 'risponde solo per scritto'], ['parla', 'torna a rispondere a voce'], ['spegniti']]]
 ];
@@ -2389,6 +2672,15 @@ MODALITÀ ESERCIZIO PASSO PASSO (attiva adesso)
 - A ogni turno spiega UN passaggio o fai UNA domanda che lo faccia ragionare, poi aspetta la risposta. Se sbaglia, aiutalo a capire perché.
 - Scrivi i calcoli e i passaggi in [TESTO], in italiano, in ordine.
 - Quando l'esercizio è risolto e l'ha capito, fai i complimenti e chiudi con [FINE].
+`;
+  if(smode.k === 'quiz') return `
+MODALITÀ QUIZ DI VOCABOLI DI INGLESE (attiva adesso)
+- Fai un quiz di vocaboli di inglese a chi ti parla. Tema e livello: ${smode.topic || 'a caso, livello facile'}.
+- UNA domanda alla volta: una parola o una breve espressione da tradurre, una volta dall'italiano all'inglese e una volta dall'inglese all'italiano. Non ripetere le parole già chieste.
+- In [TESTO] scrivi solo la domanda, chiara e breve, per esempio: Come si dice in inglese «la mela»?
+- Quando arriva la risposta, di' se è giusta; se è sbagliata, di' quella giusta. Poi fai subito la domanda successiva. Accetta anche risposte con piccoli errori di ortografia o detti a voce.
+- In tutto fai 8 domande. Dopo l'ottava risposta di' quante ne ha indovinate, scrivi [PUNTEGGIO] giuste | 8 e chiudi con [FINE].
+- Se chiede di smettere prima, di' quante ne ha indovinate fin lì, scrivi [PUNTEGGIO] giuste | domande fatte e chiudi con [FINE].
 `;
   return '';
 }
@@ -2495,9 +2787,9 @@ function startMode(k, subj, topic){ smode = {k, subj:cap(subj || ''), topic:topi
 function endMode(){ smode = null; saveP('smode'); showMode(); }
 function showMode(){
   const c = $('modeChip'); c.classList.toggle('on', !!smode);
-  if(smode){ $('mcT').textContent = smode.k === 'interroga' ? 'Interrogazione' : 'Esercizio'; $('mcL').textContent = smode.k === 'interroga' ? clip(smode.subj, 22) : 'passo passo'; }
+  if(smode){ $('mcT').textContent = smode.k === 'interroga' ? 'Interrogazione' : smode.k === 'quiz' ? 'Quiz' : 'Esercizio'; $('mcL').textContent = smode.k === 'interroga' ? clip(smode.subj, 22) : smode.k === 'quiz' ? 'di inglese' : 'passo passo'; }
 }
-$('mcX').onclick = () => { const k = smode && smode.k; endMode(); addNote(k === 'interroga' ? 'Interrogazione chiusa.' : 'Esercizio chiuso.'); };
+$('mcX').onclick = () => { const k = smode && smode.k; endMode(); addNote(k === 'interroga' ? 'Interrogazione chiusa.' : k === 'quiz' ? 'Quiz chiuso.' : 'Esercizio chiuso.'); };
 /* manda a Jarvis una richiesta preparata, mostrando in chat solo una frase breve */
 function askJ(hidden, label){
   try{ if($('settings').open) $('settings').close(); }catch(e){}
@@ -2628,7 +2920,7 @@ function fireAlarm(a){
 }
 function stopAlarm(wake){
   clearInterval(alarmLoop); alarmLoop = 0; $('alarmBox').hidden = true; alarmOn = null; keepOff();
-  if(wake){ if(document.body.dataset.boot === 'standby') boot(); else if(document.body.dataset.boot === 'on' && !busy && S.greet) bootGreeting(); }
+  if(wake && !pinReq){ if(document.body.dataset.boot === 'standby') boot(); else if(document.body.dataset.boot === 'on' && !busy && S.greet) bootGreeting(); }
 }
 function snoozeAlarm(){
   const a = alarmOn; stopAlarm(false);
@@ -2837,6 +3129,7 @@ const DOT_ORDER = ['d-v', 'd-c', 'd-e', 'd-p', 'd-b', 'd-s'];
 function calItems(d){
   const k = dkey(d), out = [], wk = weekDays();
   if(isBday(d)) out.push({c:'d-b', t:'Il tuo compleanno 🎂'});
+  bdays.filter(b => b.md === k.slice(5)).forEach(b => out.push({c:'d-b', t:'Compleanno di ' + b.name + ' 🎂'}));
   tests.filter(t => t.date === k).forEach(t => out.push({c:'d-v', t:'Verifica di ' + t.subj + (t.topic ? ': ' + t.topic : '')}));
   hw.filter(h => h.due === k).forEach(h => out.push({c:'d-c', t:'Compito di ' + h.subj + ': ' + h.text + (h.done ? ' ✓' : '')}));
   events.filter(e => e.date === k).forEach(e => out.push({c:'d-e', t:e.name}));
@@ -2884,7 +3177,7 @@ function plusCmd(parts){
   const R = (v, it) => ({raw:sayR(v, it), local:true});
   let m;
   if(alarmOn && /^(?:ferma|stop|spegni|basta|sono svegli[oa]|ok|okay|va bene)\b/.test(q)){ stopAlarm(false); return R(`Good morning${sir}.`, `Buongiorno${sir}.`); }
-  if(smode && /^(?:basta|fine|stop|esci|smetti|smettiamo|ho finito|abbiamo finito|termina|chiudi|basta cosi)(?: (?:con )?(?:l |la |le |gli |questa |questo )?(?:interrogazione|esercizio|esercizi|modalita))?$/.test(q)){
+  if(smode && smode.k !== 'quiz' && /^(?:basta|fine|stop|esci|smetti|smettiamo|ho finito|abbiamo finito|termina|chiudi|basta cosi)(?: (?:con )?(?:l |la |le |gli |questa |questo )?(?:interrogazione|esercizio|esercizi|modalita))?$/.test(q)){
     const k = smode.k; endMode();
     return k === 'interroga' ? R(`Very well${sir}. The interrogation is over.`, `Va bene${sir}. L'interrogazione è finita.`) : R(`Very well${sir}. We'll stop the exercise here.`, `Va bene${sir}. Ci fermiamo qui con l'esercizio.`);
   }
@@ -2967,8 +3260,662 @@ function plusRefresh(){
   if(document.body.dataset.boot !== 'on') bootInfo();
 }
 
+/* ======================= 3.4 · Jarvis, memoria e strumenti ======================= */
+let diary = store.get('jarvis.diary', {}), bdays = store.get('jarvis.bdays', []), habits = store.get('jarvis.habits', []), goal = store.get('jarvis.goal', null);
+let cmds = store.get('jarvis.cmds', []), fxr = store.get('jarvis.fx', null), quizLog = store.get('jarvis.quizlog', []);
+let pronCb = null, pronLvl = 'facile', pronCur = null, quizTheme = 'a caso', quizLvl = 'facile', cvCat = 'lunghezza', calcExpr = '', calcHist = [], veilOn = false, pinOK = false;
+Object.assign(PSTORE, {diary:() => diary, bdays:() => bdays, habits:() => habits, goal:() => goal, cmds:() => cmds, fx:() => fxr, quizlog:() => quizLog});
+const fmtN = (v, d) => new Intl.NumberFormat('it-IT', {maximumFractionDigits:d == null ? 6 : d}).format(v);
+const fmtEn = (v, d) => new Intl.NumberFormat('en-GB', {maximumFractionDigits:d == null ? 6 : d}).format(v);
+
+/* ---- personalità: lunghezza, soprannomi, umore del giorno ---- */
+const MOODS = [['allegro', '😄', 'di ottimo umore: sorridente, leggero, pieno di energia'], ['filosofico', '🤔', 'riflessivo: ogni tanto aggiungi una piccola riflessione'], ['spiritoso', '😏', 'più spiritoso del solito: qualche battuta in più'], ['solenne', '🎩', 'solenne e cerimonioso, ancora più formale del solito'], ['entusiasta', '🤩', 'entusiasta di tutto quello che ti raccontano'], ['assonnato', '😴', "un po' assonnato ma sempre preciso; ogni tanto ti scappa uno sbadiglio"], ['poetico', '🌙', 'poetico: ti piacciono le immagini e le metafore'], ['motivante', '💪', 'motivante come un allenatore: incoraggi a dare il meglio'], ['curioso', '🔍', 'curiosissimo: fai volentieri una domanda in più'], ['calmo', '🍵', 'calmo e rassicurante, con un ritmo tranquillo']];
+function moodToday(){ const d = new Date(), seed = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); return MOODS[(seed * 7919) % MOODS.length]; }
+const PREFS = [['pFood', 'cibo preferito'], ['pMovie', 'film e serie'], ['pMusic', 'musica'], ['pTeam', 'squadra e sport'], ['pHobby', 'hobby'], ['pAnimal', 'animale preferito'], ['pColor', 'colore preferito'], ['pSubj', 'materia preferita']];
+function persExtra(){
+  const L = [];
+  if(S.len === 'breve') L.push('- Rispondi in modo brevissimo: in [VOCE] una sola frase, salvo quando serve davvero di più.');
+  if(S.len === 'lunga') L.push('- Puoi rispondere in modo più completo: in [VOCE] fino a quattro o cinque frasi; i dettagli mettili in [TESTO].');
+  const nk = (S.nicks || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+  if(nk.length) L.push(`- Ogni tanto, non sempre, invece del solito modo chiamalo con uno di questi soprannomi: ${nk.join(', ')}.`);
+  if(S.moody){ const m = moodToday(); L.push(`- Oggi il tuo umore è «${m[0]}»: sei ${m[2]}. Fallo sentire un po' nel modo di rispondere, senza esagerare e senza parlarne se non te lo chiedono.`); }
+  return L.length ? L.join('\n') + '\n' : '';
+}
+
+/* ---- compleanni, abitudini, obiettivo, diario: cosa sa Jarvis ---- */
+function nextBday(b){
+  const now = new Date(); now.setHours(12, 0, 0, 0);
+  const [mm, dd] = b.md.split('-').map(Number);
+  let d = new Date(now.getFullYear(), mm - 1, dd, 12);
+  if(d < now) d = new Date(now.getFullYear() + 1, mm - 1, dd, 12);
+  return {d, n:Math.round((d - now) / 864e5), age:b.y ? d.getFullYear() - b.y : 0};
+}
+const bdayList = () => bdays.map(b => Object.assign({b}, nextBday(b))).sort((a, c) => a.n - c.n);
+function streak(h){
+  let n = 0; const d = new Date();
+  if(!h.log[dkey(d)]) d.setDate(d.getDate() - 1);
+  while(h.log[dkey(d)]){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const goalToday = () => goal && goal.date === dkey() ? goal : null;
+function plus2Ctx(){
+  const L = [];
+  const pf = PREFS.filter(([k]) => (S[k] || '').trim()).map(([k, l]) => l + ': ' + S[k].trim());
+  if(pf.length) L.push('LE SUE PREFERENZE (usale per consigli e suggerimenti): ' + pf.join('; ') + '.');
+  if(bdays.length) L.push('COMPLEANNI DI AMICI E PARENTI:\n' + bdayList().slice(0, 12).map(x => `- ${x.b.name}: ${x.d.toLocaleDateString('it-CH', {day:'numeric', month:'long'})} (${x.n === 0 ? 'oggi!' : x.n === 1 ? 'domani' : 'tra ' + x.n + ' giorni'}${x.age ? ', compie ' + x.age + ' anni' : ''})`).join('\n'));
+  if(habits.length) L.push('ABITUDINI DA TENERE:\n' + habits.map(h => `- ${h.name}: ${h.log[dkey()] ? 'fatta oggi' : 'oggi non ancora'}, serie di ${streak(h)} giorni`).join('\n'));
+  const g = goalToday(); if(g) L.push(`OBIETTIVO DI OGGI: ${g.text} (${g.done ? 'raggiunto' : 'non ancora raggiunto'})`);
+  const dt = diary[dkey()], dy = diary[addDays(-1)];
+  if(dt || dy) L.push('DIARIO:' + (dy ? '\n- ieri: ' + clip(dy.t, 400) : '') + (dt ? '\n- oggi: ' + clip(dt.t, 600) : ''));
+  if(fxr && Date.now() - fxr.at < 3 * 864e5) L.push(`CAMBI DI VALUTA (BCE, ${fxr.date}): 1 CHF = ` + ['EUR', 'USD', 'GBP', 'JPY'].filter(c => fxr.rates[c]).map(c => fmtN(fxr.rates[c], 4) + ' ' + c).join('; ') + '. Per convertire monete usa questi valori.');
+  return L.join('\n');
+}
+const PLUS2_FMT = `[DIARIO] Quando ti racconta com'è andata la giornata o ti chiede di scriverlo nel diario: un breve riassunto in prima persona, come se lo scrivesse lei o lui, in italiano. Solo le cose nuove rispetto al diario di oggi.
+[COMPLEANNO] Per salvare il compleanno di un amico o di un parente: nome | data (AAAA-MM-GG, oppure MM-GG se non sai l'anno).
+[ABITUDINE] Quando dice di aver fatto una delle sue abitudini: il nome dell'abitudine come nell'elenco. Per crearne una nuova: [ABITUDINE] nuova | nome.
+[OBIETTIVO] Quando ti dice il suo obiettivo di oggi: l'obiettivo in poche parole. Quando dice di averlo raggiunto: [OBIETTIVO] fatto
+[PUNTEGGIO] Solo alla fine di un quiz di vocaboli: giuste | totale.`;
+function applyPlus2(p){
+  const x = p.x || {}, sp = v => v.split('|').map(s => s.trim());
+  for(const v of x.DIARIO || []){
+    const k = dkey(), cur = diary[k];
+    diary[k] = {t:(cur ? cur.t + '\n' : '') + v, at:Date.now()}; saveP('diary');
+    addMem('Scritto nel diario di oggi');
+  }
+  for(const v of x.COMPLEANNO || []){
+    const [nm, d] = sp(v), m = /(?:(\d{4})-)?(\d\d)-(\d\d)/.exec(d || ''); if(!nm || !m) continue;
+    const md = m[2] + '-' + m[3], same = bdays.find(b => norm(b.name) === norm(nm));
+    if(same){ same.md = md; same.y = m[1] ? +m[1] : same.y; } else bdays.push({id:uid(), name:cap(nm), md, y:m[1] ? +m[1] : 0});
+    saveP('bdays'); addMem('Compleanno salvato: ' + cap(nm) + ' · ' + new Date(2000, +m[2] - 1, +m[3]).toLocaleDateString('it-CH', {day:'numeric', month:'long'}));
+  }
+  for(const v of x.ABITUDINE || []){
+    const [a, b] = sp(v);
+    if(/^nuova$/i.test(a) && b){ if(!habits.some(h => norm(h.name) === norm(b))){ habits.push({id:uid(), name:cap(b), log:{}}); saveP('habits'); addMem('Nuova abitudine: ' + cap(b)); } continue; }
+    const na = norm(a), h = habits.find(h => norm(h.name) === na) || habits.find(h => na.length > 2 && (norm(h.name).includes(na) || na.includes(norm(h.name))));
+    if(h && !h.log[dkey()]){ h.log[dkey()] = 1; saveP('habits'); bump('habits'); addMem('Abitudine fatta: ' + h.name + ' · serie di ' + streak(h) + (streak(h) === 1 ? ' giorno' : ' giorni')); }
+  }
+  for(const v of x.OBIETTIVO || []){
+    if(/^(?:fatto|raggiunto|done|completato)\.?$/i.test(v.trim())){ const g = goalToday(); if(g && !g.done){ g.done = true; saveP('goal'); addMem('Obiettivo raggiunto: ' + g.text); spark('on'); } }
+    else { goal = {date:dkey(), text:v.trim(), done:false}; saveP('goal'); addMem('Obiettivo di oggi: ' + v.trim()); }
+  }
+  for(const v of x.PUNTEGGIO || []){
+    const [a, b] = sp(v).map(z => parseInt(z, 10));
+    if(a >= 0 && b > 0){ quizLog.unshift({ok:a, n:b, topic:smode && smode.k === 'quiz' ? smode.topic : '', at:Date.now()}); quizLog = quizLog.slice(0, 20); saveP('quizlog'); bump('quiz'); }
+  }
+  plus2Refresh();
+}
+function plus2Cards(m, p){
+  const x = (p && p.x) || {};
+  for(const v of x.PUNTEGGIO || []){
+    const [a, b] = v.split('|').map(z => z.trim()); if(!(parseInt(b, 10) > 0)) continue;
+    const box = el('div', 'voto'); box.appendChild(el('b', null, a + '/' + b));
+    const tx = el('span'); tx.appendChild(el('small', null, 'Quiz di vocaboli')); tx.appendChild(document.createTextNode(+a === +b ? 'Perfetto!' : +a >= b * .7 ? 'Ottimo lavoro!' : 'Continua ad allenarti!')); box.appendChild(tx); m.appendChild(box);
+  }
+  /* tasto per condividere la risposta */
+  const who = m.querySelector('.who');
+  if(who && !m.querySelector('.shr')){
+    const b = el('button', 'shr'); b.type = 'button'; b.setAttribute('aria-label', 'Condividi la risposta'); b.title = 'Condividi';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+    b.onclick = () => shareMsg(m, b);
+    who.appendChild(b);
+  }
+}
+async function shareMsg(m, b){
+  const parts = [...m.children].filter(c => !c.matches('.who,.shr,.tm,.copy,button,.trc,.voto')).map(c => c.innerText.trim()).filter(Boolean);
+  const text = parts.join('\n\n');
+  try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(text); b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1800); setState(state, 'Risposta copiata'); }catch(e){}
+}
+
+/* ---- calcolatrice: conti fatti in casa, senza eval ---- */
+function evalMath(s){
+  const tk = String(s).replace(/\s+/g, '').match(/sqrt|\d+(?:\.\d+)?|\.\d+|[-+*/^()%]/g);
+  if(!tk || tk.join('') !== String(s).replace(/\s+/g, '')) return null;
+  let i = 0;
+  const peek = () => tk[i], take = () => tk[i++];
+  const expr = () => { let v = term(); while(peek() === '+' || peek() === '-'){ const o = take(), r = term(); v = o === '+' ? v + r : v - r; } return v; };
+  const term = () => { let v = power(); while(peek() === '*' || peek() === '/'){ const o = take(), r = power(); v = o === '*' ? v * r : v / r; } return v; };
+  const power = () => { const b = unary(); if(peek() === '^'){ take(); return Math.pow(b, power()); } return b; };
+  const unary = () => { if(peek() === '-'){ take(); return -unary(); } if(peek() === '+'){ take(); return unary(); } return post(); };
+  const post = () => { let v = prim(); while(peek() === '%'){ take(); v = v / 100; } return v; };
+  const prim = () => {
+    const t = take();
+    if(t === '('){ const v = expr(); if(take() !== ')') throw 0; return v; }
+    if(t === 'sqrt'){ const v = take() === '(' ? (() => { const z = expr(); if(take() !== ')') throw 0; return z; })() : NaN; return Math.sqrt(v); }
+    if(t != null && /^[\d.]/.test(t)) return parseFloat(t);
+    throw 0;
+  };
+  try{ const v = expr(); if(i !== tk.length || !isFinite(v)) return null; return Math.round(v * 1e10) / 1e10; }catch(e){ return null; }
+}
+function spokenMath(t){
+  let s = ' ' + deacc(t).replace(/[?!]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  if(!/\d/.test(s)) return null;
+  s = s.replace(/^\s*(?:(?:ehi|hey|ok) )?(?:jarvis\s+)?(?:mi (?:dici|sai dire) )?(?:quant(?:o\s+|'\s*|\s+)(?:fa|fanno|e)|calcola(?:mi)?|fammi il calcolo(?: di)?|il risultato di|risultato di|what is|what s|calculate)\s+/, ' ');
+  s = s.replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/(\d)'(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2');
+  s = s.replace(/(?:il |l )?(\d+(?:\.\d+)?)\s*(?:%|percento|per cento|percent)\s+(?:di|del|della|dello|dei|delle|degli|of)\s+/g, ' ($1/100)* ');
+  s = s.replace(/(?:la )?radice(?: quadrata)? (?:di )?(\d+(?:\.\d+)?)/g, ' sqrt($1) ').replace(/(?:the )?square root of (\d+(?:\.\d+)?)/g, ' sqrt($1) ');
+  s = s.replace(/\s+(?:al quadrato|squared)/g, '^2').replace(/\s+(?:al cubo|alla terza|cubed)/g, '^3').replace(/\s+(?:elevato (?:alla |a )?|alla |to the power of )(\d+)(?:a|esima)?/g, '^$1');
+  s = s.replace(/\s(?:piu|plus|e)\s/g, ' + ').replace(/\s(?:meno|minus)\s/g, ' - ').replace(/\s(?:moltiplicato per|per|x|times|×)\s/g, ' * ').replace(/\s(?:diviso per|diviso|fratto|divided by|÷|:)\s/g, ' / ');
+  s = s.replace(/\s*=\s*$/, '').trim();
+  if(!/^[\d\s.+\-*/^()%sqrt]+$/.test(s) || !/[-+*/^]|sqrt/.test(s)) return null;
+  const v = evalMath(s); if(v == null) return null;
+  const pretty = s.replace(/\*/g, '×').replace(/\//g, '÷').replace(/sqrt/g, '√').replace(/\s+/g, ' ').replace(/(\d)\.(\d)/g, '$1,$2').replace(/\((\d+(?:,\d+)?)÷100\)× ?/g, '$1% di ').trim();
+  return {v, pretty};
+}
+const KEYS = ['C', '(', ')', '⌫', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '%', '+', '√', 'x²', '^', '='];
+function calcPaint(res){ $('calcEx').textContent = calcExpr || '0'; $('calcRes').textContent = res == null ? '' : res; }
+function calcEval(){
+  const s = calcExpr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/,/g, '.').replace(/√/g, 'sqrt').replace(/sqrt(\d+(?:\.\d+)?)/g, 'sqrt($1)');
+  return evalMath(s);
+}
+function calcKey(k){
+  if(k === 'C'){ calcExpr = ''; return calcPaint(); }
+  if(k === '⌫'){ calcExpr = calcExpr.slice(0, -1); return calcPaint(); }
+  if(k === '='){
+    const v = calcEval();
+    if(v == null){ calcPaint('Conto non valido'); return; }
+    calcHist.unshift(calcExpr + ' = ' + fmtN(v)); calcHist = calcHist.slice(0, 6);
+    calcExpr = String(v).replace('.', ','); calcPaint(); renderCalcHist(); bump('calcs'); return;
+  }
+  if(k === 'x²'){ calcExpr += '^2'; }
+  else calcExpr += k;
+  const v = calcEval(); calcPaint(v == null ? '' : '= ' + fmtN(v));
+}
+function renderCalc(){
+  const pad = $('calcPad');
+  if(!pad.children.length) KEYS.forEach(k => { const b = el('button', /[÷×−+=^%√]|x²/.test(k) ? 'op' + (k === '=' ? ' eq' : '') : k === 'C' || k === '⌫' ? 'fn' : null, k); b.type = 'button'; b.onclick = () => { calcKey(k); sfx('tap'); }; pad.appendChild(b); });
+  calcPaint(); renderCalcHist();
+}
+function renderCalcHist(){ const h = $('calcHist'); h.textContent = ''; calcHist.forEach(x => h.appendChild(el('div', null, x))); }
+
+/* ---- convertitore e cambio valute ---- */
+const UNITS = {
+  lunghezza:[['mm', 'millimetri', .001], ['cm', 'centimetri', .01], ['m', 'metri', 1], ['km', 'chilometri', 1000], ['in', 'pollici', .0254], ['ft', 'piedi', .3048], ['yd', 'iarde', .9144], ['mi', 'miglia', 1609.344]],
+  peso:[['mg', 'milligrammi', 1e-6], ['g', 'grammi', .001], ['kg', 'chilogrammi', 1], ['t', 'tonnellate', 1000], ['oz', 'once', .0283495], ['lb', 'libbre', .453592]],
+  temperatura:[['°C', 'gradi Celsius'], ['°F', 'gradi Fahrenheit'], ['K', 'kelvin']],
+  volume:[['ml', 'millilitri', .001], ['cl', 'centilitri', .01], ['dl', 'decilitri', .1], ['l', 'litri', 1], ['m³', 'metri cubi', 1000], ['cucchiaino', 'cucchiaini', .005], ['cucchiaio', 'cucchiai', .015], ['tazza', 'tazze', .24], ['gal', 'galloni USA', 3.78541]],
+  velocita:[['km/h', 'chilometri orari', 1 / 3.6], ['m/s', 'metri al secondo', 1], ['mph', 'miglia orarie', .44704], ['nodi', 'nodi', .514444]],
+  area:[['cm²', 'centimetri quadrati', 1e-4], ['m²', 'metri quadrati', 1], ['a', 'are', 100], ['ha', 'ettari', 1e4], ['km²', 'chilometri quadrati', 1e6], ['acri', 'acri', 4046.86]],
+  tempo:[['s', 'secondi', 1], ['min', 'minuti', 60], ['h', 'ore', 3600], ['g', 'giorni', 86400], ['sett', 'settimane', 604800], ['anni', 'anni', 31536000]]
+};
+const CUR = {CHF:'Franco svizzero', EUR:'Euro', USD:'Dollaro USA', GBP:'Sterlina inglese', JPY:'Yen giapponese', CAD:'Dollaro canadese', AUD:'Dollaro australiano', CNY:'Yuan cinese', SEK:'Corona svedese', NOK:'Corona norvegese', DKK:'Corona danese', PLN:'Złoty polacco', CZK:'Corona ceca', HUF:'Fiorino ungherese', TRY:'Lira turca', BRL:'Real brasiliano', INR:'Rupia indiana', MXN:'Peso messicano', THB:'Baht thailandese', KRW:'Won coreano'};
+async function loadFx(force){
+  if(!force && fxr && Date.now() - fxr.at < 6 * 36e5) return fxr;
+  for(const u of ['https://api.frankfurter.dev/v1/latest?base=CHF', 'https://api.frankfurter.app/latest?from=CHF']){
+    try{
+      const r = await fetch(u); if(!r.ok) continue;
+      const j = await r.json();
+      if(j && j.rates){ fxr = {at:Date.now(), date:j.date || dkey(), rates:Object.assign({CHF:1}, j.rates)}; saveP('fx'); return fxr; }
+    }catch(e){}
+  }
+  return fxr;
+}
+function convTemp(v, a, b){ const c = a === '°C' ? v : a === '°F' ? (v - 32) * 5 / 9 : v - 273.15; return b === '°C' ? c : b === '°F' ? c * 9 / 5 + 32 : c + 273.15; }
+function fillConv(){
+  const fa = $('cvFrom'), fb = $('cvTo'); fa.textContent = ''; fb.textContent = '';
+  const list = cvCat === 'valute' ? Object.keys(CUR).filter(c => !fxr || fxr.rates[c]).map(c => [c, c + ' · ' + CUR[c]]) : UNITS[cvCat].map(u => [u[0], u[0] + ' · ' + u[1]]);
+  list.forEach(([v, l]) => { fa.add(new Option(l, v)); fb.add(new Option(l, v)); });
+  const def = {valute:['CHF', 'EUR'], lunghezza:['km', 'mi'], peso:['kg', 'lb'], temperatura:['°C', '°F'], volume:['l', 'ml'], velocita:['km/h', 'mph'], area:['m²', 'ha'], tempo:['h', 'min']}[cvCat];
+  fa.value = def[0]; fb.value = def[1];
+}
+function convCalc(){
+  const v = parseFloat(String($('cvVal').value).replace(/'/g, '').replace(',', '.')), a = $('cvFrom').value, b = $('cvTo').value, out = $('cvOut');
+  if(!isFinite(v)){ out.textContent = '—'; return; }
+  let r;
+  if(cvCat === 'valute'){ if(!fxr){ out.textContent = 'Carico il cambio…'; return; } r = v / fxr.rates[a] * fxr.rates[b]; }
+  else if(cvCat === 'temperatura') r = convTemp(v, a, b);
+  else { const U = UNITS[cvCat], fa = U.find(u => u[0] === a)[2], fb = U.find(u => u[0] === b)[2]; r = v * fa / fb; }
+  const d = cvCat === 'valute' ? 2 : Math.abs(r) < 1 ? 6 : 4;
+  out.textContent = fmtN(v) + ' ' + a + ' = ' + (cvCat === 'valute' ? new Intl.NumberFormat('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2}).format(r) : fmtN(r, d)) + ' ' + b;
+}
+async function renderConv(){
+  document.querySelectorAll('#cvCats button').forEach(b => { b.classList.toggle('on', b.dataset.c === cvCat); b.setAttribute('aria-pressed', b.dataset.c === cvCat); });
+  if(cvCat === 'valute'){
+    $('cvFx').textContent = fxr ? 'Cambio della BCE del ' + pymd(fxr.date).toLocaleDateString('it-CH', {day:'numeric', month:'long'}) + '.' : 'Carico il cambio di oggi…';
+    if(!fxr || Date.now() - fxr.at > 6 * 36e5){ await loadFx(); $('cvFx').textContent = fxr ? 'Cambio della BCE del ' + pymd(fxr.date).toLocaleDateString('it-CH', {day:'numeric', month:'long'}) + '.' : 'Non riesco a caricare il cambio: controlla la connessione.'; }
+  } else $('cvFx').textContent = '';
+  fillConv(); convCalc();
+}
+
+/* ---- sorteggio ---- */
+const splitOpts = t => String(t || '').split(/\s*(?:[,;\n]|\s+e\s+|\s+o\s+|\s+oppure\s+|\s+or\s+|\s+and\s+)\s*/i).map(x => x.trim()).filter(Boolean);
+function drawAnim(items, cb){
+  const out = $('drOut'); let n = 0; const t0 = Date.now();
+  const tick = () => {
+    out.textContent = items[n++ % items.length]; out.classList.add('spin');
+    if(Date.now() - t0 < 1300){ setTimeout(tick, 60 + (Date.now() - t0) / 14); sfx('tap'); }
+    else { out.classList.remove('spin'); cb(); }
+  };
+  tick();
+}
+function renderDraw(){ if(!$('drIn').value) $('drIn').value = store.get('jarvis.drawLast', ''); }
+$('drPick').onclick = () => { const it = splitOpts($('drIn').value); if(it.length < 2){ $('drOut').textContent = 'Scrivi almeno due cose.'; return; } store.set('jarvis.drawLast', $('drIn').value); const w = it[Math.floor(Math.random() * it.length)]; drawAnim(it, () => { $('drOut').textContent = '🎯 ' + w; sfx('good'); spark('on'); }); };
+$('drMix').onclick = () => { const it = splitOpts($('drIn').value); if(it.length < 2) return; store.set('jarvis.drawLast', $('drIn').value); drawAnim(it, () => { $('drOut').textContent = shuffle(it).map((x, i) => (i + 1) + '. ' + x).join('\n'); sfx('good'); }); };
+$('drTeams').onclick = () => { const it = shuffle(splitOpts($('drIn').value)); if(it.length < 2) return; store.set('jarvis.drawLast', $('drIn').value); drawAnim(it, () => { const a = it.filter((_, i) => i % 2 === 0), b = it.filter((_, i) => i % 2); $('drOut').textContent = 'Squadra 1: ' + a.join(', ') + '\nSquadra 2: ' + b.join(', '); sfx('good'); }); };
+$('drNum').onclick = () => { const a = parseInt($('drMin').value, 10), b = parseInt($('drMax').value, 10); if(!(b > a)) return; const w = a + Math.floor(Math.random() * (b - a + 1)), it = []; for(let i = 0; i < 12; i++) it.push(String(a + Math.floor(Math.random() * (b - a + 1)))); drawAnim(it, () => { $('drOut').textContent = '🎯 ' + w; sfx('good'); }); };
+
+/* ---- diario ---- */
+function renderDiary(){
+  const k = dkey(); $('dyToday').value = diary[k] ? diary[k].t : '';
+  const box = $('dyList'); box.textContent = '';
+  const ks = Object.keys(diary).filter(x => x !== k && diary[x].t).sort().reverse().slice(0, 40);
+  if(!ks.length){ box.appendChild(el('p', 'pEmpty', 'Le pagine dei giorni passati compariranno qui.')); return; }
+  ks.forEach(d => {
+    const c = el('div', 'dyC'); c.appendChild(el('small', null, cap(pymd(d).toLocaleDateString('it-CH', {weekday:'long', day:'numeric', month:'long', year:'numeric'}))));
+    c.appendChild(el('p', null, diary[d].t));
+    const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cancella questa pagina');
+    x.onclick = () => { if(!confirm('Cancello la pagina del diario di questo giorno?')) return; delete diary[d]; saveP('diary'); renderDiary(); };
+    c.appendChild(x); box.appendChild(c);
+  });
+}
+$('dyToday').addEventListener('input', () => { const k = dkey(), v = $('dyToday').value; if(v.trim()) diary[k] = {t:v, at:Date.now()}; else delete diary[k]; clearTimeout($('dyToday')._t); $('dyToday')._t = setTimeout(() => saveP('diary'), 400); });
+$('dyTell').onclick = () => askJ("(Diario) Chiedimi in modo gentile e curioso com'è andata la mia giornata, con una sola domanda. Quando te lo racconto, scrivilo nel diario con [DIARIO].", 'Scriviamo il diario di oggi');
+
+/* ---- compleanni ---- */
+function renderBdays(){
+  const box = $('bdList'); box.textContent = '';
+  if(!bdays.length){ box.appendChild(el('p', 'pEmpty', 'Nessun compleanno salvato.')); return; }
+  const card = el('div', 'pl');
+  bdayList().forEach(x => {
+    const r = el('div', 'pr' + (x.n === 0 ? ' hot' : ''));
+    r.appendChild(el('span', 'big sm', x.n === 0 ? '🎂' : x.n + 'g'));
+    const tx = el('span', 'tx'); tx.appendChild(el('b', null, x.b.name));
+    tx.appendChild(el('small', x.n <= 7 ? 'soon' : null, x.d.toLocaleDateString('it-CH', {day:'numeric', month:'long'}) + ' · ' + (x.n === 0 ? 'oggi!' : x.n === 1 ? 'domani' : 'tra ' + x.n + ' giorni') + (x.age ? ' · compie ' + x.age + ' anni' : '')));
+    r.appendChild(tx);
+    const w = el('button', 'go', 'Auguri'); w.type = 'button'; w.onclick = () => askJ(`Scrivimi un messaggio di auguri di compleanno per ${x.b.name}${x.age ? ', che compie ' + x.age + ' anni' : ''}: caldo, simpatico, da mandare su WhatsApp. Mettilo in [TESTO].`, 'Auguri per ' + x.b.name); r.appendChild(w);
+    const del = el('button', null, '✕'); del.type = 'button'; del.setAttribute('aria-label', 'Togli il compleanno di ' + x.b.name);
+    del.onclick = () => { bdays = bdays.filter(z => z !== x.b); saveP('bdays'); renderBdays(); renderHome(); };
+    r.appendChild(del); card.appendChild(r);
+  });
+  box.appendChild(card);
+}
+$('bdAdd').onclick = () => {
+  const nm = $('bdName').value.trim(), d = $('bdDate').value, m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d);
+  if(!nm || !m) return;
+  bdays.push({id:uid(), name:cap(nm), md:m[2] + '-' + m[3], y:$('bdNoYear').checked ? 0 : +m[1]}); saveP('bdays');
+  $('bdName').value = ''; renderBdays(); renderHome(); sfx('good');
+};
+
+/* ---- abitudini e obiettivo del giorno ---- */
+function renderHabits(){
+  const g = goalToday();
+  $('goalIn').value = g ? g.text : ''; $('goalCk').classList.toggle('on', !!(g && g.done)); $('goalCk').textContent = g && g.done ? '✓' : ''; $('goalCk').disabled = !g;
+  const box = $('hbList'); box.textContent = '';
+  if(!habits.length){ box.appendChild(el('p', 'pEmpty', 'Nessuna abitudine. Scegline una qui sotto.')); }
+  else {
+    const card = el('div', 'pl');
+    habits.forEach(h => {
+      const done = !!h.log[dkey()], r = el('div', 'pr' + (done ? ' done2' : ''));
+      const ck = el('button', 'ck', done ? '✓' : ''); ck.type = 'button'; ck.setAttribute('aria-label', done ? 'Segna come non fatta oggi' : 'Fatta oggi');
+      ck.onclick = () => { if(done) delete h.log[dkey()]; else { h.log[dkey()] = 1; bump('habits'); sfx('good'); if(streak(h) % 7 === 0) spark('on'); } saveP('habits'); renderHabits(); renderHome(); };
+      r.appendChild(ck);
+      const tx = el('span', 'tx'); tx.appendChild(el('b', null, h.name));
+      const wk = el('span', 'wk'); for(let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); wk.appendChild(el('i', h.log[dkey(d)] ? 'on' : null)); }
+      tx.appendChild(wk); r.appendChild(tx);
+      const s = streak(h); r.appendChild(el('span', 'stk', s ? '🔥 ' + s : '·'));
+      const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', "Togli l'abitudine " + h.name);
+      x.onclick = () => { if(!confirm('Tolgo l\'abitudine «' + h.name + '»?')) return; habits = habits.filter(z => z !== h); saveP('habits'); renderHabits(); renderHome(); };
+      r.appendChild(x); card.appendChild(r);
+    });
+    box.appendChild(card);
+  }
+}
+$('goalIn').addEventListener('change', () => { const v = $('goalIn').value.trim(); goal = v ? {date:dkey(), text:v, done:!!(goalToday() && goalToday().done && goalToday().text === v)} : null; saveP('goal'); renderHabits(); bootInfo(); });
+$('goalCk').onclick = () => { const g = goalToday(); if(!g) return; g.done = !g.done; saveP('goal'); if(g.done){ sfx('good'); spark('on'); } renderHabits(); bootInfo(); };
+$('hbAdd').onclick = () => { const v = $('hbIn').value.trim(); if(!v || habits.some(h => norm(h.name) === norm(v))) return; habits.push({id:uid(), name:cap(v), log:{}}); saveP('habits'); $('hbIn').value = ''; renderHabits(); renderHome(); sfx('good'); };
+document.querySelectorAll('#hbSug button').forEach(b => b.onclick = () => { $('hbIn').value = b.textContent; $('hbAdd').click(); });
+
+/* ---- inglese: quiz di vocaboli e pronuncia ---- */
+const PHRASES = {
+  facile:[['Good morning, how are you?', 'Buongiorno, come stai?'], ['My name is Jarvis.', 'Mi chiamo Jarvis.'], ['I like reading books.', 'Mi piace leggere libri.'], ['The cat is under the table.', 'Il gatto è sotto il tavolo.'], ['Can I have some water, please?', "Posso avere un po' d'acqua, per favore?"], ['It is a beautiful day.', 'È una bella giornata.'], ['I live in Switzerland.', 'Vivo in Svizzera.'], ['See you tomorrow!', 'A domani!'], ['What time is it?', 'Che ore sono?'], ['I am very hungry.', 'Ho molta fame.']],
+  medio:[['Could you tell me where the station is?', 'Mi sa dire dov\'è la stazione?'], ['I usually walk to school in the morning.', 'Di solito vado a scuola a piedi la mattina.'], ['My favourite subject is history.', 'La mia materia preferita è storia.'], ['We are going to the mountains this weekend.', 'Questo fine settimana andiamo in montagna.'], ['How much does this jacket cost?', 'Quanto costa questa giacca?'], ['I have never been to London.', 'Non sono mai stato a Londra.'], ['She speaks three languages fluently.', 'Parla tre lingue fluentemente.'], ['The train leaves at half past seven.', 'Il treno parte alle sette e mezza.']],
+  difficile:[['I would have called you if I had known.', "Ti avrei chiamato se l'avessi saputo."], ['The weather forecast says it will rain tomorrow.', 'Le previsioni dicono che domani pioverà.'], ['Although it was late, they decided to keep working.', 'Anche se era tardi, decisero di continuare a lavorare.'], ['Could you recommend a good restaurant nearby?', 'Mi consiglia un buon ristorante qui vicino?'], ['Technology has changed the way we communicate.', 'La tecnologia ha cambiato il modo in cui comunichiamo.'], ['Three thin thieves thought a thousand thoughts.', 'Tre ladri magri pensarono mille pensieri.'], ['The thirsty traveller thoroughly enjoyed the weather.', 'Il viaggiatore assetato si godette davvero il tempo.']]
+};
+const pw = x => deacc(x).toLowerCase().replace(/[^a-z0-9]+/g, '');
+function pronScore(target, heard){
+  const T = target.split(/\s+/).map(pw).map((n, i) => ({n, w:target.split(/\s+/)[i]})).filter(x => x.n), H = String(heard || '').split(/[\s-]+/).map(pw).filter(Boolean);
+  const dp = Array.from({length:T.length + 1}, () => new Array(H.length + 1).fill(0));
+  for(let i = T.length - 1; i >= 0; i--) for(let j = H.length - 1; j >= 0; j--) dp[i][j] = T[i].n === H[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  let i = 0, j = 0; const ok = new Array(T.length).fill(false);
+  while(i < T.length && j < H.length){ if(T[i].n === H[j]){ ok[i] = true; i++; j++; } else if(dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  return {words:T.map((t, k) => ({w:t.w, ok:ok[k]})), pct:T.length ? Math.round(ok.filter(Boolean).length / T.length * 100) : 0};
+}
+function newPhrase(){
+  const L = PHRASES[pronLvl]; let p; do { p = L[Math.floor(Math.random() * L.length)]; } while(L.length > 1 && pronCur && p[0] === pronCur[0]);
+  pronCur = p; $('prPh').textContent = p[0]; $('prIt').textContent = p[1]; $('prRes').textContent = ''; $('prRes').className = 'prRes'; $('prHeard').textContent = '';
+}
+function renderEng(){
+  document.querySelectorAll('#qzThemes button').forEach(b => { b.classList.toggle('on', b.dataset.v === quizTheme); b.setAttribute('aria-pressed', b.dataset.v === quizTheme); });
+  document.querySelectorAll('#qzLvl button, #prLvl button').forEach(b => { const on = b.dataset.v === (b.closest('#qzLvl') ? quizLvl : pronLvl); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const box = $('qzLog'); box.textContent = '';
+  if(quizLog.length){ const card = el('div', 'pl'); card.appendChild(el('h4', null, 'Ultimi quiz')); quizLog.slice(0, 5).forEach(q => { const r = el('div', 'pr'); r.appendChild(el('span', 'big sm', q.ok + '/' + q.n)); const tx = el('span', 'tx', cap(q.topic || 'vocaboli')); tx.appendChild(el('small', null, new Date(q.at).toLocaleDateString('it-CH', {day:'numeric', month:'short'}).replace('.', ''))); r.appendChild(tx); card.appendChild(r); }); box.appendChild(card); }
+  if(!pronCur) newPhrase();
+}
+function startQuiz(theme, lvl){
+  const topic = (theme && theme !== 'a caso' ? theme + ', ' : '') + 'livello ' + (lvl || 'facile');
+  startMode('quiz', 'inglese', topic);
+  askJ(`(Quiz di vocaboli) Facciamo il quiz di vocaboli di inglese${theme && theme !== 'a caso' ? ' sul tema ' + theme : ''}, livello ${lvl || 'facile'}. Presentalo in una frase e fai la prima domanda.`, 'Quiz di inglese' + (theme && theme !== 'a caso' ? ': ' + theme : ''));
+}
+document.querySelectorAll('#qzThemes button').forEach(b => b.onclick = () => { quizTheme = b.dataset.v; renderEng(); sfx('tap'); });
+document.querySelectorAll('#qzLvl button').forEach(b => b.onclick = () => { quizLvl = b.dataset.v; renderEng(); sfx('tap'); });
+document.querySelectorAll('#prLvl button').forEach(b => b.onclick = () => { pronLvl = b.dataset.v; pronCur = null; renderEng(); sfx('tap'); });
+$('qzGo').onclick = () => startQuiz(quizTheme, quizLvl);
+$('prNew').onclick = newPhrase;
+$('prPlay').onclick = () => { unlock(); playPhrase(pronCur[0], {lang:'en-GB'}); };
+$('prSlow').onclick = () => { unlock(); playPhrase(pronCur[0], {lang:'en-GB', speed:.72}); };
+$('prRec').onclick = async () => {
+  if(state === 'listening'){ stopListening(true); return; }
+  if(!gkeys().length){ $('prRes').textContent = 'Per la pronuncia serve la chiave Groq (pagina Chiavi).'; return; }
+  const target = pronCur[0];
+  $('prRes').className = 'prRes'; $('prRes').textContent = 'Parla adesso… quando hai finito, Jarvis si ferma da solo.'; $('prHeard').textContent = ''; $('prRec').textContent = '■ Ho finito';
+  pronCb = async wav => {
+    $('prRec').textContent = '🎙 Prova tu';
+    if(!wav){ $('prRes').textContent = 'Non ho sentito nulla. Riprova, un po\' più vicino al telefono.'; return; }
+    $('prRes').textContent = 'Ascolto come l\'hai detta…';
+    let t = '';
+    try{ t = await groqTranscribe(wav, 'en'); }catch(e){ $('prRes').textContent = (e && e.message) || 'Non riesco a capire l\'audio adesso.'; return; }
+    const r = pronScore(target, t);
+    $('prHeard').textContent = 'Ho sentito: «' + (t || '…') + '»';
+    const res = $('prRes'); res.textContent = '';
+    const big = el('b', null, r.pct + '%'); res.appendChild(big);
+    res.appendChild(el('span', null, r.pct >= 90 ? 'Perfetto!' : r.pct >= 70 ? 'Molto bene!' : r.pct >= 40 ? 'Quasi: riascolta e riprova.' : 'Riascolta la frase piano e riprova.'));
+    const ws = el('div', 'prW'); r.words.forEach(x => ws.appendChild(el('i', x.ok ? 'ok' : 'no', x.w))); res.appendChild(ws);
+    res.className = 'prRes on'; bump('pron');
+    if(r.pct >= 90){ sfx('good'); spark('on'); }
+  };
+  await listen();
+  if(state !== 'listening' && pronCb){ pronCb = null; $('prRec').textContent = '🎙 Prova tu'; $('prRes').textContent = 'Non riesco ad aprire il microfono.'; }
+};
+
+/* ---- scopri: Wikipedia e oggi nella storia ---- */
+async function wikiFind(q){
+  const s = await fetch('https://it.wikipedia.org/w/rest.php/v1/search/page?q=' + encodeURIComponent(q) + '&limit=1');
+  if(!s.ok) throw new Error('Wikipedia non risponde adesso.');
+  const p = ((await s.json()).pages || [])[0]; if(!p) return null;
+  const url = 'https://it.wikipedia.org/wiki/' + encodeURIComponent(p.key);
+  try{
+    const r = await fetch('https://it.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(p.key));
+    if(r.ok){ const j = await r.json(); return {title:j.title || p.title, desc:j.description || p.description || '', text:j.extract || '', url, img:j.thumbnail && j.thumbnail.source}; }
+  }catch(e){}
+  return {title:p.title, desc:p.description || '', text:String(p.excerpt || '').replace(/<[^>]+>/g, ''), url};
+}
+async function onThisDay(){
+  const c = store.get('jarvis.otd', null); if(c && c.day === dkey() && c.ev.length) return c.ev;
+  const d = new Date(), mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+  let j = null;
+  for(const lg of ['it', 'en']){
+    try{ const r = await fetch(`https://${lg}.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`); if(r.ok){ j = await r.json(); if((j.events || []).length) break; } }catch(e){}
+  }
+  if(!j) throw new Error('Wikipedia non risponde adesso.');
+  const all = (j.events || []).filter(e => e.text && e.year).map(e => ({y:e.year, t:e.text.trim()})).sort((a, b) => b.y - a.y);
+  const n = Math.min(5, all.length), pick = [];
+  for(let i = 0; i < n; i++) pick.push(all[Math.floor(i * all.length / n)]);
+  store.set('jarvis.otd', {day:dkey(), ev:pick});
+  return pick;
+}
+const otdAsk = (ev, orig) => `(Oggi nella storia) ${orig ? 'Mi hai chiesto: «' + orig + '». ' : ''}Ecco alcuni fatti accaduti il ${new Date().toLocaleDateString('it-CH', {day:'numeric', month:'long'})} negli anni passati, da Wikipedia:\n${ev.map(e => '- ' + e.y + ': ' + e.t).join('\n')}\nIn [VOCE] racconta in modo interessante i due o tre più curiosi, con l'anno. Non scrivere [TESTO]: l'elenco lo mostro io.`;
+const wikiAsk = (w, orig) => `(Wikipedia) Mi hai chiesto: «${orig}». Ecco il riassunto della voce «${w.title}»${w.desc ? ' (' + w.desc + ')' : ''} di Wikipedia:\n${clip(w.text, 1800)}\nIn [VOCE] raccontamelo in breve, dicendo che viene da Wikipedia. In [TESTO] scrivi in italiano i punti principali, in poche righe.`;
+function renderDisc(){}
+$('wkGo').onclick = async () => {
+  const q = $('wkIn').value.trim(), box = $('wkOut'); if(!q) return;
+  box.textContent = 'Cerco su Wikipedia…';
+  try{
+    const w = await wikiFind(q); box.textContent = '';
+    if(!w){ box.textContent = 'Non ho trovato niente su Wikipedia con queste parole.'; return; }
+    const c = el('div', 'wkC');
+    if(w.img){ const im = el('img'); im.src = w.img; im.alt = ''; im.loading = 'lazy'; c.appendChild(im); }
+    c.appendChild(el('b', null, w.title)); if(w.desc) c.appendChild(el('small', null, w.desc));
+    c.appendChild(el('p', null, w.text));
+    const bt = el('div', 'bt'), a = el('button', null, '▶ Raccontamelo'); a.type = 'button'; a.onclick = () => askJ(wikiAsk(w, q), 'Wikipedia: ' + w.title);
+    const lk = el('a', null, 'Apri su Wikipedia'); lk.href = w.url; lk.target = '_blank'; lk.rel = 'noopener';
+    bt.appendChild(a); bt.appendChild(lk); c.appendChild(bt); box.appendChild(c); bump('wiki');
+  }catch(e){ box.textContent = (e && e.message) || 'Wikipedia non risponde adesso.'; }
+};
+$('wkIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('wkGo').click(); } });
+$('otdGo').onclick = async () => {
+  const box = $('otdOut'); box.textContent = 'Apro il libro di storia…';
+  try{
+    const ev = await onThisDay(); box.textContent = '';
+    if(!ev.length){ box.textContent = 'Oggi Wikipedia non ha fatti da raccontare.'; return; }
+    const card = el('div', 'pl'); ev.forEach(e => { const r = el('div', 'pr'); r.appendChild(el('span', 'big sm', String(e.y))); r.appendChild(el('span', 'tx', e.t)); card.appendChild(r); }); box.appendChild(card);
+    const row = el('div', 'row'), b = el('button', 'btn', 'Raccontamelo'); b.type = 'button'; b.onclick = () => { try{ $('settings').close(); }catch(e){} sendText('oggi nella storia'); }; row.appendChild(b); box.appendChild(row);
+  }catch(e){ box.textContent = (e && e.message) || 'Wikipedia non risponde adesso.'; }
+};
+
+/* ---- comandi personali e tasti rapidi ---- */
+const QUICK = {
+  scuola:['📚 Scuola', () => sendText('scuola')], compiti:['📝 Compiti', () => sendText('che compiti ho?')], meteo:['🌤 Meteo', () => sendText('che tempo fa?')],
+  timer10:['⏱ 10 min', () => sendText('timer 10 minuti')], studio:['📖 Studio', () => sendText('modalità studio')], crono:['⏲ Cronometro', () => sendText(crono && crono.run ? 'ferma il cronometro' : 'fai partire il cronometro')],
+  interroga:['🎓 Interrogami', () => openSettings(false, 'studio')], flash:['🃏 Flashcard', () => openSettings(false, 'flash')], calc:['🧮 Calcolatrice', () => openSettings(false, 'calc')],
+  storia:['🏛 Oggi nella storia', () => sendText('oggi nella storia')], diario:['📔 Diario', () => openSettings(false, 'diario')], ripeti:['🔁 Ripeti', () => sendText('ripeti')],
+  comodino:['🌙 Comodino', () => nightStart()], sorteggio:['🎲 Sorteggio', () => openSettings(false, 'sorteggio')], cal:['📅 Calendario', () => openSettings(false, 'cal')]
+};
+function quickList(){ return (Array.isArray(S.quick) ? S.quick : []).filter(k => QUICK[k] || /^c:/.test(k)); }
+function renderQuick(){
+  const box = $('quick'); box.textContent = '';
+  const ks = quickList();
+  ks.forEach(k => {
+    let lab, fn;
+    if(/^c:/.test(k)){ const c = cmds.find(z => z.id === k.slice(2)); if(!c) return; lab = '⭐ ' + cap(c.say); fn = () => sendText(c.say); }
+    else [lab, fn] = QUICK[k];
+    const b = el('button', 'qk', lab); b.type = 'button'; b.onclick = () => { unlock(); fn(); }; box.appendChild(b);
+  });
+  box.hidden = !box.children.length;
+}
+function renderCmds(){
+  const box = $('cmList'); box.textContent = '';
+  if(!cmds.length) box.appendChild(el('p', 'pEmpty', 'Nessun comando ancora.'));
+  else {
+    const card = el('div', 'pl');
+    cmds.forEach(c => {
+      const r = el('div', 'pr'), tx = el('span', 'tx'); tx.appendChild(el('b', null, '«' + c.say + '»'));
+      tx.appendChild(el('small', null, (c.act === 'say' ? 'Jarvis risponde: ' : 'Jarvis fa: ') + c.text)); r.appendChild(tx);
+      const x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Togli il comando ' + c.say);
+      x.onclick = () => { cmds = cmds.filter(z => z !== c); S.quick = quickList().filter(k => k !== 'c:' + c.id); store.set('jarvis.settings', S); saveP('cmds'); renderCmds(); renderQuick(); };
+      r.appendChild(x); card.appendChild(r);
+    });
+    box.appendChild(card);
+  }
+  const qb = $('qkOpts'); qb.textContent = '';
+  const on = quickList();
+  [...Object.keys(QUICK), ...cmds.map(c => 'c:' + c.id)].forEach(k => {
+    const lab = /^c:/.test(k) ? '⭐ ' + cap((cmds.find(z => z.id === k.slice(2)) || {}).say || '') : QUICK[k][0];
+    const b = el('button', on.includes(k) ? 'on' : null, lab); b.type = 'button'; b.setAttribute('aria-pressed', on.includes(k));
+    b.onclick = () => {
+      let L = quickList();
+      if(L.includes(k)) L = L.filter(z => z !== k); else { if(L.length >= 5){ $('qkNote').textContent = 'Al massimo 5 tasti: togline uno prima.'; return; } L.push(k); }
+      $('qkNote').textContent = ''; S.quick = L; store.set('jarvis.settings', S); renderCmds(); renderQuick(); sfx('tap');
+    };
+    qb.appendChild(b);
+  });
+}
+$('cmAdd').onclick = () => {
+  const say = $('cmSay').value.trim(), text = $('cmText').value.trim();
+  if(!say || !text) return;
+  cmds = cmds.filter(c => norm(c.say) !== norm(say));
+  cmds.push({id:uid(), say, act:$('cmAct').value, text}); saveP('cmds');
+  $('cmSay').value = ''; $('cmText').value = ''; renderCmds(); sfx('good');
+};
+
+/* ---- codice PIN e schermo anti-curiosi ---- */
+async function hashPin(p){
+  try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('jarvis-pin:' + p)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  catch(e){ let h = 7; for(const c of 'jarvis-pin:' + p) h = (h * 31 + c.charCodeAt(0)) | 0; return 'h' + h; }
+}
+let pinReq = null, pinCode = '', pinFails = 0, pinWait = 0;
+function pinAsk(title, sub, opt){
+  return new Promise(res => {
+    pinReq = {res, opt:opt || {}}; pinCode = '';
+    $('pinT').textContent = title; $('pinS').textContent = sub || ''; $('pinErr').textContent = '';
+    $('pinForgot').hidden = !(opt && opt.forgot); $('pinCancel').hidden = !(opt && opt.cancel);
+    pinDots(); $('pinBox').hidden = false;
+  });
+}
+function pinDots(){ document.querySelectorAll('#pinDots i').forEach((d, i) => d.classList.toggle('on', i < pinCode.length)); }
+async function pinKey(k){
+  if(!pinReq) return;
+  if(Date.now() < pinWait){ $('pinErr').textContent = 'Troppi tentativi: aspetta ' + Math.ceil((pinWait - Date.now()) / 1000) + ' secondi.'; return; }
+  if(k === '⌫'){ pinCode = pinCode.slice(0, -1); pinDots(); return; }
+  if(pinCode.length >= 4) return;
+  pinCode += k; pinDots(); sfx('tap');
+  if(pinCode.length < 4) return;
+  const code = pinCode, rq = pinReq;
+  if(rq.opt.check){
+    const ok = await rq.opt.check(code);
+    if(!ok){
+      pinFails++; pinCode = ''; $('pinErr').textContent = 'Codice sbagliato.'; const b = $('pinDots'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      if(pinFails >= 5){ pinWait = Date.now() + 30000; pinFails = 0; $('pinErr').textContent = 'Troppi tentativi: aspetta 30 secondi.'; }
+      setTimeout(pinDots, 250); return;
+    }
+    pinFails = 0;
+  }
+  pinReq = null; $('pinBox').hidden = true; rq.res(code);
+}
+const checkPin = async c => (await hashPin(c)) === S.pin;
+async function lockApp(){
+  if(!S.pin || pinReq) return;
+  stopSpeaking(); if(state === 'listening') stopListening(true, true);
+  try{ if($('settings').open) $('settings').close(); }catch(e){}
+  await pinAsk('Jarvis è protetto', 'Inserisci il tuo codice', {check:checkPin, forgot:true});
+  pinOK = true;
+}
+async function veil(){
+  if(veilOn) return; veilOn = true;
+  stopSpeaking(); if(state === 'listening') stopListening(true, true);
+  try{ if($('settings').open) $('settings').close(); }catch(e){}
+  $('veilBox').hidden = false;
+}
+$('veilBox').onclick = async () => {
+  if(S.pin){ $('veilBox').hidden = true; const r = await pinAsk('Schermo nascosto', 'Inserisci il codice per tornare', {check:checkPin, cancel:true}); if(r == null){ $('veilBox').hidden = false; return; } }
+  $('veilBox').hidden = true; veilOn = false;
+};
+function renderPriv(){
+  $('pvState').textContent = S.pin ? '🔒 Il codice è attivo: Jarvis lo chiede quando lo apri.' : 'Nessun codice: chiunque prenda il telefono può aprire Jarvis.';
+  $('pvSet').textContent = S.pin ? 'Cambia il codice' : 'Imposta un codice';
+  $('pvDel').hidden = !S.pin; $('pvLock').hidden = !S.pin;
+  $('pvVeil').checked = S.veilBtn !== false;
+}
+const closeSet = () => { try{ if($('settings').open) $('settings').close(); }catch(e){} };
+$('pvSet').onclick = async () => {
+  closeSet();
+  if(S.pin){ const ok = await pinAsk('Cambia il codice', 'Prima il codice di adesso', {check:checkPin, cancel:true}); if(ok == null) return; }
+  const a = await pinAsk('Nuovo codice', 'Scegli 4 cifre', {cancel:true}); if(a == null) return;
+  const b = await pinAsk('Nuovo codice', 'Scrivilo ancora una volta', {cancel:true, check:async c => c === a}); if(b == null) return;
+  S.pin = await hashPin(a); store.set('jarvis.settings', S);
+  openSettings(false, 'privacy'); renderPriv(); sfx('good');
+};
+$('pvDel').onclick = async () => {
+  closeSet();
+  const ok = await pinAsk('Togli il codice', 'Inserisci il codice di adesso', {check:checkPin, cancel:true}); if(ok == null) return;
+  S.pin = ''; store.set('jarvis.settings', S); openSettings(false, 'privacy'); renderPriv();
+};
+$('pvLock').onclick = () => lockApp();
+$('pvVeil').onchange = () => { S.veilBtn = $('pvVeil').checked; store.set('jarvis.settings', S); document.body.classList.toggle('noVeil', S.veilBtn === false); };
+$('pinCancel').onclick = () => { const rq = pinReq; pinReq = null; $('pinBox').hidden = true; if(rq) rq.res(null); if(!veilOn) openSettings(false, 'privacy'); };
+$('pinForgot').onclick = () => {
+  if(!confirm('Per sicurezza, senza il codice cancello tutto Jarvis: chiavi, ricordi, note, compiti e impostazioni. Se hai una copia di sicurezza, potrai ripristinarla. Vuoi continuare?')) return;
+  Object.keys(localStorage).filter(k => /^jarvis\./.test(k)).forEach(k => localStorage.removeItem(k));
+  location.reload();
+};
+$('pinPad').querySelectorAll('button').forEach(b => b.onclick = () => pinKey(b.dataset.k));
+$('hideBtn').onclick = () => veil();
+
+/* ---- comandi a voce di questo gruppo ---- */
+let cmdDepth = 0;
+function plusCmd2(parts){
+  if(parts.length !== 1 || typeof parts[0].text !== 'string') return null;
+  const orig = parts[0].text.trim();
+  const q = deacc(orig).replace(/[^a-z0-9\s%.,+*/^()=-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const w = q.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:(?:ehi|hey|ok|okay) )?jarvis /, '').replace(/^(?:per favore|please) /, '').replace(/ (?:jarvis|sir|per favore|please|grazie)$/, '');
+  const n = who(), sir = n ? ', ' + n : '';
+  const R = (v, it, x) => Object.assign({raw:sayR(v, it), local:true}, x || {});
+  /* comandi inventati da te */
+  const c = cmds.find(z => norm(z.say) === norm(w) || norm(z.say) === norm(orig));
+  if(c && cmdDepth < 2){
+    if(c.act === 'say') return {raw:'[VOCE] ' + c.text, local:true};
+    cmdDepth++;
+    try{ const p2 = [{text:c.text}]; return schoolCmd(p2) || plusCmd2(p2) || plusCmd(p2) || localCmd(p2) || {ask:c.text, raw:sayR(`Very well${sir}.`, `Va bene${sir}.`)}; }
+    finally{ cmdDepth--; }
+  }
+  /* ripeti l'ultima risposta */
+  let m = w.match(/^(?:ripeti|ripetilo|ripetimelo|puoi ripetere|me lo ripeti|ripeti per favore|come hai detto|cosa hai detto|non ho capito|repeat|say that again|come again)(?: (?:piu piano|piu lentamente|lentamente|piano|slowly|more slowly))?$/);
+  if(m){
+    const last = [...hist].reverse().find(h => h.role === 'model');
+    if(!last) return R(`I haven't said anything yet${sir}.`, `Non ho ancora detto niente${sir}.`);
+    if(/piano|lent|slow/.test(w) && curSp){ curSp.opt = Object.assign({}, curSp.opt, {speed:.75}); }
+    const lp = parse(last.text);                          /* solo le parole: niente compiti o ricordi segnati due volte */
+    return {raw:'[VOCE] ' + (lp.voice || '…') + (lp.trad ? '\n[ITALIANO] ' + lp.trad : '') + (lp.text ? '\n[TESTO] ' + lp.text : ''), local:true};
+  }
+  /* conti a voce */
+  const mt = spokenMath(orig);
+  if(mt){ bump('calcs'); return R(`That's ${fmtEn(mt.v)}${sir}.`, `Fa ${fmtN(mt.v)}${sir}.`, {text:mt.pretty + ' = ' + fmtN(mt.v)}); }
+  /* sorteggio */
+  m = orig.match(/^(?:jarvis[, ]+)?(?:(?:scegli(?:mi)?|decidi(?: tu)?|estrai)(?: tu)? a caso|tira a sorte|sorteggia|estrai a sorte|pick (?:one )?(?:at random|randomly)|choose (?:one )?(?:at random|randomly))\s+(?:tra|fra|between|from)\s+(.+?)[.?!]*$/i);
+  if(m){
+    const it = splitOpts(m[1]); if(it.length < 2) return null;
+    const x = it[Math.floor(Math.random() * it.length)];
+    return R(`Let me think… I choose: ${x}${sir}.`, `Vediamo… scelgo: ${x}${sir}.`);
+  }
+  /* oggi nella storia */
+  if(/^(?:oggi nella storia|cosa (?:e )?successo (?:oggi|in questo giorno) nella storia|cos e successo oggi nella storia|un giorno come oggi|on this day|today in history)$/.test(w)){
+    return {prep:async sc => { try{ const ev = await onThisDay(); sc.ask = otdAsk(ev, orig); sc.text = ev.map(e => e.y + ' · ' + e.t).join('\n\n'); }catch(e){ sc.ask = null; sc.raw = sayR(`I can't reach Wikipedia right now${sir}.`, `Non riesco a raggiungere Wikipedia adesso${sir}.`); sc.local = true; } }, raw:sayR(`Here's today in history${sir}.`, `Ecco cosa è successo in questo giorno${sir}.`)};
+  }
+  /* Wikipedia */
+  m = orig.match(/^(?:jarvis[, ]+)?(?:cerca(?:mi)?(?: su)? wikipedia|wikipedia|cerca su wiki)[\s,:]+(.+?)[.?!]*$/i) || orig.match(/^(?:jarvis[, ]+)?cerca(?:mi)?\s+(.+?)\s+su wikipedia[.?!]*$/i);
+  if(m){
+    const qq = m[1].trim();
+    return {prep:async sc => { try{ const wk = await wikiFind(qq); if(!wk){ sc.ask = null; sc.local = true; sc.raw = sayR(`I couldn't find anything on Wikipedia about that${sir}.`, `Non ho trovato niente su Wikipedia${sir}.`); return; } sc.ask = wikiAsk(wk, qq); bump('wiki'); }catch(e){ sc.ask = null; sc.local = true; sc.raw = sayR(`I can't reach Wikipedia right now${sir}.`, `Non riesco a raggiungere Wikipedia adesso${sir}.`); } }, raw:sayR(`Here's what Wikipedia says${sir}.`, `Ecco cosa dice Wikipedia${sir}.`)};
+  }
+  /* quiz di inglese */
+  m = w.match(/^(?:facciamo |fammi |fai |inizia |voglio fare )?(?:un |il )?quiz (?:di |d )?(?:inglese|vocaboli|english)(?: (?:su|sul|sugli|sulle|sulla|sui) (.+))?$/);
+  if(m){ const th = m[1] || 'a caso'; const topic = (th !== 'a caso' ? th + ', ' : '') + 'livello ' + quizLvl; startMode('quiz', 'inglese', topic); return {ask:`(Quiz di vocaboli) Facciamo il quiz di vocaboli di inglese${th !== 'a caso' ? ' sul tema ' + th : ''}, livello ${quizLvl}. Presentalo in una frase e fai la prima domanda.`, raw:sayR(`Let's begin${sir}.`, `Cominciamo${sir}.`)}; }
+  /* nascondi lo schermo, blocca */
+  if(/^(?:nascondi(?: lo schermo| tutto)?|oscura(?: lo schermo)?|schermo nero|hide(?: the screen)?)$/.test(w)){ setTimeout(veil, 900); return R(`Hiding the screen${sir}.`, `Nascondo lo schermo${sir}.`); }
+  if(/^(?:blocca(?: jarvis| lo schermo)?|lock(?: jarvis)?)$/.test(w)){
+    if(!S.pin) return R(`There's no PIN yet${sir}. You can set one in the menu, under Privacy.`, `Non hai ancora un codice${sir}. Puoi metterlo nel menu, in Privacy.`);
+    setTimeout(lockApp, 900); return R(`Locking${sir}.`, `Blocco Jarvis${sir}.`);
+  }
+  m = w.match(/^(?:apri|mostrami|fammi vedere|vai (?:a|al|alla|ai|alle|nel|nella)|open|show me)(?: (?:il|la|lo|i|gli|le|l|mio|mia|miei|mie|the|my))* (calcolatrice|convertitore|sorteggio|diario|abitudini|obiettivo|compleanni|inglese|pronuncia|wikipedia|comandi|privacy)$/);
+  if(m){
+    const pg = {calcolatrice:'calc', convertitore:'conv', sorteggio:'sorteggio', diario:'diario', abitudini:'abitudini', obiettivo:'abitudini', compleanni:'compleanni', inglese:'inglese', pronuncia:'inglese', wikipedia:'scopri', comandi:'comandi', privacy:'privacy'}[m[1]];
+    setTimeout(() => { openSettings(false, pg); if(m[1] === 'pronuncia') document.querySelector('#enTabs [data-t=pron]').click(); }, 600);
+    return R(`Here you are${sir}.`, `Ecco${sir}.`);
+  }
+  return null;
+}
+
+/* ---- menu, schermata di avvio, saluto ---- */
+function plus2Subs(){
+  const hd = habits.filter(h => h.log[dkey()]).length, nb = bdayList()[0], g = goalToday();
+  return {
+    diario:diary[dkey()] ? 'scritto oggi' : Object.keys(diary).length ? Object.keys(diary).length + ' pagine' : 'vuoto',
+    compleanni:nb ? (nb.n === 0 ? 'oggi: ' + nb.b.name : nb.b.name + ' · ' + nb.n + 'g') : 'nessuno',
+    abitudini:habits.length ? hd + ' di ' + habits.length + ' oggi' : g ? 'obiettivo' : 'nessuna',
+    calc:'conti veloci', conv:'misure e valute', sorteggio:'a caso',
+    inglese:quizLog.length ? 'ultimo ' + quizLog[0].ok + '/' + quizLog[0].n : 'quiz e pronuncia',
+    scopri:'Wikipedia', comandi:cmds.length ? cmds.length + (cmds.length === 1 ? ' comando' : ' comandi') : quickList().length + ' tasti',
+    privacy:S.pin ? 'con codice' : 'senza codice'
+  };
+}
+function plus2BootCard(card){
+  const add = (h, t) => { card.appendChild(el('small', null, h)); card.appendChild(el('div', null, t)); };
+  const g = goalToday(); if(g) add('Obiettivo di oggi', (g.done ? '✓ ' : '') + clip(g.text, 60));
+  const nb = bdayList().find(x => x.n <= 1); if(nb) add('Compleanno', nb.b.name + ' · ' + (nb.n === 0 ? 'oggi 🎂' : 'domani'));
+}
+function greetExtra2(){
+  const nb = bdayList().find(x => x.n <= 1);
+  if(nb) return nb.n === 0 ? [`It's ${nb.b.name}'s birthday today.`, `Oggi è il compleanno di ${nb.b.name}.`] : [`Tomorrow is ${nb.b.name}'s birthday.`, `Domani è il compleanno di ${nb.b.name}.`];
+  return null;
+}
+const PLUSR2 = {calc:renderCalc, conv:renderConv, sorteggio:renderDraw, diario:renderDiary, compleanni:renderBdays, abitudini:renderHabits, inglese:renderEng, scopri:renderDisc, comandi:renderCmds, privacy:renderPriv};
+function plus2Refresh(){ if($('settings').open && PLUSR2[page]) PLUSR2[page](); if(document.body.dataset.boot !== 'on') bootInfo(); }
+document.querySelectorAll('#cvCats button').forEach(b => b.onclick = () => { cvCat = b.dataset.c; renderConv(); sfx('tap'); });
+['cvVal', 'cvFrom', 'cvTo'].forEach(id => $(id).addEventListener(id === 'cvVal' ? 'input' : 'change', convCalc));
+$('cvSwap').onclick = () => { const a = $('cvFrom').value; $('cvFrom').value = $('cvTo').value; $('cvTo').value = a; convCalc(); sfx('tap'); };
+segTabs('enTabs', '.enP');
+
 /* ---------- Pannello impostazioni ---------- */
-const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', groq2:'sGroq2', live:'sLive', sounds:'sSounds', city:'sCity', name:'sName', bday:'sBday', bootAsk:'sBootAsk', bootWx:'sBootWx', mute:'sMute'};
+const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', groq2:'sGroq2', live:'sLive', sounds:'sSounds', city:'sCity', name:'sName', bday:'sBday', bootAsk:'sBootAsk', bootWx:'sBootWx', mute:'sMute', nicks:'sNicks', moody:'sMoody', pFood:'sPFood', pMovie:'sPMovie', pMusic:'sPMusic', pTeam:'sPTeam', pHobby:'sPHobby', pAnimal:'sPAnimal', pColor:'sPColor', pSubj:'sPSubj'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
 function fillForm(){
   for(const [k, id] of Object.entries(F)){
@@ -3043,7 +3990,7 @@ function renderUsage(){
 ['sGroq', 'sGroq2', 'sG1', 'sG2', 'sModel'].forEach(id => $(id).addEventListener('input', renderUsage));
 setInterval(() => { if($('settings').open) renderUsage(); }, 15000);
 /* ---------- Menu a schede ---------- */
-const PG = {home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Programma di scuola', compiti:'Compiti e verifiche', studio:'Studio', flash:'Flashcard', cal:'Calendario', sveglia:'Sveglia', crono:'Cronometro', conto:'Conto alla rovescia', prom:'Promemoria', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
+const PG = {diario:'Diario', compleanni:'Compleanni', abitudini:'Abitudini', calc:'Calcolatrice', conv:'Convertitore', sorteggio:'Sorteggio', inglese:'Inglese', scopri:'Scopri', comandi:'Comandi', privacy:'Privacy', home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Programma di scuola', compiti:'Compiti e verifiche', studio:'Studio', flash:'Flashcard', cal:'Calendario', sveglia:'Sveglia', crono:'Cronometro', conto:'Conto alla rovescia', prom:'Promemoria', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
 function go(pg, back){
   page = PG[pg] ? pg : 'home';
   document.querySelectorAll('#settings .pg').forEach(x => { const on = x.dataset.pg === page; x.classList.toggle('on', on); x.classList.toggle('back', on && !!back); });
@@ -3054,6 +4001,8 @@ function go(pg, back){
   const r = {home:renderHome, profilo:renderHome, chiavi:renderUsage, timer:renderTimerPage, note:renderLists, stats:renderStats, backup:renderBackup, trad:paintTr}[page];
   if(r) r();
   if(PLUSR[page]) PLUSR[page]();
+  if(PLUSR2[page]) PLUSR2[page]();
+  if(page === 'jarvis') paintMood();
   paintOpts();
 }
 function renderHome(){
@@ -3077,7 +4026,8 @@ function renderHome(){
     backup:lb ? 'del ' + new Date(lb).toLocaleDateString('it-CH', {day:'numeric', month:'short'}).replace('.', '') : 'mai fatta',
     guida:'esempi'
   };
-  Object.assign(sub, plusSubs());
+  Object.assign(sub, plusSubs(), plus2Subs());
+  sub.jarvis = cap(S.pers) + (S.moody ? ' ' + moodToday()[1] : '') + (S.mute ? ' · muto' : '');
   document.querySelectorAll('#settings [data-sub]').forEach(x => x.textContent = sub[x.dataset.sub] || '');
 }
 function paintOpts(){
@@ -3306,13 +4256,13 @@ function bootInfo(){
     card.appendChild(el('small', null, (off === 0 ? 'Oggi' : off === 1 ? 'Domani, ' + GIORNI[d] : GIORNI[d]) + ' · ' + L.length + (L.length === 1 ? ' lezione' : ' lezioni')));
     card.appendChild(el('div', null, 'Si comincia: ' + L[0].replace(/\s+/g, ' ').slice(0, 60)));
   }
-  plusBootCard(card);
+  plusBootCard(card); plus2BootCard(card);
   const nl = Object.keys(lists), nn = notes.length;
   if(nl.length || nn){
     card.appendChild(el('small', null, 'Note e liste'));
     card.appendChild(el('div', null, [nn ? nn + (nn === 1 ? ' nota' : ' note') : '', ...nl.slice(0, 2).map(k => k + ' (' + lists[k].length + ')')].filter(Boolean).join(' · ')));
   }
-  while(card.children.length > 6) card.lastChild.remove();
+  while(card.children.length > 8) card.lastChild.remove();
   card.hidden = !card.children.length;
 }
 showClock(); showWx(); bootInfo();
@@ -3483,7 +4433,7 @@ async function bootGreeting(){
       sp.add(ws);
     }
   }
-  const ex = greetExtra();
+  const ex = greetExtra() || greetExtra2();
   if(ex){ const v = en ? ex[0] : ex[1]; sp.add(v); ws = (ws ? ws + ' ' : '') + v; wsIt = (wsIt ? wsIt + ' ' : '') + ex[1]; }
   /* non recita il programma: chiede soltanto se lo vuoi sapere */
   const sc = S.bootAsk ? schoolCmd([{text:'scuola'}]) : null;
@@ -3539,6 +4489,16 @@ setInterval(() => {
     else if(!due.rang){ due.rang = true; saveP('rem'); sfx('notify'); bootInfo(); }
   }
 }, 100);
+
+/* ---------- 3.4: tasti rapidi, umore, codice ---------- */
+function paintMood(){ const m = moodToday(); $('moodNow').textContent = S.moody ? 'Oggi Jarvis è ' + m[1] + ' ' + m[0] + '.' : ''; }
+$('sMoody').addEventListener('change', () => setTimeout(paintMood, 0));
+renderQuick();
+document.body.classList.toggle('noVeil', S.veilBtn === false);
+let hidAt = 0;
+document.addEventListener('visibilitychange', () => { if(document.hidden) hidAt = Date.now(); else if(S.pin && hidAt && Date.now() - hidAt > 120000) lockApp(); });
+if(S.pin) lockApp();
+if(fxr == null || Date.now() - fxr.at > 864e5) setTimeout(() => loadFx(), 4000);
 }
 </script>
 </body>

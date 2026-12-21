@@ -6,4 +6,6 @@ Dal menu (il tasto sotto quello di accensione) si scelgono colori, sfondo, grand
 
 Per la scuola: interrogazione con voto, flashcard, spiegazioni facili, riassunti, correttore, esercizi passo passo, compiti e verifiche, calendario del mese. Per il tempo: sveglia con orologio da comodino, cronometro, conto alla rovescia e promemoria a un'ora precisa. Nella pagina Jarvis del menu si sceglie anche il suono che si sente quando si apre il microfono.
 
+Per te: diario, abitudini con la serie di giorni, obiettivo del giorno, compleanni di amici e parenti, preferenze nel profilo. Strumenti: calcolatrice (anche a voce), convertitore di misure e valute, sorteggio, ricerca su Wikipedia e «oggi nella storia», quiz di vocaboli e prova di pronuncia in inglese. Jarvis può avere risposte più brevi o più lunghe, soprannomi e un umore diverso ogni giorno; si possono inventare comandi personali, scegliere i tasti rapidi sopra la casella, condividere una risposta, proteggere Jarvis con un codice e nascondere lo schermo all'istante.
+
 Le chiavi, la memoria, le note e il programma di Jarvis restano salvati solo nel browser del dispositivo su cui lo usi: in questo spazio c'è solo la pagina.
