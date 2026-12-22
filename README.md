@@ -14,4 +14,6 @@ Se lo riaccendi poco dopo averlo usato, Jarvis ti dice solo «Welcome back»; il
 
 I protocolli segreti sono 15 (festa, Natale, fuochi d'artificio, tempesta, hacker, scudi, iperspazio e altri): ne parte uno alla volta e si fermano con «basta protocollo», con la ✕ sotto il cerchio o spegnendo Jarvis.
 
+Jarvis apre le app dell'iPhone: «apri WhatsApp», «apri Spotify», «portami a Lugano» (Mappe), «scrivi su WhatsApp: …» (il messaggio è pronto, scegli tu a chi mandarlo). Nel menu, la pagina App ha i tasti di tutte le app che conosce.
+
 Le chiavi, la memoria, le note e il programma di Jarvis restano salvati solo nel browser del dispositivo su cui lo usi: in questo spazio c'è solo la pagina.

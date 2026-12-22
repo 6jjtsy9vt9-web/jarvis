@@ -647,6 +647,15 @@ body.redalert::after{content:"";position:fixed;inset:0;z-index:118;pointer-event
   background:radial-gradient(ellipse at center,transparent 45%,rgba(255,30,50,.45))}
 @keyframes redFlash{50%{opacity:.15}}
 .wrap.spin{animation:wrapSpin 1.6s cubic-bezier(.45,0,.2,1)}
+.appG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+@media(max-width:350px){.appG{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.appG a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px 9px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--k21),.35);
+  color:var(--ink);text-decoration:none;font-size:12px;line-height:1.2;text-align:center;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.appG a span{font-size:25px;line-height:1}
+.appG a:active{background:rgba(var(--k1),.2)}
+.appBt{margin-top:9px}
+.appBt a{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border:1px solid rgba(var(--k1),.7);border-radius:20px;background:rgba(var(--k1),.12);color:var(--hi);text-decoration:none;font-size:15px}
+.appBt small{display:block;margin-top:7px;color:var(--dim);font-size:12.5px;line-height:1.4}
 #fxFlash{position:fixed;inset:0;z-index:120;pointer-events:none;background:#fff;opacity:0}
 #fxFlash.go{animation:fxFlash .55s ease-out}
 @keyframes fxFlash{0%{opacity:.85}100%{opacity:0}}
@@ -954,6 +963,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.3 4.8M3.5 12l1.3 1.3 2.5-2.5M3.5 18l1.3 1.3 2.5-2.5"/></svg><span>Note e liste</span><small data-sub="note"></small></button>
         <button class="tile" type="button" data-go="comandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M7.5 14h9"/></svg><span>Comandi e tasti</span><small data-sub="comandi"></small></button>
         <button class="tile" type="button" data-go="meteo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10a3.6 3.6 0 0 0 .5-7.2 5 5 0 0 0-9.7-1.2A4.1 4.1 0 0 0 7 19z"/><path d="M16 3.5V5M20.2 5.4l-1 1M21.8 9.6h-1.5"/></svg><span>Meteo</span><small data-sub="meteo"></small></button>
+        <button class="tile" type="button" data-go="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M14 20l6-6M15.5 14H20v4.5"/></svg><span>App</span><small data-sub="app"></small></button>
       </div>
       <h3 class="tSec">Divertimento</h3>
       <div class="tiles">
@@ -979,7 +989,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
         <button class="tile" type="button" data-go="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg><span>Privacy</span><small data-sub="privacy"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.8</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.9</p>
     </section>
 
     <section class="pg" data-pg="diario">
@@ -1047,6 +1057,14 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <div class="drN"><span>da</span><input id="drMin" type="number" data-nosave value="1" inputmode="numeric"><span>a</span><input id="drMax" type="number" data-nosave value="100" inputmode="numeric"><button class="btn" type="button" id="drNum">Estrai</button></div>
       <div class="drOut" id="drOut" aria-live="polite"></div>
       <p class="note">A voce: «scegli a caso tra pizza, sushi e hamburger».</p>
+    </section>
+
+    <section class="pg" data-pg="app">
+      <p class="note">Tocca un'app per aprirla. A voce: «apri WhatsApp», «Jarvis, apri Spotify».</p>
+      <div id="appList"></div>
+      <h3>Anche a voce</h3>
+      <p class="note">«portami a Lugano»: Mappe con la strada.<br>«scrivi su WhatsApp: arrivo tra 5 minuti»: il messaggio è pronto, scegli tu a chi mandarlo.<br>«metti Coldplay su Spotify» · «cerca gattini su YouTube».</p>
+      <p class="note">A volte l'iPhone chiede «Aprire in …?»: tocca Apri. Se un'app non è installata, non succede niente. La PlayStation si apre dalla sua pagina nell'App Store: tocca «Apri».</p>
     </section>
 
     <section class="pg" data-pg="inglese">
@@ -2470,7 +2488,7 @@ async function turn(parts, typed, bubble, voiced){
   };
   try{
     const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
-    const sc = plusCmd4(parts) || schoolCmd(parts) || plusCmd2(parts) || plusCmd3(parts) || plusCmd(parts) || localCmd(parts); offer = null;
+    const sc = plusCmd4(parts) || plusCmd5(parts) || schoolCmd(parts) || plusCmd2(parts) || plusCmd3(parts) || plusCmd(parts) || localCmd(parts); offer = null;
     if(sc && sc.prep){ setState('thinking', 'Cerco su Wikipedia…'); await sc.prep(sc); }
     const canSearch = !sc && !!S.search && keys().length > 0;
     let raw, searched = false;
@@ -2502,7 +2520,7 @@ async function turn(parts, typed, bubble, voiced){
     if(shown) live.remove();
     const jm = addJarvis(p.voice, p.text, p.trad, p);
     applyMemory(p); applyLists(p); applyTimer(p); applyPlus2(p); applyPlus3(p); applyPlus(p);
-    if(sc && sc.after) sc.after();
+    if(sc && sc.after) sc.after(jm);
     countTurn(!typed || voiced, run.model, !!p.tr);
     busy = false; setTimeout(nextPending, 0);
     /* riga dei tempi: serve a capire dove si perde tempo */
@@ -2880,6 +2898,7 @@ $('bkFile').onchange = async e => {
 /* ---------- Cosa posso dire ---------- */
 const GUIDE = [
   ['Scuola', [['scuola', 'il programma di oggi, o del prossimo giorno di scuola'], ['scuola domani'], ['scuola settimana', 'tutta la settimana']]],
+  ['App', [['apri WhatsApp', 'o Instagram, Spotify, YouTube… le trovi tutte nella pagina App'], ['portami a Lugano', 'Mappe con la strada'], ['scrivi su WhatsApp: arrivo tra 5 minuti', 'scegli tu a chi mandarlo'], ['metti Coldplay su Spotify'], ['cerca gattini su YouTube']]],
   ['Timer e studio', [['timer 10 minuti'], ['modalità studio', '4 sessioni da 25 minuti, con le pause'], ['quanto manca?'], ['ferma il timer']]],
   ['Note e liste', [['aggiungi il latte alla lista della spesa'], ["cosa c'è nella lista della spesa?"], ['segna una nota: portare il libro di storia']]],
   ['Traduttore', [['come si dice «buongiorno» in francese?'], ['traduci in inglese: dove si trova la biblioteca?']]],
@@ -3998,7 +4017,8 @@ const QUICK = {
   timer10:['⏱ 10 min', () => sendText('timer 10 minuti')], studio:['📖 Studio', () => sendText('modalità studio')], crono:['⏲ Cronometro', () => sendText(crono && crono.run ? 'ferma il cronometro' : 'fai partire il cronometro')],
   interroga:['🎓 Interrogami', () => openSettings(false, 'studio')], flash:['🃏 Flashcard', () => openSettings(false, 'flash')], calc:['🧮 Calcolatrice', () => openSettings(false, 'calc')],
   storia:['🏛 Oggi nella storia', () => sendText('oggi nella storia')], diario:['📔 Diario', () => openSettings(false, 'diario')], ripeti:['🔁 Ripeti', () => sendText('ripeti')],
-  comodino:['🌙 Comodino', () => nightStart()], sorteggio:['🎲 Sorteggio', () => openSettings(false, 'sorteggio')], cal:['📅 Calendario', () => openSettings(false, 'cal')]
+  comodino:['🌙 Comodino', () => nightStart()], sorteggio:['🎲 Sorteggio', () => openSettings(false, 'sorteggio')], cal:['📅 Calendario', () => openSettings(false, 'cal')],
+  app:['📲 App', () => openSettings(false, 'app')]
 };
 function quickList(){ return (Array.isArray(S.quick) ? S.quick : []).filter(k => QUICK[k] || /^c:/.test(k)); }
 function renderQuick(){
@@ -4957,12 +4977,12 @@ function plus3Subs(){
   return {
     giochi:'moneta e dadi', lavagna:board ? 'il tuo disegno' : 'disegna', idee:'sorprendimi',
     suoni:studyKind ? SOUNDS[studyKind][1].toLowerCase() : metro ? 'metronomo ' + S.bpm : 'per studiare',
-    festa:partyLive() ? 'tocca per fermare' : 'protocollo', benessere:(md ? md + ' ' : '') + (w ? '💧' + w : 'respira'), routine:'mattino e sera',
+    festa:partyLive() ? 'tocca per fermare' : 'protocollo', benessere:(md ? md + ' ' : '') + (w ? '💧' + w : 'respira'), routine:'mattino e sera', app:'apri le app',
     meteo:wx && wx.days ? WICON(wx.code) + ' ' + wx.t + '°' : 'previsioni', avvio:cap(S.bootStyle || 'classico')
   };
 }
 function plus3BootCard(card){ const q = quoteToday(); card.appendChild(el('small', null, 'Frase del giorno')); card.appendChild(el('div', 'bq', '«' + q[0] + '» — ' + q[2])); }
-const PLUSR3 = {giochi:renderGames, suoni:renderSounds, lavagna:renderBoard, idee:renderIdeas, benessere:renderWell, routine:renderRoutine, meteo:renderMeteo, avvio:renderBootPage};
+const PLUSR3 = {giochi:renderGames, suoni:renderSounds, lavagna:renderBoard, idee:renderIdeas, benessere:renderWell, routine:renderRoutine, meteo:renderMeteo, avvio:renderBootPage, app:renderApps};
 
 /* ======================= 3.6 · bentornato ======================= */
 var bootPrevOn = 0;
@@ -5180,6 +5200,156 @@ function plusCmd4(parts){
   return null;
 }
 
+/* ======================= 3.9 · aprire le app ======================= */
+/* indirizzi con cui l'iPhone apre le app (da elenchi pubblici: un'app può cambiarli).
+   [emoji, nome, indirizzo, altri nomi, 1 = nome che usa anche Jarvis: serve dire «l'app …» o «… dell'iPhone»] */
+const APPS = [
+  ['Messaggi e social', [
+    ['💬', 'WhatsApp', 'whatsapp://', 'whats app|wapp|watsapp|whatsap|uatsap'],
+    ['📸', 'Instagram', 'instagram://app', 'insta'],
+    ['🎵', 'TikTok', 'snssdk1233://', 'tik tok|tic toc|tiktoc'],
+    ['👻', 'Snapchat', 'snapchat://', 'snap'],
+    ['✈️', 'Telegram', 'tg://', ''],
+    ['💭', 'Messenger', 'fb-messenger://', ''],
+    ['📘', 'Facebook', 'fb://', ''],
+    ['🧵', 'Threads', 'barcelona://', ''],
+    ['🐦', 'X', 'twitter://', 'twitter'],
+    ['🎧', 'Discord', 'discord://', ''],
+    ['📌', 'Pinterest', 'pinterest://', ''],
+    ['💬', 'Messaggi', 'sms:', 'sms|imessage'],
+    ['✉️', 'Mail', 'message://', 'email|e mail|posta'],
+    ['📧', 'Gmail', 'googlegmail://', '']]],
+  ['Musica e video', [
+    ['🟢', 'Spotify', 'spotify://', ''],
+    ['▶️', 'YouTube', 'youtube://', 'you tube|iutub'],
+    ['🎶', 'Musica', 'music://', 'apple music'],
+    ['🎬', 'Netflix', 'nflx://', ''],
+    ['✨', 'Disney+', 'disneyplus://', 'disney|disney plus'],
+    ['🟣', 'Twitch', 'twitch://', ''],
+    ['🎙', 'Podcast', 'podcasts://', 'podcasts'],
+    ['🎼', 'Shazam', 'shazam://', '']]],
+  ['Scuola e lavoro', [
+    ['👥', 'Teams', 'msteams://', 'microsoft teams'],
+    ['📹', 'Zoom', 'zoomus://', ''],
+    ['📝', 'Word', 'ms-word://', ''],
+    ['📊', 'Excel', 'ms-excel://', ''],
+    ['📽', 'PowerPoint', 'ms-powerpoint://', 'power point'],
+    ['📁', 'Google Drive', 'googledrive://', 'drive'],
+    ['🌐', 'Google Traduttore', 'googletranslate://', 'traduttore google|google translate'],
+    ['🦉', 'Duolingo', 'duolingo://', ''],
+    ['🔎', 'Google', 'google://', ''],
+    ['🌍', 'Chrome', 'googlechrome://', 'google chrome']]],
+  ['iPhone', [
+    ['🗺', 'Mappe', 'maps://', 'maps|apple maps|mappa'],
+    ['📍', 'Google Maps', 'comgooglemaps://', ''],
+    ['🖼', 'Foto', 'photos-redirect://', 'galleria|rullino'],
+    ['📅', 'Calendario', 'calshow://', '', 1],
+    ['🗒', 'Note', 'mobilenotes://', '', 1],
+    ['✅', 'Promemoria', 'x-apple-reminderkit://', '', 1],
+    ['⏰', 'Orologio', 'clock-alarm://', ''],
+    ['☀️', 'Meteo', 'weather://', '', 1],
+    ['⚙️', 'Impostazioni', 'App-prefs:', 'settings', 1],
+    ['🛍', 'App Store', 'itms-apps://', 'appstore'],
+    ['⚡', 'Comandi rapidi', 'shortcuts://', 'shortcuts'],
+    ['📂', 'File', 'shareddocuments://', ''],
+    ['❤️', 'Salute', 'x-apple-health://', ''],
+    ['💳', 'Wallet', 'shoebox://', 'portafoglio'],
+    ['📡', 'Dov\'è', 'findmy://', 'trova il mio iphone|find my'],
+    ['📚', 'Libri', 'ibooks://', 'books']]],
+  ['Giochi', [
+    /* la PlayStation non ha un indirizzo suo: si apre la sua pagina nell'App Store, con il tasto «Apri» */
+    ['🎮', 'PlayStation', 'itms-apps://apps.apple.com/app/id410896080', 'playstation app|ps app|play station|psn'],
+    ['🧱', 'Roblox', 'roblox://', ''],
+    ['⛏', 'Minecraft', 'minecraft://', '']]]
+];
+const appKey = s => deacc(s).replace(/^(?:(?:il|lo|la|i|gli|le|l|un|una|the|my)\s+)+/, '').replace(/[^a-z0-9]/g, '');
+let APPMAP = null;
+function appFind(name){
+  if(!APPMAP){
+    APPMAP = {};
+    for(const [, list] of APPS) for(const [ic, n, url, al, own] of list){ const o = {ic, n, url, own:!!own}; [n].concat(al ? al.split('|') : []).forEach(x => { APPMAP[appKey(x)] = o; }); }
+  }
+  return APPMAP[appKey(name)] || null;
+}
+const appWeb = u => /^https?:/i.test(u);
+function appGo(url){
+  const a = document.createElement('a'); a.href = url;
+  if(appWeb(url)){ a.target = '_blank'; a.rel = 'noopener'; }
+  document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 0);
+  bump('apps');
+}
+function appLink(a, label){
+  const b = el('a', null, label == null ? a.ic + ' ' + a.n : label); b.href = a.url;
+  if(appWeb(a.url)){ b.target = '_blank'; b.rel = 'noopener'; }
+  b.addEventListener('click', () => bump('apps'));
+  return b;
+}
+/* Jarvis risponde, poi apre l'app; nel messaggio resta il pulsante, nel caso l'iPhone non la apra da solo */
+function appOpen(a, jm){
+  let box = null;
+  if(jm){ box = el('div', 'appBt'); box.appendChild(appLink(a, a.ic + ' Apri ' + a.n)); jm.appendChild(box); scrollEnd(); }
+  whenQuiet(() => {
+    appGo(a.url);
+    setTimeout(() => { if(box && document.visibilityState === 'visible' && !box.querySelector('small')){ box.appendChild(el('small', null, 'Se non si è aperta, tocca il pulsante. Se non succede niente, forse l\'app non è installata su questo iPhone.')); scrollEnd(); } }, 2500);
+  }, 8000);
+}
+function renderApps(){
+  const box = $('appList'); if(!box) return; box.textContent = '';
+  for(const [g, list] of APPS){
+    box.appendChild(el('h3', null, g));
+    const grid = el('div', 'appG');
+    for(const [ic, n, url] of list){ const b = appLink({ic, n, url}, ''); b.appendChild(el('span', null, ic)); b.appendChild(document.createTextNode(n)); grid.appendChild(b); }
+    box.appendChild(grid);
+  }
+}
+
+/* ---- comandi a voce: «apri WhatsApp», «portami a Lugano», «scrivi su WhatsApp: …» ---- */
+function plusCmd5(parts){
+  if(parts.length !== 1 || typeof parts[0].text !== 'string') return null;
+  const orig = parts[0].text.trim();
+  const q = deacc(orig).replace(/[^a-z0-9\s+]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:(?:ehi|hey|ok|okay) )?jarvis /, '').replace(/^(?:per favore|please) /, '').replace(/ (?:jarvis|sir|per favore|please|grazie)$/, '');
+  const n = who(), sir = n ? ', ' + n : '';
+  const R = (v, it) => ({raw:sayR(v, it), local:true});
+  const open = (a, v, it) => { const sc = R(v, it); sc.after = jm => appOpen(a, jm); return sc; };
+  const tail = re => (orig.replace(/[?!.]+$/, '').match(re) || [])[1] || '';
+  let m;
+  /* WhatsApp con il messaggio già scritto: poi scegli tu a chi mandarlo */
+  if(/^(?:scrivi|scrivimi|manda|mandami|invia|prepara)(?: un)?(?: messaggio)? (?:su|con|in|via|per) whats ?app\b/.test(q)){
+    const t = orig.replace(/^[\s\S]*?whats\s?app\s*[:,.\-–]?\s*/i, '').replace(/^che\s+/i, '').trim();
+    const a = {ic:'💬', n:'WhatsApp', url:'whatsapp://' + (t ? 'send?text=' + encodeURIComponent(t) : '')};
+    return t ? open(a, `WhatsApp is ready with your message${sir}: just choose who to send it to.`, `Ecco WhatsApp con il messaggio pronto${sir}: scegli tu a chi mandarlo.`)
+             : open(a, `Opening WhatsApp${sir}.`, `Apro WhatsApp${sir}.`);
+  }
+  /* la strada con Mappe */
+  m = q.match(/^(?:portami|accompagnami|guidami|naviga|navigazione|indicazioni|strada|come (?:arrivo|si arriva|ci arrivo|vado)|take me|directions) (?:a|al|alla|allo|ai|alle|ad|in|verso|per|fino a|to) (.+)$/);
+  if(m){
+    const dest = tail(/^\S+(?:\s+(?:arrivo|si arriva|ci arrivo|vado|me))?\s+(?:a|al|alla|allo|ai|alle|ad|in|verso|per|fino a|to)\s+(.+)$/i) || m[1];
+    return open({ic:'🗺', n:'Mappe', url:'maps://?daddr=' + encodeURIComponent(dest)}, `Here's the way to ${dest}${sir}.`, `Ecco la strada per ${dest}${sir}.`);
+  }
+  /* una canzone su Spotify, un video su YouTube */
+  m = q.match(/^(?:metti|mettimi|fammi sentire|suona|ascolta|riproduci|cerca|play|search) (.+?) (?:su|in|on) spotify$/);
+  if(m){ const x = tail(/^\S+(?:\s+sentire)?\s+(.+?)\s+(?:su|in|on)\s+spotify$/i) || m[1]; return open({ic:'🟢', n:'Spotify', url:'spotify:search:' + encodeURIComponent(x)}, `Looking for ${x} on Spotify${sir}.`, `Cerco ${x} su Spotify${sir}.`); }
+  m = q.match(/^(?:metti|mettimi|fammi vedere|guarda|cerca|search) (.+?) (?:su|in|on) youtube$/);
+  if(m){ const x = tail(/^\S+(?:\s+vedere)?\s+(.+?)\s+(?:su|in|on)\s+youtube$/i) || m[1]; return open({ic:'▶️', n:'YouTube', url:'https://m.youtube.com/results?search_query=' + encodeURIComponent(x)}, `Looking for ${x} on YouTube${sir}.`, `Cerco ${x} su YouTube${sir}.`); }
+  /* «apri …» */
+  m = q.match(/^(?:(?:puoi|potresti|riesci a|mi|me|vorrei|voglio)\s+)*(?:aprire|aprirmi|apri|aprimi|apra|avvia|avviami|avviare|lancia|lanciami|vai su|vai in|entra in|entra su|open|launch)\s+(.+)$/);
+  if(!m) return null;
+  let w = m[1].replace(/\s+(?:per me|adesso|ora|subito|please|grazie)$/, ''), forced = false;
+  const dev = /\s(?:dell|del|sull|sul|nel|on my|on the) (?:iphone|telefono|cellulare|phone)$/;
+  if(dev.test(w)){ forced = true; w = w.replace(dev, ''); }
+  const ap = w.match(/^(?:(?:l|la|un|una|the)\s+)?(?:app|applicazione|application)\s+(?:(?:di|del|della|dello|dell|of)\s+)?(.+)$/);
+  if(ap){ forced = true; w = ap[1]; }
+  if(/^(?:(?:la|the)\s+)?(?:fotocamera|camera|videocamera)$/.test(w))
+    return R(`The iPhone doesn't let me open the camera from here${sir}: on the lock screen, swipe left and it opens straight away.`, `L'iPhone non mi lascia aprire la fotocamera da qui${sir}: dalla schermata di blocco scorri verso sinistra e si apre subito.`);
+  /* senza «dell'iPhone»: le pagine di Jarvis con lo stesso nome */
+  const own = !forced && {impostazioni:'home', menu:'home', note:'note', liste:'note', lista:'note', notelist:'note'}[appKey(w)];
+  if(own){ setTimeout(() => openSettings(false, own === 'home' ? undefined : own), 600); return R(`Here you are${sir}.`, `Ecco${sir}.`); }
+  const a = appFind(w);
+  if(a && (!a.own || forced)) return open(a, `Opening ${a.n}${sir}.`, `Apro ${a.n}${sir}.`);
+  if(forced) return R(`I can't open that app yet${sir}. The ones I know are in the menu, on the Apps page.`, `Non so ancora aprire quest'app${sir}. Quelle che conosco sono nel menu, alla pagina App.`);
+  return null;
+}
+
 /* ---------- Pannello impostazioni ---------- */
 const F = {g1:'sG1', g2:'sG2', model:'sModel', search:'sSearch', fish:'sFish', voice:'sVoice', fishModel:'sFishModel', speed:'sSpeed', cont:'sCont', lang:'sLang', trad:'sTrad', greet:'sGreet', title:'sTitle', autoOff:'sAuto', week:'sWeek', groq:'sGroq', groq2:'sGroq2', live:'sLive', sounds:'sSounds', city:'sCity', name:'sName', bday:'sBday', bootAsk:'sBootAsk', bootWx:'sBootWx', mute:'sMute', nicks:'sNicks', moody:'sMoody', pFood:'sPFood', pMovie:'sPMovie', pMusic:'sPMusic', pTeam:'sPTeam', pHobby:'sPHobby', pAnimal:'sPAnimal', pColor:'sPColor', pSubj:'sPSubj', sparks:'sSparks'};
 function ensureOption(sel, v, label){ if(![...sel.options].some(o => o.value === v)){ const o = new Option(label || v, v); sel.add(o); } }
@@ -5256,7 +5426,7 @@ function renderUsage(){
 ['sGroq', 'sGroq2', 'sG1', 'sG2', 'sModel'].forEach(id => $(id).addEventListener('input', renderUsage));
 setInterval(() => { if($('settings').open) renderUsage(); }, 15000);
 /* ---------- Menu a schede ---------- */
-const PG = {giochi:'Giochi', suoni:'Suoni', lavagna:'Lavagna', idee:'Idee', benessere:'Benessere', routine:'Routine', meteo:'Meteo', avvio:'Accensione', diario:'Diario', compleanni:'Compleanni', abitudini:'Abitudini', calc:'Calcolatrice', conv:'Convertitore', sorteggio:'Sorteggio', inglese:'Inglese', scopri:'Scopri', comandi:'Comandi', privacy:'Privacy', home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Programma di scuola', compiti:'Compiti e verifiche', studio:'Studio', flash:'Flashcard', cal:'Calendario', sveglia:'Sveglia', crono:'Cronometro', conto:'Conto alla rovescia', prom:'Promemoria', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
+const PG = {app:'App', giochi:'Giochi', suoni:'Suoni', lavagna:'Lavagna', idee:'Idee', benessere:'Benessere', routine:'Routine', meteo:'Meteo', avvio:'Accensione', diario:'Diario', compleanni:'Compleanni', abitudini:'Abitudini', calc:'Calcolatrice', conv:'Convertitore', sorteggio:'Sorteggio', inglese:'Inglese', scopri:'Scopri', comandi:'Comandi', privacy:'Privacy', home:'Menu', profilo:'Profilo', aspetto:'Aspetto', jarvis:'Jarvis', voce:'Voce', chiavi:'Chiavi', scuola:'Programma di scuola', compiti:'Compiti e verifiche', studio:'Studio', flash:'Flashcard', cal:'Calendario', sveglia:'Sveglia', crono:'Cronometro', conto:'Conto alla rovescia', prom:'Promemoria', timer:'Timer e studio', note:'Note e liste', trad:'Traduttore', memoria:'Memoria', stats:'Statistiche', backup:'Copia di sicurezza', guida:'Cosa posso dire'};
 function go(pg, back){
   page = PG[pg] ? pg : 'home';
   document.querySelectorAll('#settings .pg').forEach(x => { const on = x.dataset.pg === page; x.classList.toggle('on', on); x.classList.toggle('back', on && !!back); });
