@@ -12,4 +12,6 @@ Divertimento e benessere: moneta e dadi, curiosità e frase del giorno, lavagna 
 
 Se lo riaccendi poco dopo averlo usato, Jarvis ti dice solo «Welcome back»; il saluto completo arriva la prima volta della mattina, del pomeriggio e della sera. Il menu resta sotto la barra dell'iPhone e ha i tasti per tornare e chiudere anche in fondo.
 
+I protocolli segreti sono 15 (festa, Natale, fuochi d'artificio, tempesta, hacker, scudi, iperspazio e altri): ne parte uno alla volta e si fermano con «basta protocollo», con la ✕ sotto il cerchio o spegnendo Jarvis.
+
 Le chiavi, la memoria, le note e il programma di Jarvis restano salvati solo nel browser del dispositivo su cui lo usi: in questo spazio c'è solo la pagina.

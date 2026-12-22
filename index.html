@@ -647,6 +647,24 @@ body.redalert::after{content:"";position:fixed;inset:0;z-index:118;pointer-event
   background:radial-gradient(ellipse at center,transparent 45%,rgba(255,30,50,.45))}
 @keyframes redFlash{50%{opacity:.15}}
 .wrap.spin{animation:wrapSpin 1.6s cubic-bezier(.45,0,.2,1)}
+#fxFlash{position:fixed;inset:0;z-index:120;pointer-events:none;background:#fff;opacity:0}
+#fxFlash.go{animation:fxFlash .55s ease-out}
+@keyframes fxFlash{0%{opacity:.85}100%{opacity:0}}
+#shieldFx{position:absolute;inset:-9%;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.55);
+  background:radial-gradient(circle,transparent 58%,rgba(var(--k1),.12) 66%,rgba(var(--k1),.5) 70.5%,transparent 71%),var(--hexbg) center/24.25px 42px;
+  -webkit-mask:radial-gradient(circle,transparent 40%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 40%,#000 70%,transparent 71%)}
+body.shield #shieldFx{animation:shieldIn 7s ease-in-out forwards}
+@keyframes shieldIn{0%{opacity:0;transform:scale(.55)}9%{opacity:1;transform:scale(1.04)}13%{transform:scale(1)}50%{opacity:.75}88%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+body.power .wrap{animation:powerK .16s ease-in-out infinite alternate}
+@keyframes powerK{from{transform:scale(1);filter:brightness(1.2)}to{transform:scale(1.05);filter:brightness(1.9) drop-shadow(0 0 30px rgb(var(--k1)))}}
+body.warp .wrap{animation:warpK 4.7s ease-in forwards}
+@keyframes warpK{0%{transform:scale(1)}80%{transform:scale(.78);filter:brightness(1.6)}100%{transform:scale(1.2);filter:brightness(2.6)}}
+#hackBox{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);z-index:121;width:min(92vw,430px);pointer-events:none;
+  padding:12px 14px;border:1px solid rgba(61,255,138,.45);border-radius:12px;background:rgba(0,12,5,.82);box-shadow:0 0 24px rgba(61,255,138,.25);
+  font:12.5px/1.55 ui-monospace,Menlo,monospace;color:#3dff8a;text-align:left;white-space:pre-wrap;word-break:break-word}
+#hackBox .ok{margin-top:8px;text-align:center;font-weight:700;font-size:17px;letter-spacing:.22em;color:#d6ffe6;text-shadow:0 0 12px #3dff8a;animation:hackOk .5s steps(2) 3}
+@keyframes hackOk{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){body.power .wrap,body.warp .wrap{animation:none}}
 @keyframes wrapSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(360deg) scale(.82)}100%{transform:rotate(720deg) scale(1)}}
 /* stili di spegnimento: ogni fotogramma dice tutto, così vince sulle regole del vecchio spegnimento */
 body.off-tv .wrap{animation:offTv 1.2s ease-in forwards}
@@ -817,6 +835,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
           </svg>
         </button>
         <div class="name">J.A.R.V.I.S.</div>
+        <div id="shieldFx" aria-hidden="true"></div>
       </div>
       <div id="spark"></div>
       </div>
@@ -960,7 +979,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
         <button class="tile" type="button" data-go="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg><span>Privacy</span><small data-sub="privacy"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.7</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.8</p>
     </section>
 
     <section class="pg" data-pg="diario">
@@ -1529,6 +1548,8 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
 <div id="veilBox" hidden aria-label="Schermo nascosto: tocca per tornare"><p>Tocca per tornare</p></div>
 <div id="pinBox" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Codice segreto"><h2 id="pinT">Jarvis è protetto</h2><p class="pinS" id="pinS"></p><div id="pinDots"><i></i><i></i><i></i><i></i></div><p id="pinErr" aria-live="assertive"></p><div id="pinPad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="nb" disabled></button><button type="button" data-k="0">0</button><button type="button" class="nb" data-k="⌫" aria-label="Cancella">⌫</button></div><div class="pinL"><button type="button" id="pinCancel" hidden>Annulla</button><button type="button" id="pinForgot" hidden>Ho dimenticato il codice</button></div></div>
 <canvas id="fxTop" aria-hidden="true"></canvas>
+<div id="fxFlash" aria-hidden="true"></div>
+<div id="hackBox" hidden aria-hidden="true"></div>
 <div id="brBox" class="ovl" hidden role="dialog" aria-label="Respirazione guidata"><div class="brK" id="brK">Respirazione</div><div class="brC" id="brC"><b id="brN"></b></div><div class="brT" id="brT" aria-live="polite">Pronti…</div><button class="btn ghost x" type="button" id="brX">Basta così</button></div>
 <div id="eyBox" class="ovl" hidden role="dialog" aria-label="Pausa per gli occhi"><div class="eyT" id="eyT">Pausa per gli occhi</div><div class="eyN" id="eyN">20</div><p class="eyH">Guarda qualcosa di lontano, per esempio fuori dalla finestra, finché il numero arriva a zero.</p><button class="btn ghost x" type="button" id="eyX">Salta</button></div>
 <div id="nightBox" class="ovl" hidden aria-label="Orologio da comodino"><div class="nT" id="nT">00:00</div><div class="nD" id="nD"></div><div class="nA" id="nA"></div><div class="nH">Tocca due volte per uscire</div></div>
@@ -2449,7 +2470,7 @@ async function turn(parts, typed, bubble, voiced){
   };
   try{
     const onT = r => { if(!tText) tText = performance.now(); if(!sp.stopped) feed(r, false); };
-    const sc = schoolCmd(parts) || plusCmd2(parts) || plusCmd3(parts) || plusCmd(parts) || localCmd(parts); offer = null;
+    const sc = plusCmd4(parts) || schoolCmd(parts) || plusCmd2(parts) || plusCmd3(parts) || plusCmd(parts) || localCmd(parts); offer = null;
     if(sc && sc.prep){ setState('thinking', 'Cerco su Wikipedia…'); await sc.prep(sc); }
     const canSearch = !sc && !!S.search && keys().length > 0;
     let raw, searched = false;
@@ -2867,7 +2888,7 @@ const GUIDE = [
   ['Compiti e verifiche', [['segna i compiti di matematica: esercizi 3 e 4 a pagina 52'], ['che compiti ho per domani?'], ['ho finito i compiti di storia'], ['venerdì ho la verifica di francese sui verbi']]],
   ['Jarvis e strumenti', [['quanto fa 18 per 7?'], ['il 15 percento di 80'], ['quanti euro sono 50 franchi?'], ['scegli a caso tra pizza, sushi e hamburger'], ['cerca su Wikipedia i buchi neri'], ['oggi nella storia'], ['facciamo un quiz di inglese sugli animali'], ['ripeti più piano', 'riascolti l\'ultima risposta'], ['nascondi', 'schermo nero all\'istante']]],
   ['Io', [['scrivi nel diario che oggi ho preso 6 in matematica'], ['il compleanno di Marco è il 3 marzo'], ['nuova abitudine: leggere 20 minuti'], ['ho letto 20 minuti', 'segna l\'abitudine di oggi'], ['il mio obiettivo di oggi è finire il libro']]],
-  ['Divertimento e benessere', [['testa o croce'], ['tira due dadi'], ['curiosità del giorno'], ['frase del giorno'], ['metti la pioggia', 'suoni per studiare'], ['metronomo a 90'], ['respiriamo', 'respirazione guidata'], ['ho bevuto un bicchiere d\'acqua'], ['oggi sono felice', 'l\'umore del giorno'], ['buongiorno', 'la routine del mattino'], ['routine della sera'], ['buonanotte'], ['protocollo festa', 'il primo comando segreto: ce ne sono altri quattro'], ['basta festa', 'ferma la festa (anche con la ✕ sotto il cerchio)']]],
+  ['Divertimento e benessere', [['testa o croce'], ['tira due dadi'], ['curiosità del giorno'], ['frase del giorno'], ['metti la pioggia', 'suoni per studiare'], ['metronomo a 90'], ['respiriamo', 'respirazione guidata'], ['ho bevuto un bicchiere d\'acqua'], ['oggi sono felice', 'l\'umore del giorno'], ['buongiorno', 'la routine del mattino'], ['routine della sera'], ['buonanotte'], ['protocollo festa', 'il primo comando segreto: ce ne sono altri quattro'], ['basta festa', 'ferma la festa o il protocollo in corso (anche con la ✕ sotto il cerchio)'], ['quali protocolli conosci?', 'quanti protocolli segreti hai scoperto']]],
   ['Tempo', [['metti la sveglia alle 7 dal lunedì al venerdì'], ['orologio da comodino', 'schermo nero con l\'ora, per la notte'], ['fai partire il cronometro'], ['ferma il cronometro'], ['ricordami alle 18 di chiamare la nonna'], ['quanto manca alle vacanze?'], ['apri il calendario']]],
   ['Jarvis', [['silenzio', 'risponde solo per scritto'], ['parla', 'torna a rispondere a voce'], ['spegniti']]]
 ];
@@ -3219,7 +3240,7 @@ function snoozeAlarm(){
 $('alStop').onclick = () => stopAlarm(true);
 $('alSnz').onclick = snoozeAlarm;
 let nightTap = 0;
-function nightStart(){ unlock(); nightOn = true; try{ if($('settings').open) $('settings').close(); }catch(e){} $('nightBox').hidden = false; paintNight(); lockOn(); }
+function nightStart(){ unlock(); stopAllFx(); nightOn = true; try{ if($('settings').open) $('settings').close(); }catch(e){} $('nightBox').hidden = false; paintNight(); lockOn(); }
 function nightOff(keep){ nightOn = false; $('nightBox').hidden = true; if(!keep) keepOff(); }
 function paintNight(){
   const d = new Date(), na = nextAlarm();
@@ -4712,10 +4733,14 @@ function fxTopRun(){
     const g = fxTop.g; g.clearRect(0, 0, innerWidth, innerHeight);
     fxTop.parts = fxTop.parts.filter(p => (p.life -= dt) > 0);
     for(const p of fxTop.parts){
+      if(p.acc){ const k = 1 + p.acc * dt; p.vx *= k; p.vy *= k; }
       p.vy += (p.grav || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot = (p.rot || 0) + (p.vr || 0) * dt;
       const a = Math.min(1, p.life / p.max * 1.6);
       g.globalAlpha = a; g.fillStyle = p.col;
-      if(p.conf){ g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillRect(-p.s, -p.s / 2.5, p.s * 2, p.s / 1.25); g.restore(); }
+      if(p.draw) p.draw(g);
+      else if(p.line){ g.strokeStyle = p.col; g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * p.line, p.y - p.vy * p.line); g.stroke(); }
+      else if(p.ch){ g.font = p.s + 'px ui-monospace,Menlo,monospace'; g.fillText(p.ch, p.x, p.y); }
+      else if(p.conf){ g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillRect(-p.s, -p.s / 2.5, p.s * 2, p.s / 1.25); g.restore(); }
       else { g.beginPath(); g.arc(p.x, p.y, p.s * a, 0, 7); g.fill(); }
     }
     g.globalAlpha = 1;
@@ -4743,6 +4768,7 @@ function partyLater(ms){ clearTimeout(partyStartT); partyStartT = setTimeout(() 
 function party(sec){
   sec = sec || 20;
   partyEnd(true);                                    /* una festa alla volta: quella di prima si ferma */
+  protoStop();
   unlock();
   const cols = Object.keys(THEMES).filter(k => k !== 'bianco'); let i = 0;
   document.body.classList.add('party');
@@ -4762,7 +4788,13 @@ function partyEnd(quiet){
   paintPartyChip();
   return was;
 }
-function paintPartyChip(){ const c = $('partyChip'); if(c) c.classList.toggle('on', partyLive()); }
+function paintPartyChip(){
+  const c = $('partyChip'); if(!c) return;
+  const p = typeof proto === 'undefined' ? null : proto;
+  c.classList.toggle('on', partyLive() || !!p);
+  c.querySelector('span').textContent = p ? p.ic : '🎉'; c.querySelector('b').textContent = p ? p.name : 'Festa';
+  $('pcX').setAttribute('aria-label', p ? 'Ferma il protocollo' : 'Ferma la festa');
+}
 function festaTile(){
   closeSet();
   if(partyLive()){ partyEnd(); return; }             /* secondo tocco: la festa finisce */
@@ -4790,7 +4822,9 @@ function partyBeat(sec){
 /* ---- accensione e spegnimento, comandi segreti ---- */
 const bootK = () => ({lenta:1.5, normale:1, veloce:.45}[S.bootSpeed] || 1);
 const bdl = ms => delay(ms * bootK());
-const SECRETS = [['festa', 'Protocollo festa'], ['autodistruzione', 'Autodistruzione'], ['capriola', 'Fai una capriola'], ['rosso', 'Codice rosso'], ['magia', 'Abracadabra']];
+const SECRETS = [['festa', 'Protocollo festa'], ['autodistruzione', 'Autodistruzione'], ['capriola', 'Fai una capriola'], ['rosso', 'Codice rosso'], ['magia', 'Abracadabra'],
+  ['natale', 'Protocollo Natale'], ['fuochi', 'Fuochi d\'artificio'], ['tempesta', 'Protocollo tempesta'], ['hacker', 'Modalità hacker'], ['potenza', 'Massima potenza'],
+  ['scudi', 'Attiva gli scudi'], ['iperspazio', 'Salto nell\'iperspazio'], ['auguri', 'Tanti auguri'], ['notte', 'Protocollo notte'], ['concentrazione', 'Protocollo concentrazione']];
 function foundSecret(k){
   if(!secrets.includes(k)){ secrets.push(k); saveP('secrets'); setTimeout(() => addMem('Comando segreto scoperto: ' + SECRETS.find(s => s[0] === k)[1] + ' (' + secrets.length + ' di ' + SECRETS.length + ')'), 1200); }
 }
@@ -4809,14 +4843,14 @@ function alertClear(restore){
   if(was && restore){ jarvisLook(S); requestAnimationFrame(centerGlow); }
 }
 function redAlert(){
-  alertClear(); partyEnd(true);
+  alertClear(); partyEnd(true); protoStop();
   document.body.classList.add('redalert'); let n = 0;
   alertTs.push(setInterval(() => { sfx('redalert'); if(++n >= 3) clearInterval(alertTs[0]); }, 900)); sfx('redalert');
   jarvisLook(Object.assign({}, S, {color:'rosso'}));
   alertTs.push(setTimeout(() => alertClear(true), 4200));
 }
 function selfDestruct(){
-  alertClear(); partyEnd(true);
+  alertClear(); partyEnd(true); protoStop();
   document.body.classList.add('redalert'); jarvisLook(Object.assign({}, S, {color:'rosso'}));
   [0, 1000, 2000].forEach(t => alertTs.push(setTimeout(() => sfx('redalert'), 1800 + t)));
   alertTs.push(setTimeout(() => { alertClear(true); confetti(90); }, 5000));
@@ -4946,6 +4980,204 @@ async function sayWelcomeBack(){
   await sp.done;
   if(curSp === sp) curSp = null;
   if(!busy && !curSp && state === 'speaking') setState('idle');
+}
+
+/* ======================= 3.8 · nuovi protocolli ======================= */
+/* un protocollo alla volta: quando ne parte uno, quello di prima si ferma del tutto */
+let proto = null;
+function protoStart(k, ic, name, sec, run){
+  protoStop(); partyEnd(); alertClear(true);
+  unlock();
+  const p = {k, ic, name, ts:[], stops:[]};
+  proto = p;
+  p.at = (ms, fn) => { p.ts.push(setTimeout(() => { if(proto === p) fn(); }, ms)); };
+  p.every = (ms, fn) => { p.ts.push(setInterval(() => { if(proto === p) fn(); }, ms)); };
+  p.onStop = fn => p.stops.push(fn);
+  if(sec) p.at(sec * 1000, () => protoStop());
+  try{ run(p); }catch(e){ console.error(e); }
+  bump('protocols'); paintPartyChip();
+  return p;
+}
+function protoStop(){
+  const p = proto; if(!p) return false;
+  proto = null;
+  p.ts.forEach(t => { clearTimeout(t); clearInterval(t); });
+  p.stops.forEach(f => { try{ f(); }catch(e){} });
+  fxTop.parts = fxTop.parts.filter(q => !q.pf);
+  jarvisLook(S); requestAnimationFrame(centerGlow);
+  paintPartyChip();
+  return true;
+}
+const anyFx = () => partyLive() || !!proto;
+function stopAllFx(){ const a = partyEnd(), b = protoStop(); return a || b; }
+
+/* musica: una melodia che si può fermare in qualsiasi momento */
+function tune(p, seq, bpm, o){
+  o = o || {};
+  if(!ctx) return null;
+  setAudioSession('playback');
+  const out = ctx.createGain(); out.gain.value = o.vol || .5; out.connect(ctx.destination);
+  const spb = 60 / bpm; let t = ctx.currentTime + (o.delay || .1);
+  for(const [f, b] of seq){
+    const d = b * spb;
+    if(f){
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = o.type || 'triangle'; osc.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + Math.max(.12, d * .95));
+      osc.connect(g); g.connect(out); osc.start(t); osc.stop(t + d + .05);
+      if(o.bell){ const b2 = ctx.createOscillator(), g2 = ctx.createGain(); b2.frequency.value = f * 2; g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(.05, t + .01); g2.gain.exponentialRampToValueAtTime(.0001, t + .5); b2.connect(g2); g2.connect(out); b2.start(t); b2.stop(t + .55); }
+    }
+    t += d;
+  }
+  const stop = () => { try{ out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(.0001, ctx.currentTime, .04); setTimeout(() => { try{ out.disconnect(); }catch(e){} }, 300); }catch(e){} };
+  if(p) p.onStop(stop);
+  return stop;
+}
+const NT = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99};
+/* «Jingle Bells» (1857) e «Happy Birthday» (melodia di inizio Novecento): brani di pubblico dominio */
+const JINGLE = (() => { const {C5:C, D5:D, E5:E, F5:F, G5:G} = NT; return [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2],
+  [E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,.5],[E,.5],[G,1],[G,1],[F,1],[D,1],[C,4]]; })();
+const BDAY = (() => { const {G4, A4, B4, C5, D5, E5, F5, G5} = NT; return [[G4,.75],[G4,.25],[A4,1],[G4,1],[C5,1],[B4,2],[G4,.75],[G4,.25],[A4,1],[G4,1],[D5,1],[C5,2],[G4,.75],[G4,.25],[G5,1],[E5,1],[C5,1],[B4,1],[A4,2],[F5,.75],[F5,.25],[E5,1],[C5,1],[D5,1],[C5,3]]; })();
+
+/* effetti sopra a tutto */
+function flash(){ const f = $('fxFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+function coreXY(){ const r = document.querySelector('#stage .wrap').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function snow(n){
+  for(let i = 0; i < n; i++){ const life = 7 + Math.random() * 5; fxTop.parts.push({x:Math.random() * innerWidth, y:-10 - Math.random() * 30, vx:(Math.random() - .5) * 26, vy:30 + Math.random() * 55, s:1.2 + Math.random() * 2.4, col:'#ffffff', life, max:life * 1.4, pf:true}); }
+  fxTopRun();
+}
+function burst(x, y, col, n){
+  for(let i = 0; i < (n || 70); i++){ const a = Math.random() * 6.283, v = 50 + Math.random() * 210, life = 1.1 + Math.random() * .9; fxTop.parts.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, grav:110, s:1.4 + Math.random() * 1.6, col:i % 5 ? col : '#ffffff', life, max:life, pf:true}); }
+  fxTopRun(); sfx('bang');
+}
+function rocket(p, x, hFrac, col){
+  const yA = innerHeight * hFrac, d = innerHeight - yA, g = 520, v = Math.sqrt(2 * g * d), t = v / g;
+  fxTop.parts.push({x, y:innerHeight + 4, vx:0, vy:-v, grav:g, s:2.2, col:'#fff4d0', life:t, max:t * .7, pf:true});
+  fxTopRun(); sfx('rocket');
+  p.at(t * 1000, () => burst(x, yA, col));
+}
+function bolt(){
+  let x = innerWidth * (.15 + Math.random() * .7), y = -10; const pts = [[x, y]], end = innerHeight * (.45 + Math.random() * .25);
+  while(y < end){ x += (Math.random() - .5) * 60; y += 20 + Math.random() * 40; pts.push([x, y]); }
+  fxTop.parts.push({x:0, y:0, vx:0, vy:0, life:.4, max:.4, pf:true, draw:g => { g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.shadowColor = '#bfe3ff'; g.shadowBlur = 20; g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); g.shadowBlur = 0; }});
+  fxTopRun(); flash();
+}
+
+/* ---- i protocolli ---- */
+const COLS = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ff9f1c'];
+const PROTO = {
+  natale:['🎄', 'Natale', 21, p => {
+    const cols = ['rosso', 'verde', 'oro']; let i = 0;
+    jarvisLook(Object.assign({}, S, {color:'rosso'}));
+    p.every(900, () => jarvisLook(Object.assign({}, S, {color:cols[++i % 3]})));
+    snow(40); p.every(160, () => snow(4));
+    tune(p, JINGLE, 200, {bell:true, delay:1.6});
+  }],
+  fuochi:['🎆', 'Fuochi', 11, p => {
+    [0, .7, 1.4, 2.3, 3, 3.8, 4.6, 5.2, 6, 6.6].forEach((s, i) => p.at(s * 1000, () => rocket(p, innerWidth * (.15 + Math.random() * .7), .15 + Math.random() * .3, COLS[i % COLS.length])));
+    p.at(7600, () => { for(let i = 0; i < 5; i++) rocket(p, innerWidth * (.12 + i * .19), .14 + Math.random() * .2, COLS[(i * 2) % COLS.length]); });
+  }],
+  tempesta:['⛈', 'Tempesta', 12, p => {
+    jarvisLook(Object.assign({}, S, {color:'viola'}));
+    p.every(60, () => { for(let i = 0; i < 7; i++) fxTop.parts.push({x:Math.random() * (innerWidth + 200) - 50, y:-20 - Math.random() * 80, vx:-110, vy:950 + Math.random() * 300, s:1.1, line:.03, col:'rgba(190,220,255,.6)', life:1.6, max:.7, pf:true}); fxTopRun(); });
+    if(ctx){
+      const out = ctx.createGain(), src = ctx.createBufferSource(), hp = ctx.createBiquadFilter();
+      out.gain.value = .0001; out.connect(ctx.destination); src.buffer = noiseBuf('pioggia', 4); src.loop = true; hp.type = 'highpass'; hp.frequency.value = 700;
+      src.connect(hp); hp.connect(out); src.start(); out.gain.setTargetAtTime(.55, ctx.currentTime, .6);
+      p.onStop(() => { try{ out.gain.setTargetAtTime(.0001, ctx.currentTime, .2); }catch(e){} setTimeout(() => { try{ src.stop(); out.disconnect(); }catch(e){} }, 900); });
+    }
+    [1.5, 4.3, 7, 9.6].forEach(s => { p.at(s * 1000, bolt); p.at(s * 1000 + 350 + Math.random() * 500, () => sfx('thunder')); });
+  }],
+  hacker:['💻', 'Hacker', 12, p => {
+    jarvisLook(Object.assign({}, S, {color:'verde'}));
+    const CH = '01ABCDEF<>/{}#$%&*+=';
+    p.every(70, () => { for(let i = 0; i < 3; i++) fxTop.parts.push({x:Math.floor(Math.random() * innerWidth / 16) * 16 + 4, y:-14, vx:0, vy:220 + Math.random() * 260, ch:CH[Math.floor(Math.random() * CH.length)], s:15, col:i ? '#3dff8a' : '#d6ffe6', life:4, max:2, pf:true}); fxTopRun(); });
+    const box = $('hackBox'); box.textContent = ''; box.hidden = false; p.onStop(() => { box.hidden = true; });
+    const L = ['> connessione al mainframe…', '> bypass del firewall… [####------] 42%', '> bypass del firewall… [##########] 100%', '> decrittazione dei file segreti…', '> accesso al satellite J.A.R.V.I.S.-7…', '> scarico 1.337 terabyte di compiti già fatti… scherzo 😄', 'ACCESSO CONSENTITO'];
+    let li = 0, ci = 0, cur = null;
+    p.every(28, () => {
+      if(li >= L.length) return;
+      if(!cur){ cur = el('div', li === L.length - 1 ? 'ok' : null); box.appendChild(cur); }
+      cur.textContent = L[li].slice(0, ++ci); if(ci % 3 === 0) sfx('key');
+      if(ci >= L[li].length){ if(li === L.length - 1) sfx('granted'); li++; ci = 0; cur = null; }
+    });
+  }],
+  potenza:['⚡', 'Massima potenza', 5.2, p => {
+    document.body.classList.add('power'); sfx('powerup');
+    p.every(100, () => { target = 10; });
+    p.at(4300, () => { const [x, y] = coreXY(); sparksAt(x, y, 90); flash(); sfx('boom'); });
+    p.onStop(() => { document.body.classList.remove('power'); target = {listening:1.8, thinking:6, speaking:2.4}[state] || 1; });
+  }],
+  scudi:['🛡', 'Scudi', 7, p => {
+    document.body.classList.add('shield'); sfx('shield');
+    p.at(6200, () => sfx('shieldOff'));
+    p.onStop(() => document.body.classList.remove('shield'));
+  }],
+  iperspazio:['🚀', 'Iperspazio', 5.4, p => {
+    const [cx, cy] = coreXY(); sfx('warp'); document.body.classList.add('warp');
+    p.every(40, () => { for(let i = 0; i < 10; i++){ const a = Math.random() * 6.283, v = 40 + Math.random() * 60; fxTop.parts.push({x:cx + Math.cos(a) * 10, y:cy + Math.sin(a) * 10, vx:Math.cos(a) * v, vy:Math.sin(a) * v, acc:2.6, line:.08, s:1.4, col:i % 3 ? '#ffffff' : 'rgb(' + rgbOf('k1') + ')', life:2.4, max:2.4, pf:true}); } fxTopRun(); });
+    p.at(4700, () => { flash(); sfx('boom'); document.body.classList.remove('warp'); });
+    p.onStop(() => document.body.classList.remove('warp'));
+  }],
+  auguri:['🎂', 'Tanti auguri', 17, p => {
+    tune(p, BDAY, 110, {bell:true, delay:1.6});
+    confetti(120); p.every(2400, () => confetti(40));
+  }]
+};
+function runProto(k){ const [ic, name, sec, run] = PROTO[k]; return protoStart(k, ic, name, sec, run); }
+function bdayName(){
+  const md = dkey().slice(5), b = (bdays || []).find(x => x.md === md);
+  return b ? b.name : isBday() ? who() : '';
+}
+
+/* ---- comandi a voce dei protocolli ---- */
+function plusCmd4(parts){
+  if(parts.length !== 1 || typeof parts[0].text !== 'string') return null;
+  const q = deacc(parts[0].text.trim()).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:(?:ehi|hey|ok|okay) )?jarvis /, '').replace(/^(?:per favore|please) /, '').replace(/ (?:jarvis|sir|per favore|please|grazie)$/, '');
+  const n = who(), sir = n ? ', ' + n : '';
+  const R = (v, it, x) => Object.assign({raw:sayR(v, it), local:true}, x || {});
+  const go = (k, v, it, x) => { foundSecret(k); runProto(k); return R(v, it, x); };
+  const on = /^(?:attiva |avvia |inizia )?(?:il |la |lo )?/;
+  const is = re => new RegExp(on.source + '(?:' + re + ')$').test(q);
+  /* fermare */
+  if(/^(?:basta|stop|ferma|fine|spegni|disattiva|termina|chiudi)(?: (?:il|la|lo|l|i|gli|del|della|dei|alla|al))? (?:protocollo(?: [a-z]+)?|festa|party|neve|natale|fuochi(?: d artificio)?|tempesta|temporale|scudi|hacker|turbo|iperspazio|auguri)$|^(?:end|stop) (?:the )?(?:party|protocol)$/.test(q)){
+    if(!anyFx()) return R(`No protocol is running${sir}.`, `Non c'è nessun protocollo in corso${sir}.`);
+    const wasParty = partyLive(); stopAllFx();
+    return wasParty && !proto ? R(`Party's over${sir}.`, `Festa finita${sir}.`) : R(`Protocol terminated${sir}.`, `Protocollo terminato${sir}.`);
+  }
+  /* elenco */
+  if(/^(?:quali|che) protocolli (?:conosci|hai|ci sono|esistono|sai)$|^(?:elenco|lista) (?:dei )?protocolli$|^(?:dimmi )?(?:tutti )?i (?:tuoi )?protocolli$|^which protocols do you know$/.test(q)){
+    const found = SECRETS.filter(s => secrets.includes(s[0])).map(s => s[1]), left = SECRETS.length - found.length;
+    const en = found.length ? `I know ${SECRETS.length} protocols${sir}. You have found ${found.length}` + (left ? `; the other ${left} are classified.` : ': all of them. Impressive.') : `I know ${SECRETS.length} protocols${sir}, but they are classified. Here's a hint: try "party protocol".`;
+    const it = found.length ? `Conosco ${SECRETS.length} protocolli${sir}. Ne hai scoperti ${found.length}` + (left ? `; gli altri ${left} sono segreti.` : ': tutti quanti. Complimenti.') : `Conosco ${SECRETS.length} protocolli${sir}, ma sono segreti. Un indizio: prova «protocollo festa».`;
+    return R(en, it, {text:found.length ? 'Protocolli scoperti:\n' + found.map(x => '• ' + x).join('\n') + (left ? '\n\nAncora segreti: ' + left : '') : ''});
+  }
+  /* effetti */
+  if(is('protocollo natale|buon natale|merry christmas|facciamo natale')) return go('natale', `Merry Christmas${sir}! Snow protocol engaged.`, `Buon Natale${sir}! Protocollo neve attivato.`);
+  if(is('protocollo fuochi(?: d artificio)?|(?:fai |facciamo |spara )?(?:i )?fuochi d artificio|fireworks')) return go('fuochi', `Fireworks launching${sir}. Enjoy the show.`, `Fuochi d'artificio in partenza${sir}. Goditi lo spettacolo.`);
+  if(is('protocollo tempesta|(?:scatena|fai|arriva) (?:la |una |un )?(?:tempesta|temporale)|thunderstorm')) return go('tempesta', `Storm protocol engaged${sir}. Hold on tight.`, `Protocollo tempesta attivato${sir}. Tieniti forte.`);
+  if(is('protocollo hacker|modalita hacker|hackera (?:il sistema|tutto|la nasa)|hacker mode')) return go('hacker', `Hacker mode engaged${sir}. Breaking in…`, `Modalità hacker attivata${sir}. Sto entrando…`);
+  if(is('massima potenza|potenza massima|protocollo turbo|turbo|full power')) return go('potenza', `Maximum power${sir}!`, `Massima potenza${sir}!`);
+  if(is('(?:attiva|alza|accendi) (?:gli |lo )?scud[oi]|protocollo scud[oi]|scudi|shields? up')) return go('scudi', `Shields at one hundred percent${sir}.`, `Scudi al cento per cento${sir}.`);
+  if(is('(?:protocollo |salto nell |salta nell |vai nell |andiamo nell )?iperspazio|(?:engage )?warp(?: speed)?')) return go('iperspazio', `Engaging hyperdrive${sir}. Hold on.`, `Salto nell'iperspazio${sir}. Tieniti forte.`);
+  if(/^(?:canta |cantami |suona )?tanti auguri(?: a (?:te|me))?$|^protocollo (?:auguri|compleanno)$|^(?:sing )?happy birthday$/.test(q)){
+    const who2 = bdayName();
+    return go('auguri', who2 ? `Happy birthday, ${who2}! This one's for you.` : `This one's for you${sir}!`, who2 ? `Tanti auguri, ${who2}! Questa è per te.` : `Questa è per te${sir}!`);
+  }
+  /* utili */
+  if(is('protocollo notte|night protocol')){
+    foundSecret('notte');
+    const sc = R(`Night protocol engaged${sir}: soft rain for thirty minutes and the bedside clock. Sleep well.`, `Protocollo notte attivato${sir}: pioggia leggera per trenta minuti e orologio da comodino. Dormi bene.`);
+    sc.after = () => whenQuiet(() => { stopAllFx(); studyPlay('pioggia').then(() => { if(studyNodes) studyEnd = Date.now() + 30 * 60e3; }); nightStart(); });
+    return sc;
+  }
+  if(is('protocollo (?:concentrazione|studio|focus)|focus protocol')){
+    foundSecret('concentrazione'); stopAllFx();
+    startTimer(25 * 60e3, 'Concentrazione');
+    studyPlay('marrone').then(() => { if(studyNodes) studyEnd = Date.now() + 25 * 60e3; });
+    return R(`Focus protocol engaged${sir}: twenty-five minutes on the clock and brown noise to keep distractions away.`, `Protocollo concentrazione attivato${sir}: 25 minuti di timer e rumore marrone per tenere lontane le distrazioni.`);
+  }
+  return null;
 }
 
 /* ---------- Pannello impostazioni ---------- */
@@ -5228,6 +5460,16 @@ function sfx(kind){
     else if(kind === 'off-tv'){ tone(1600, 60, 0, .5, .06, 'square'); air(0, .4, 4000, 300, .07); }
     else if(kind === 'off-imp'){ air(0, 1.5, 3000, 120, .09); tone(900, 40, .1, 1.4, .08); tone(55, 40, 1.45, .4, .14); }
     else if(kind === 'off-fade'){ tone(660, 330, 0, 2.4, .05); tone(990, 495, .1, 2.4, .03); air(0, 2.4, 2000, 200, .04); }
+    else if(kind === 'rocket'){ air(0, .9, 600, 3400, .05); }
+    else if(kind === 'bang'){ air(0, .7, 900, 120, .2); tone(140, 45, 0, .45, .12); for(let i = 0; i < 6; i++) air(.25 + i * .07, .05, 4000 + Math.random() * 2000, 2500, .05); }
+    else if(kind === 'thunder'){ air(0, 2.8, 380, 55, .32); tone(70, 32, 0, 2.4, .14); air(.05, .3, 2400, 300, .12); }
+    else if(kind === 'key'){ tone(2600 + Math.random() * 600, 2000, 0, .025, .018, 'square'); }
+    else if(kind === 'granted'){ [523, 659, 784, 1046].forEach((f, i) => tone(f, f, i * .09, .22, .05, 'square')); }
+    else if(kind === 'powerup'){ tone(110, 880, 0, 4.2, .07, 'sawtooth'); tone(220, 1760, 0, 4.2, .035); air(0, 4.2, 200, 3000, .05); }
+    else if(kind === 'boom'){ air(0, 1.6, 1200, 60, .26); tone(90, 30, 0, 1.2, .2); }
+    else if(kind === 'shield'){ tone(200, 1200, 0, .9, .06); air(0, 1, 500, 3500, .06); tone(1568, 1568, .85, .7, .04); tone(2349, 2349, .9, .8, .025); }
+    else if(kind === 'shieldOff'){ tone(1200, 180, 0, .8, .05); air(0, .8, 3000, 400, .05); }
+    else if(kind === 'warp'){ tone(60, 220, 0, 4.5, .1, 'sawtooth'); air(0, 4.6, 150, 5000, .08); tone(880, 3520, 3.9, .8, .04); }
     else if(kind === 'alarm'){ for(let i = 0; i < 3; i++){ tone(1568, 1568, i * .6, .17, .16); tone(2093, 2093, i * .6 + .19, .24, .16); } }
   }catch(e){}
 }
@@ -5403,7 +5645,7 @@ async function shutdown(){
   try{ $('settings').open && $('settings').close(); }catch(e){}
   const os = S.offStyle || 'classico';
   markOn();
-  partyEnd(); alertClear(true); if(brOn) brOn.stop(); if(!nightOn){ studyStop(); metroStop(); }
+  stopAllFx(); alertClear(true); if(brOn) brOn.stop(); if(!nightOn){ studyStop(); metroStop(); }
   document.body.dataset.boot = 'down'; updPwr(); sfx(os === 'classico' ? 'off' : 'off-' + os);
   if(os !== 'classico') document.body.classList.add('off-' + os);
   setState('idle', 'Spegnimento…'); target = .5;
@@ -5563,8 +5805,8 @@ if(fxr == null || Date.now() - fxr.at > 864e5) setTimeout(() => loadFx(), 4000);
 bgFxApply(); paintSoundChip();
 addEventListener('resize', () => { if(fxBg.kind && fxBg.fit) fxBg.fit(); });
 document.querySelector('#settings [data-act=festa]').onclick = festaTile;
-$('pcX').onclick = () => partyEnd();
-document.addEventListener('visibilitychange', () => { if(document.hidden){ partyEnd(); alertClear(true); } });
+$('pcX').onclick = () => { stopAllFx(); sfx('tap'); };
+document.addEventListener('visibilitychange', () => { if(document.hidden){ stopAllFx(); alertClear(true); } });
 document.querySelectorAll('#settings .opts[data-set=bgFx] button').forEach(b => b.addEventListener('click', () => setTimeout(bgFxApply, 0)));
 document.querySelectorAll('#settings .opts[data-set=sfxStyle] button').forEach(b => b.addEventListener('click', () => setTimeout(() => sfx('good'), 160)));
 document.querySelector('.hud.tr').addEventListener('click', () => openSettings(false, 'meteo'));
