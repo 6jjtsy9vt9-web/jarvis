@@ -823,6 +823,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
       <div id="lchips">
       <div id="timerChip" class="lc" role="timer" aria-live="off"><span id="tcIco" aria-hidden="true">⏱</span><b id="tcT">00:00</b><small id="tcL"></small><button type="button" id="tcX" aria-label="Ferma il timer">✕</button></div>
       <div id="modeChip" class="lc"><span aria-hidden="true">🎓</span><b id="mcT">Interrogazione</b><small id="mcL"></small><button type="button" id="mcX" aria-label="Chiudi la modalità di studio">✕</button></div>
+      <div id="partyChip" class="lc"><span aria-hidden="true">🎉</span><b>Festa</b><button type="button" id="pcX" aria-label="Ferma la festa">✕</button></div>
       <div id="sndChip" class="lc"><span class="ic" aria-hidden="true">🎵</span><b id="scT"></b><button type="button" id="scX" aria-label="Ferma i suoni">✕</button></div>
       <div id="cronoChip" class="lc" role="timer" aria-live="off"><span aria-hidden="true">⏲</span><b id="ccT">00:00</b><small>cronometro</small><button type="button" id="ccP" aria-label="Pausa">❚❚</button><button type="button" id="ccX" aria-label="Azzera il cronometro">✕</button></div>
       </div>
@@ -959,7 +960,7 @@ try{ jarvisLook(JSON.parse(localStorage.getItem('jarvis.settings') || '{}')); }c
         <button class="tile" type="button" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span>Copia di sicurezza</span><small data-sub="backup"></small></button>
         <button class="tile" type="button" data-go="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg><span>Privacy</span><small data-sub="privacy"></small></button>
       </div>
-      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.6</p>
+      <p class="note mFoot">Le modifiche si salvano da sole. · Versione 3.7</p>
     </section>
 
     <section class="pg" data-pg="diario">
@@ -2866,7 +2867,7 @@ const GUIDE = [
   ['Compiti e verifiche', [['segna i compiti di matematica: esercizi 3 e 4 a pagina 52'], ['che compiti ho per domani?'], ['ho finito i compiti di storia'], ['venerdì ho la verifica di francese sui verbi']]],
   ['Jarvis e strumenti', [['quanto fa 18 per 7?'], ['il 15 percento di 80'], ['quanti euro sono 50 franchi?'], ['scegli a caso tra pizza, sushi e hamburger'], ['cerca su Wikipedia i buchi neri'], ['oggi nella storia'], ['facciamo un quiz di inglese sugli animali'], ['ripeti più piano', 'riascolti l\'ultima risposta'], ['nascondi', 'schermo nero all\'istante']]],
   ['Io', [['scrivi nel diario che oggi ho preso 6 in matematica'], ['il compleanno di Marco è il 3 marzo'], ['nuova abitudine: leggere 20 minuti'], ['ho letto 20 minuti', 'segna l\'abitudine di oggi'], ['il mio obiettivo di oggi è finire il libro']]],
-  ['Divertimento e benessere', [['testa o croce'], ['tira due dadi'], ['curiosità del giorno'], ['frase del giorno'], ['metti la pioggia', 'suoni per studiare'], ['metronomo a 90'], ['respiriamo', 'respirazione guidata'], ['ho bevuto un bicchiere d\'acqua'], ['oggi sono felice', 'l\'umore del giorno'], ['buongiorno', 'la routine del mattino'], ['routine della sera'], ['buonanotte'], ['protocollo festa', 'il primo comando segreto: ce ne sono altri quattro']]],
+  ['Divertimento e benessere', [['testa o croce'], ['tira due dadi'], ['curiosità del giorno'], ['frase del giorno'], ['metti la pioggia', 'suoni per studiare'], ['metronomo a 90'], ['respiriamo', 'respirazione guidata'], ['ho bevuto un bicchiere d\'acqua'], ['oggi sono felice', 'l\'umore del giorno'], ['buongiorno', 'la routine del mattino'], ['routine della sera'], ['buonanotte'], ['protocollo festa', 'il primo comando segreto: ce ne sono altri quattro'], ['basta festa', 'ferma la festa (anche con la ✕ sotto il cerchio)']]],
   ['Tempo', [['metti la sveglia alle 7 dal lunedì al venerdì'], ['orologio da comodino', 'schermo nero con l\'ora, per la notte'], ['fai partire il cronometro'], ['ferma il cronometro'], ['ricordami alle 18 di chiamare la nonna'], ['quanto manca alle vacanze?'], ['apri il calendario']]],
   ['Jarvis', [['silenzio', 'risponde solo per scritto'], ['parla', 'torna a rispondere a voce'], ['spegniti']]]
 ];
@@ -4736,17 +4737,42 @@ document.addEventListener('pointerdown', e => {
   if(!S.sparks || e.target.closest('dialog,.ovl,#veilBox,#pinBox,input,textarea,select')) return;
   sparksAt(e.clientX, e.clientY);
 }, {passive:true});
+let partyStartT = 0;
+const partyLive = () => !!(partyOn || partyStartT);
+function partyLater(ms){ clearTimeout(partyStartT); partyStartT = setTimeout(() => { partyStartT = 0; party(20); }, ms); paintPartyChip(); }
 function party(sec){
   sec = sec || 20;
-  unlock(); clearTimeout(partyT); clearInterval(partyOn);
+  partyEnd(true);                                    /* una festa alla volta: quella di prima si ferma */
+  unlock();
   const cols = Object.keys(THEMES).filter(k => k !== 'bianco'); let i = 0;
   document.body.classList.add('party');
   partyOn = setInterval(() => { jarvisLook(Object.assign({}, S, {color:cols[i++ % cols.length]})); if(i % 4 === 0) confetti(26); }, 520);
   confetti(160); partyBeat(sec); bump('parties');
-  partyT = setTimeout(partyEnd, sec * 1000);
+  partyT = setTimeout(() => partyEnd(), sec * 1000);
+  paintPartyChip();
 }
-function partyEnd(){ clearInterval(partyOn); partyOn = 0; clearTimeout(partyT); document.body.classList.remove('party'); jarvisLook(S); requestAnimationFrame(centerGlow); if(partyBeat.stop) partyBeat.stop(); }
+function partyEnd(quiet){
+  const was = partyLive();
+  clearTimeout(partyStartT); partyStartT = 0;
+  clearInterval(partyOn); partyOn = 0; clearTimeout(partyT); partyT = 0;
+  document.body.classList.remove('party');
+  if(partyBeat.stop) partyBeat.stop();
+  fxTop.parts = fxTop.parts.filter(p => !p.conf);    /* via anche i coriandoli */
+  if(was && !quiet){ jarvisLook(S); requestAnimationFrame(centerGlow); }
+  paintPartyChip();
+  return was;
+}
+function paintPartyChip(){ const c = $('partyChip'); if(c) c.classList.toggle('on', partyLive()); }
+function festaTile(){
+  closeSet();
+  if(partyLive()){ partyEnd(); return; }             /* secondo tocco: la festa finisce */
+  foundSecret('festa');
+  if(document.body.dataset.boot === 'on'){ partyLater(300); return; }
+  boot();                                            /* Jarvis spento: prima si accende, poi festa */
+  const t0 = Date.now(), w = setInterval(() => { if(document.body.dataset.boot === 'on'){ clearInterval(w); partyLater(600); } else if(Date.now() - t0 > 20000) clearInterval(w); }, 300);
+}
 function partyBeat(sec){
+  if(partyBeat.stop) partyBeat.stop();
   if(!ctx) return;
   setAudioSession('playback');
   const out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination);
@@ -4757,7 +4783,8 @@ function partyBeat(sec){
     const h = ctx.createOscillator(), hg = ctx.createGain(); h.type = 'square'; h.frequency.value = 7000 + Math.random() * 1500; hg.gain.setValueAtTime(.012, t + spb / 2); hg.gain.exponentialRampToValueAtTime(.0001, t + spb / 2 + .04); h.connect(hg); hg.connect(out); h.start(t + spb / 2); h.stop(t + spb / 2 + .05);
     for(let s = 0; s < 2; s++){ const tt = t + s * spb / 2, o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'triangle'; o.frequency.value = notes[(b * 2 + s) % notes.length] * (b % 16 >= 8 ? 1.335 : 1); og.gain.setValueAtTime(.0001, tt); og.gain.exponentialRampToValueAtTime(.06, tt + .01); og.gain.exponentialRampToValueAtTime(.0001, tt + spb / 2 - .02); o.connect(og); og.connect(out); o.start(tt); o.stop(tt + spb / 2); }
   }
-  partyBeat.stop = () => { try{ out.gain.setTargetAtTime(.0001, ctx.currentTime, .15); setTimeout(() => out.disconnect(), 800); }catch(e){} partyBeat.stop = null; };
+  const stop = () => { try{ out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(.0001, ctx.currentTime, .04); setTimeout(() => { try{ out.disconnect(); }catch(e){} }, 300); }catch(e){} if(partyBeat.stop === stop) partyBeat.stop = null; };
+  partyBeat.stop = stop;
 }
 
 /* ---- accensione e spegnimento, comandi segreti ---- */
@@ -4774,16 +4801,25 @@ function renderBootPage(){
 }
 $('bpTryOff').onclick = () => { try{ $('settings').close(); }catch(e){} if(document.body.dataset.boot === 'on') setTimeout(shutdown, 400); else boot(); };
 function spin(){ const w = document.querySelector('#stage .wrap'); if(!w) return; w.classList.remove('spin'); void w.offsetWidth; w.classList.add('spin'); sfx('whoosh'); setTimeout(() => w.classList.remove('spin'), 1700); }
+let alertTs = [];
+function alertClear(restore){
+  const was = alertTs.length > 0;
+  alertTs.forEach(t => { clearTimeout(t); clearInterval(t); }); alertTs = [];
+  document.body.classList.remove('redalert');
+  if(was && restore){ jarvisLook(S); requestAnimationFrame(centerGlow); }
+}
 function redAlert(){
+  alertClear(); partyEnd(true);
   document.body.classList.add('redalert'); let n = 0;
-  const iv = setInterval(() => { sfx('redalert'); if(++n >= 3) clearInterval(iv); }, 900); sfx('redalert');
+  alertTs.push(setInterval(() => { sfx('redalert'); if(++n >= 3) clearInterval(alertTs[0]); }, 900)); sfx('redalert');
   jarvisLook(Object.assign({}, S, {color:'rosso'}));
-  setTimeout(() => { document.body.classList.remove('redalert'); jarvisLook(S); requestAnimationFrame(centerGlow); }, 4200);
+  alertTs.push(setTimeout(() => alertClear(true), 4200));
 }
 function selfDestruct(){
+  alertClear(); partyEnd(true);
   document.body.classList.add('redalert'); jarvisLook(Object.assign({}, S, {color:'rosso'}));
-  [0, 1000, 2000].forEach(t => setTimeout(() => sfx('redalert'), 1800 + t));
-  setTimeout(() => { document.body.classList.remove('redalert'); jarvisLook(S); confetti(90); requestAnimationFrame(centerGlow); }, 5000);
+  [0, 1000, 2000].forEach(t => alertTs.push(setTimeout(() => sfx('redalert'), 1800 + t)));
+  alertTs.push(setTimeout(() => { alertClear(true); confetti(90); }, 5000));
 }
 function magic(){
   const cols = Object.keys(THEMES).filter(k => k !== S.color && k !== 'bianco'), c = cols[Math.floor(Math.random() * cols.length)];
@@ -4848,7 +4884,8 @@ function plusCmd3(parts){
   if(/^(?:la )?curiosita del giorno$|^(?:dimmi )?(?:la )?curiosita di oggi$|^fact of the day$/.test(q)){ const f = factToday(); return R('Did you know? ' + f[1], 'Lo sapevi? ' + f[0]); }
   if(/^(?:la )?frase del giorno$|^(?:dimmi )?(?:la )?frase di oggi$|^quote of the day$|^(?:dimmi )?una frase motivazionale$/.test(q)){ const k = /motivazional/.test(q) ? QUOTES[Math.floor(Math.random() * QUOTES.length)] : quoteToday(); return R(`"${k[1]}" ${k[2]}.`, `«${k[0]}» ${k[2]}.`); }
   /* segreti */
-  if(/^(?:attiva (?:il )?)?protocollo festa$|^(?:facciamo )?festa$|^party (?:protocol|time)$/.test(q)){ foundSecret('festa'); setTimeout(() => party(20), 1400); return R(`Party protocol engaged${sir}!`, `Protocollo festa attivato${sir}!`); }
+  if(/^(?:basta|stop|ferma|fine|spegni|disattiva|termina|chiudi)(?: (?:la|il|alla|al|della))? (?:festa|protocollo festa|party)$|^(?:end|stop) (?:the )?party$/.test(q)){ return partyEnd() ? R(`Party's over${sir}.`, `Festa finita${sir}.`) : R(`There's no party going on${sir}.`, `Non c'è nessuna festa in corso${sir}.`); }
+  if(/^(?:attiva (?:il )?)?protocollo festa$|^(?:facciamo )?festa$|^party (?:protocol|time)$/.test(q)){ foundSecret('festa'); partyLater(1400); return R(`Party protocol engaged${sir}!`, `Protocollo festa attivato${sir}!`); }
   if(/^(?:attiva (?:la |l )?)?autodistruzione$|^self destruct$/.test(q)){ foundSecret('autodistruzione'); selfDestruct(); return R(`Self-destruct sequence initiated. Three. Two. One. … Just kidding${sir}.`, `Sequenza di autodistruzione avviata. Tre. Due. Uno. … Scherzavo${sir}.`); }
   if(/^(?:fai|fammi) (?:una capriola|un giro(?: su te stesso)?|una piroetta)$|^(?:do a )?barrel roll$/.test(q)){ foundSecret('capriola'); setTimeout(spin, 300); return R(`Wheee${sir}!`, `Wiii${sir}!`); }
   if(/^codice rosso$|^allerta rossa$|^red alert$/.test(q)){ foundSecret('rosso'); setTimeout(redAlert, 300); return R(`Red alert${sir}! All systems on maximum readiness… false alarm.`, `Allerta rossa${sir}! Tutti i sistemi pronti… falso allarme.`); }
@@ -4886,7 +4923,7 @@ function plus3Subs(){
   return {
     giochi:'moneta e dadi', lavagna:board ? 'il tuo disegno' : 'disegna', idee:'sorprendimi',
     suoni:studyKind ? SOUNDS[studyKind][1].toLowerCase() : metro ? 'metronomo ' + S.bpm : 'per studiare',
-    festa:'protocollo', benessere:(md ? md + ' ' : '') + (w ? '💧' + w : 'respira'), routine:'mattino e sera',
+    festa:partyLive() ? 'tocca per fermare' : 'protocollo', benessere:(md ? md + ' ' : '') + (w ? '💧' + w : 'respira'), routine:'mattino e sera',
     meteo:wx && wx.days ? WICON(wx.code) + ' ' + wx.t + '°' : 'previsioni', avvio:cap(S.bootStyle || 'classico')
   };
 }
@@ -5366,7 +5403,7 @@ async function shutdown(){
   try{ $('settings').open && $('settings').close(); }catch(e){}
   const os = S.offStyle || 'classico';
   markOn();
-  if(partyOn) partyEnd(); if(brOn) brOn.stop(); if(!nightOn){ studyStop(); metroStop(); }
+  partyEnd(); alertClear(true); if(brOn) brOn.stop(); if(!nightOn){ studyStop(); metroStop(); }
   document.body.dataset.boot = 'down'; updPwr(); sfx(os === 'classico' ? 'off' : 'off-' + os);
   if(os !== 'classico') document.body.classList.add('off-' + os);
   setState('idle', 'Spegnimento…'); target = .5;
@@ -5525,7 +5562,9 @@ if(fxr == null || Date.now() - fxr.at > 864e5) setTimeout(() => loadFx(), 4000);
 /* ---------- 3.5: effetti, suoni, benessere ---------- */
 bgFxApply(); paintSoundChip();
 addEventListener('resize', () => { if(fxBg.kind && fxBg.fit) fxBg.fit(); });
-document.querySelector('#settings [data-act=festa]').onclick = () => { closeSet(); foundSecret('festa'); setTimeout(() => party(20), 300); };
+document.querySelector('#settings [data-act=festa]').onclick = festaTile;
+$('pcX').onclick = () => partyEnd();
+document.addEventListener('visibilitychange', () => { if(document.hidden){ partyEnd(); alertClear(true); } });
 document.querySelectorAll('#settings .opts[data-set=bgFx] button').forEach(b => b.addEventListener('click', () => setTimeout(bgFxApply, 0)));
 document.querySelectorAll('#settings .opts[data-set=sfxStyle] button').forEach(b => b.addEventListener('click', () => setTimeout(() => sfx('good'), 160)));
 document.querySelector('.hud.tr').addEventListener('click', () => openSettings(false, 'meteo'));
